@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Como um modelo aprende a gerar embeddings | Sebastião Rogério</title>
+    <meta name="description" content="Segundo post da série sobre busca semântica: por que o BERTimbau, que entende português tão bem, não serve direto para busca, e como o aprendizado contrastivo transforma um encoder num modelo de embeddings." />
+    <meta property="og:title" content="Como um modelo aprende a gerar embeddings" />
+    <meta property="og:description" content="Segundo post da série sobre busca semântica: por que o BERTimbau, que entende português tão bem, não serve direto para busca, e como o aprendizado contrastivo transforma um encoder num modelo de embeddings." />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://sebastrogers.github.io/posts/como-um-modelo-aprende-a-gerar-embeddings.html" />
+    <link rel="canonical" href="https://sebastrogers.github.io/posts/como-um-modelo-aprende-a-gerar-embeddings.html" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../styles.css" />
+    <style>
+      .post-header { text-align: center; }
+      .post-header h1 { max-width: none; font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: 1.1; margin: 14px auto 0; text-wrap: balance; }
+      .post-content h2 { margin: 18px 0 0; font-size: 1.75rem; line-height: 1.2; color: var(--ink); }
+      .post-content h3 { margin: 18px 0 0; font-size: 1.45rem; line-height: 1.25; color: var(--ink); }
+      .post-content h4 { margin: 12px 0 0; font-size: 1.15rem; color: var(--ink); }
+      .post-content a { color: var(--teal-dark); text-decoration: underline; text-underline-offset: 3px; }
+      .post-content a.button { text-decoration: none; }
+      .post-content a.button.primary { color: var(--bg); }
+      .post-content ol { margin: 0; }
+      .post-content strong { color: var(--ink); }
+      .post-content hr { width: 100%; border: 0; border-top: 1px solid var(--line); margin: 8px 0; }
+      .post-content code { padding: 2px 6px; border-radius: 5px; background: var(--surface); border: 1px solid var(--line); font-size: 0.88em; }
+      .post-content pre { margin: 0; padding: 16px 18px; overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); font-size: 0.9rem; line-height: 1.55; }
+      .post-content pre code { padding: 0; border: 0; background: none; font-size: inherit; }
+      .post-content table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+      .post-content th, .post-content td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; }
+      .post-content th { color: var(--ink); }
+      .post-figure, .post-video { margin: 8px 0 0; }
+      .post-figure img { display: block; width: auto; max-width: 100%; max-height: 460px; height: auto; margin: 0 auto; border: 1px solid var(--line); border-radius: var(--radius); }
+      .post-figure figcaption { text-align: center; }
+      .post-video video, .post-video iframe { display: block; width: 100%; aspect-ratio: 16 / 9; background: #111820; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+      .post-figure figcaption, .post-video figcaption { margin-top: 10px; color: var(--muted); font-size: 0.94rem; font-weight: 700; }
+      .post-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+      .post-note { padding: 14px 18px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); font-size: 0.98rem; }
+      .post-ref { padding-top: 22px; border-top: 1px solid var(--line); font-size: 0.92rem; }
+    </style>
+  </head>
+  <body>
+    <header class="site-header" id="topo">
+      <nav class="nav" aria-label="Navegação principal">
+        <a class="brand" href="../index.html"><span class="brand-mark">SR</span><span>Sebastião Rogério</span></a>
+        <div class="menu" id="menu">
+          <a href="../sobre.html">Sobre</a><a href="../materiais.html">Materiais</a><a href="../blog.html">Blog</a><a href="../publicacoes.html">Publicações</a><a href="../contato.html">Contato</a>
+        </div>
+        <div class="nav-tools">
+          <button class="theme-toggle" type="button" aria-label="Alternar tema claro ou escuro"><span class="theme-icon" aria-hidden="true">☾</span></button>
+          <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+        </div>
+      </nav>
+    </header>
+    <main class="post-shell">
+      <article>
+        <header class="post-header">
+          <p class="post-meta">Busca semântica · 23 nov 2026 · 18 min de leitura</p>
+          <h1>Como um modelo aprende a gerar embeddings</h1>
+        </header>
+        <div class="post-content">
+          <p>No <a href="https://sebastrogers.github.io/posts/o-que-e-um-embedding-afinal.html">post anterior</a>, um modelo pequeno colocou "Dengue: febre alta, dor retro-orbitária..." em primeiro lugar para a pergunta "dor atrás dos olhos e manchas vermelhas no corpo", sem nenhuma palavra em comum entre as duas. Ficou uma pergunta no ar: quem ensinou esse modelo a fazer isso?</p>
+          <p>No post 1 eu citei o <a href="https://huggingface.co/neuralmind/bert-base-portuguese-cased" target="_blank" rel="noopener">BERTimbau</a>, o BERT treinado para o português do Brasil que a NeuralMind lançou em 2020. Aí vem a dúvida natural: se ele entende português tão bem, por que não usar ele direto para gerar os embeddings da busca? A resposta curta é que entender bem a língua e saber organizar textos por significado são habilidades diferentes, aprendidas de jeitos diferentes. Este post é sobre essa diferença.</p>
+          <p class="post-note"><strong>Série: busca semântica, do zero à produção.</strong> 1. O que é um embedding · 2. Como um modelo aprende a gerar embeddings (este post) · 3. Buscando de verdade: similaridade e índices vetoriais · 4. BM25 não morreu: busca híbrida e reranking · 5. Como saber se a busca está boa · 6. Um benchmark de modelos em português · 7. Do protótipo à produção</p>
+
+          <h2>Um encoder não é um modelo de embeddings</h2>
+          <p>Modelos como o BERT e o BERTimbau são chamados de <strong>encoders</strong>. Eles aprendem a língua com um exercício de preencher lacunas. Durante o treino, algumas palavras de cada frase são escondidas e trocadas por uma marca especial, escrita <code>[MASK]</code> (máscara, em inglês), e o modelo tem que adivinhar o que estava ali. Por exemplo: ele recebe "Tinha uma [MASK] no meio do caminho" e precisa descobrir que a palavra escondida é "pedra". O exemplo, uma homenagem ao Drummond, está no próprio <a href="https://huggingface.co/neuralmind/bert-base-portuguese-cased" target="_blank" rel="noopener">cartão do BERTimbau no Hugging Face</a>. Repetindo esse exercício bilhões de vezes, o modelo aprende muito sobre a língua: gramática, sentido das palavras, o que costuma aparecer perto do quê.</p>
+          <p>Repare no que esse exercício pede e no que ele não pede. Ele pede que o modelo entenda cada palavra no seu contexto. Ele não pede, em momento nenhum, que o modelo coloque frases com o mesmo significado perto uma da outra.</p>
+          <p>Tem mais um detalhe. A saída de um encoder não é um vetor por frase: é um vetor para cada pedaço de palavra, o chamado <strong>token</strong>. Para a busca, a gente precisa de um vetor só por texto. Existem dois jeitos comuns de chegar nele, e a figura mostra os dois:</p>
+          <ul>
+          <li><strong>Tirar a média</strong> dos vetores de todos os tokens, posição por posição. Isso se chama <em>mean pooling</em>.</li>
+          <li><strong>Usar o vetor do <code>[CLS]</code></strong>. Encoders como o BERT colocam uma marca especial no início de toda frase, o <code>[CLS]</code> (de <em>classification</em>). Ela não corresponde a nenhuma palavra; a ideia original era que o vetor dela servisse de resumo da frase em tarefas de classificação. Por isso muita gente tenta usar esse vetor como embedding.</li>
+          </ul>
+          <figure class="post-figure"><img src="../assets/blog/como-um-modelo-aprende-a-gerar-embeddings/image-g9kv.webp" alt="Do vetor de cada token a um vetor só para a frase: pela média (mean pooling) ou pelo vetor do CLS" loading="lazy"><figcaption>Do vetor de cada token a um vetor só para a frase: pela média (mean pooling) ou pelo vetor do [CLS]</figcaption></figure>
+          <p>Se quiser ver isso com mais calma, o texto <a href="https://www.pinecone.io/learn/series/nlp/sentence-embeddings/" target="_blank" rel="noopener">Sentence Transformers: Meanings in Disguise</a>, da Pinecone, explica o mean pooling passo a passo, com figuras.</p>
+          <p>Funciona? O <a href="https://arxiv.org/abs/1908.10084" target="_blank" rel="noopener">artigo do Sentence-BERT</a>, de 2019, mediu exatamente isso, e o resultado é curioso. Usar a média dos vetores do BERT, ou o vetor do <code>[CLS]</code>, como embedding de frase deu resultado <strong>pior do que uma receita bem mais antiga e simples</strong>: o <a href="https://nlp.stanford.edu/projects/glove/" target="_blank" rel="noopener">GloVe</a>. O GloVe é de 2014, da mesma geração do word2vec que falei no post 1. Nele cada palavra tem um vetor fixo, que não muda com o contexto, e o embedding de uma frase é só a média dos vetores das palavras dela. É o jeito mais simples possível de montar um vetor de frase, e mesmo assim ganhou. Em sete tarefas de similaridade entre frases, a média do BERT ficou com correlação média de 54,81 (numa escala até 100) e o <code>[CLS]</code>, com 29,19, os dois abaixo do GloVe.</p>
+          <p>Por que isso acontece? Pense em agulhas de bússola. Cada texto vira uma agulha apontando para algum lado, e o cosseno, que vimos no post 1, mede o ângulo entre duas agulhas: ângulo pequeno, cosseno alto, textos considerados parecidos. O ideal seria que textos sobre dengue apontassem para um lado, textos sobre gripe para outro e textos sobre pressão alta para outro bem diferente. <a href="https://arxiv.org/abs/1909.00512" target="_blank" rel="noopener">Um estudo de 2019</a>, do pesquisador Kawin Ethayarajh, mostrou que nos encoders como o BERT os vetores das palavras não se espalham assim: ficam quase todos apontando para o mesmo lado, espremidos num cone estreito. Os ângulos ficam pequenos, os cossenos ficam parecidos, e a diferença entre o texto certo e um texto qualquer vira questão de casas decimais. Você vai ver isso no teste do fim do post, em que o BERTimbau erra o primeiro lugar por 0,004.</p>
+          <figure class="post-figure"><img src="../assets/blog/como-um-modelo-aprende-a-gerar-embeddings/image-kv6d.webp" alt="À esquerda, vetores espremidos num cone: tudo parece parecido com tudo. À direita, cada assunto aponta para um lado e o cosseno consegue separar." loading="lazy"><figcaption>À esquerda, vetores espremidos num cone: tudo parece parecido com tudo. À direita, cada assunto aponta para um lado e o cosseno consegue separar.</figcaption></figure>
+          <p>Tem uma comparação de que eu gosto. O encoder é alguém que leu uma biblioteca inteira e escreve muito bem. O modelo de embeddings é alguém que também leu tudo, mas foi treinado para outra coisa: organizar a biblioteca, colocando cada livro perto dos que tratam do mesmo assunto. A primeira pessoa é ótima, mas não foi ela quem arrumou as estantes.</p>
+          <figure class="post-figure"><img src="../assets/blog/como-um-modelo-aprende-a-gerar-embeddings/image-j06p.webp" alt="Mesma leitura, treinos diferentes: só o modelo de embeddings organiza os textos por assunto." loading="lazy"><figcaption>Mesma leitura, treinos diferentes: só o modelo de embeddings organiza os textos por assunto.</figcaption></figure>
+          <h2>Aprender por comparação</h2>
+          <p>O treino que transforma um encoder em modelo de embeddings se chama <strong>aprendizado contrastivo</strong>. A ideia cabe numa frase: mostrar ao modelo pares de textos que deveriam ficar perto e pedir que ele aproxime esses pares e afaste o resto.</p>
+          <p>Um par pode ser uma pergunta e o trecho que responde a ela, um título e o corpo da notícia, uma pergunta de fórum e a resposta aceita. Para o nosso exemplo:</p>
+          <ul>
+          <li>pergunta: "dor atrás dos olhos e manchas vermelhas no corpo"</li>
+          <li>par positivo: "Dengue: febre alta, dor retro-orbitária, dor muscular e exantema"</li>
+          </ul>
+          <p>E os negativos, de onde vêm? Aqui entra um truque esperto. O treino acontece em lotes, por exemplo 32 pares de cada vez. Para a pergunta sobre dengue, o par certo é o texto da dengue, e <strong>os outros 31 textos do lote viram negativos de graça</strong>, porque foram escritos para outras perguntas. Isso se chama <em>in-batch negatives</em>, e é por isso que lotes maiores costumam ajudar: mais negativos sem custo extra. O <a href="https://arxiv.org/abs/2004.04906" target="_blank" rel="noopener">artigo do DPR</a>, de 2020, mostrou que esse reaproveitamento é barato e funciona muito bem para busca.</p>
+          <p>A figura mostra um lote pequeno, de quatro pares. Cada linha é uma pergunta e cada coluna, um texto. Na diagonal estão os pares certos; todo o resto vira negativo sem ninguém precisar rotular nada.</p>
+          <figure class="post-figure"><img src="../assets/blog/como-um-modelo-aprende-a-gerar-embeddings/image-32b2.webp" alt="Num lote de quatro pares, cada pergunta tem um par certo e ganha três negativos de graça: os textos das outras perguntas." loading="lazy"><figcaption>Num lote de quatro pares, cada pergunta tem um par certo e ganha três negativos de graça: os textos das outras perguntas.</figcaption></figure>
+          <h3>A conta, com números inventados</h3>
+          <p>Imagine que, no começo do treino, o modelo calcula estas similaridades entre a pergunta e quatro textos do lote:</p>
+          <table>
+          <thead>
+          <tr>
+          <th>Texto</th>
+          <th>similaridade</th>
+          </tr>
+          </thead>
+          <tbody><tr>
+          <td>Dengue (o par certo)</td>
+          <td>0,86</td>
+          </tr>
+          <tr>
+          <td>Chikungunya</td>
+          <td>0,85</td>
+          </tr>
+          <tr>
+          <td>Síndrome gripal</td>
+          <td>0,84</td>
+          </tr>
+          <tr>
+          <td>Hipertensão</td>
+          <td>0,83</td>
+          </tr>
+          </tbody></table>
+          <p>É o retrato de um modelo que ainda não aprendeu a separar: valores quase iguais para textos que deveriam ficar longe uns dos outros. A função de perda mais usada, a <strong><a href="https://arxiv.org/abs/1807.03748" target="_blank" rel="noopener">InfoNCE</a></strong>, transforma essas similaridades numa espécie de prova de múltipla escolha: "entre estes textos, qual é o par da pergunta?". Ela divide cada similaridade por um número pequeno, a <strong>temperatura</strong> (aqui, 0,05), e aplica uma softmax, que converte tudo em probabilidades que somam 1. O valor de 0,05 não é por acaso: é o padrão da biblioteca <a href="https://sbert.net/" target="_blank" rel="noopener">sentence-transformers</a>. Com os números acima, o modelo dá só <strong>33%</strong> de chance ao texto certo, e a perda fica em 1,11.</p>
+          <p>O treino ajusta os pesos do modelo para aumentar essa chance. Depois de muitos passos, as similaridades poderiam ficar assim: dengue 0,90, chikungunya 0,60, gripe 0,40, hipertensão 0,10. Agora o texto certo leva <strong>99,7%</strong> da probabilidade, e a perda cai para perto de zero. Ninguém disse ao modelo o que é dengue; ele só foi corrigido milhões de vezes até aprender a separar.</p>
+          <p>A temperatura explica uma coisa que ficou estranha no post 1: as similaridades do e5 ficaram todas entre 0,84 e 0,87. Os autores contam no <a href="https://huggingface.co/intfloat/multilingual-e5-small" target="_blank" rel="noopener">FAQ do modelo</a> que usaram uma temperatura bem baixa, de 0,01. Com temperatura baixa, pequenas diferenças de cosseno já bastam para separar o certo do errado durante o treino, e o modelo não precisa espalhar os valores. Por isso o número absoluto quase não diz nada, e o que importa é a ordem.</p>
+          <h3>Negativos difíceis</h3>
+          <p>Separar dengue de hipertensão é fácil. O que ensina de verdade é separar dengue de chikungunya, ou "dengue com sinais de alarme" de "dengue sem sinais de alarme": textos que dividem quase todas as palavras e o mesmo assunto, mas não respondem à mesma pergunta. Esses são os <strong>negativos difíceis</strong> (<em>hard negatives</em>). Um jeito clássico de encontrá-los é usar a própria busca por palavras: pegar o que o BM25 devolve de mais parecido e que não é a resposta certa. No DPR, acrescentar um único negativo desses por pergunta melhorou o resultado de forma clara. Montar bons negativos difíceis é uma parte grande do trabalho de quem treina esses modelos.</p>
+          <h2>De onde vêm os pares</h2>
+          <p>O Sentence-BERT original foi treinado com dados de inferência textual, pares de frases rotuladas por pessoas como "uma implica a outra", "uma contradiz a outra" ou "nenhuma das duas": cerca de 570 mil pares no <a href="https://nlp.stanford.edu/projects/snli/" target="_blank" rel="noopener">SNLI</a> e 430 mil no <a href="https://cims.nyu.edu/~sbowman/multinli/" target="_blank" rel="noopener">MultiNLI</a>. Funcionou, mas rotular pares à mão não escala.</p>
+          <p>Os modelos atuais apostam em volume. O <a href="https://arxiv.org/abs/2212.03533" target="_blank" rel="noopener">E5</a>, da Microsoft, foi treinado em duas etapas. Primeiro, com cerca de 270 milhões de pares tirados da web, sem rótulo manual: post e comentário do Reddit, pergunta e resposta do StackExchange, título e resumo de artigos científicos, título e texto de páginas e notícias. É supervisão fraca, porque nem todo par é perfeito, mas o volume compensa. Depois vem um ajuste fino com conjuntos rotulados de busca, como o <a href="https://microsoft.github.io/msmarco/" target="_blank" rel="noopener">MS MARCO</a>, já com negativos difíceis. A versão multilíngue, a que usei no post 1, foi pré-treinada com cerca de <strong>1 bilhão de pares</strong> em várias línguas. O <a href="https://huggingface.co/Qwen/Qwen3-Embedding-0.6B" target="_blank" rel="noopener">Qwen3-Embedding</a> vai além e usa um modelo de linguagem grande para gerar pares sintéticos de treino.</p>
+          <p>E o português? Aqui tem contribuição brasileira importante. O <strong><a href="https://huggingface.co/datasets/unicamp-dl/mmarco" target="_blank" rel="noopener">mMARCO</a></strong>, da Unicamp, traduziu o MS MARCO, o conjunto de busca mais usado do mundo, para 13 línguas, incluindo o português, e virou matéria-prima para treinar e avaliar modelos de busca na nossa língua. E do outro lado do Atlântico, o grupo PORTULAN, da Universidade de Lisboa, publicou o <strong><a href="https://arxiv.org/abs/2407.19527" target="_blank" rel="noopener">Serafim</a></strong>, uma família de encoders de frases abertos para o português.</p>
+          <h2>Por que os prefixos importam</h2>
+          <p>Lembra dos <code>query:</code> e <code>passage:</code> do código do post 1? Eles existem porque a busca é <strong>assimétrica</strong>. A pergunta costuma ser curta e informal ("dor atrás dos olhos"), e o documento, longo e técnico. São textos de naturezas diferentes, e o modelo aprende melhor quando sabe qual é qual.</p>
+          <p>Cada família resolve isso do seu jeito, e o detalhe faz diferença:</p>
+          <ul>
+          <li><strong>multilingual-e5</strong>: <code>query: </code> na pergunta e <code>passage: </code> no documento. Os autores avisam no <a href="https://huggingface.co/intfloat/multilingual-e5-small" target="_blank" rel="noopener">FAQ</a> que, sem os prefixos, o desempenho cai.</li>
+          <li><strong>Qwen3-Embedding</strong>: uma instrução só do lado da pergunta, no formato <code>Instruct: {tarefa}\nQuery: {pergunta}</code>. Os documentos vão sem nada. O <a href="https://huggingface.co/Qwen/Qwen3-Embedding-0.6B" target="_blank" rel="noopener">cartão do modelo</a> fala em perda de 1% a 5% sem a instrução e recomenda escrever a instrução em inglês, mesmo para buscar em outra língua.</li>
+          </ul>
+          <p>O erro mais comum que vejo é trocar de modelo e esquecer de trocar a convenção. Nada quebra, nenhum erro aparece, a busca só fica pior em silêncio. Vale sempre ler o cartão do modelo antes de usar. No código abaixo dá para ver isso acontecer.</p>
+          <h2>Mão na massa</h2>
+          <p>O código abaixo faz o teste que motivou este post: compara o BERTimbau usado direto, com média dos vetores, contra o multilingual-e5-small, nos mesmos documentos do post 1. Ele roda o e5 duas vezes, com e sem os prefixos, para ver o efeito deles. Roda no <a href="https://colab.research.google.com/" target="_blank" rel="noopener">Colab</a> ou num notebook comum (<code>pip install sentence-transformers</code>):</p>
+          <pre><code class="language-python">from sentence_transformers import SentenceTransformer
+
+documentos = [
+    "Dengue: febre alta, dor retro-orbitária, dor muscular e exantema",
+    "Sinais de alarme na dengue: dor abdominal intensa, vômitos persistentes e sangramento de mucosas",
+    "Chikungunya: febre e dor intensa nas articulações, que pode durar meses",
+    "Síndrome gripal: febre, tosse, coriza e dor de garganta",
+    "Hipertensão arterial: diagnóstico e acompanhamento na atenção primária",
+]
+pergunta = "dor atrás dos olhos e manchas vermelhas no corpo"
+
+def ranking(nome, prefixo_pergunta="", prefixo_doc=""):
+    modelo = SentenceTransformer(nome)
+    docs_vec = modelo.encode([prefixo_doc + d for d in documentos], normalize_embeddings=True)
+    perg_vec = modelo.encode(prefixo_pergunta + pergunta, normalize_embeddings=True)
+    sims = docs_vec @ perg_vec
+    print(f"\n{nome}  (prefixos: {'sim' if prefixo_pergunta else 'não'})")
+    for doc, s in sorted(zip(documentos, sims), key=lambda x: -x[1]):
+        print(f"  {s:.3f}  {doc[:55]}")
+
+ranking("neuralmind/bert-base-portuguese-cased")                    # encoder, média dos tokens
+ranking("intfloat/multilingual-e5-small", "query: ", "passage: ")   # modelo de embeddings
+ranking("intfloat/multilingual-e5-small")                           # o mesmo, sem prefixos</code></pre>
+          <p>Ao carregar o BERTimbau, a biblioteca mostra um relatório dizendo que alguns pesos, os que começam com <code>cls.</code>, ficaram sem uso. São as peças que o modelo usava no pré-treino, por exemplo para adivinhar a palavra escondida. Para gerar embeddings elas são descartadas, e o que sobra é o encoder, com a média dos vetores por cima. Esse relatório já resume o assunto deste post.</p>
+          <p>Quando rodei aqui, o resultado foi este:</p>
+          <pre><code>neuralmind/bert-base-portuguese-cased  (prefixos: não)
+  0.706  Sinais de alarme na dengue: dor abdominal intensa, vômi
+  0.702  Dengue: febre alta, dor retro-orbitária, dor muscular e
+  0.668  Chikungunya: febre e dor intensa nas articulações, que 
+  0.661  Síndrome gripal: febre, tosse, coriza e dor de garganta
+  0.506  Hipertensão arterial: diagnóstico e acompanhamento na a
+
+intfloat/multilingual-e5-small  (prefixos: sim)
+  0.873  Dengue: febre alta, dor retro-orbitária, dor muscular e
+  0.867  Chikungunya: febre e dor intensa nas articulações, que 
+  0.866  Sinais de alarme na dengue: dor abdominal intensa, vômi
+  0.855  Síndrome gripal: febre, tosse, coriza e dor de garganta
+  0.843  Hipertensão arterial: diagnóstico e acompanhamento na a
+
+intfloat/multilingual-e5-small  (prefixos: não)
+  0.901  Chikungunya: febre e dor intensa nas articulações, que 
+  0.896  Dengue: febre alta, dor retro-orbitária, dor muscular e
+  0.892  Sinais de alarme na dengue: dor abdominal intensa, vômi
+  0.875  Síndrome gripal: febre, tosse, coriza e dor de garganta
+  0.858  Hipertensão arterial: diagnóstico e acompanhamento na a</code></pre>
+          <p>Vale ser justo com o BERTimbau: ele não foi um desastre. Colocou os dois textos de dengue no topo e a hipertensão bem lá embaixo, porque entende português e percebe que febre, dor e manchas pertencem ao mesmo universo. Mas errou o primeiro lugar. Pôs na frente os sinais de alarme (dor abdominal, vômitos, sangramento), que não têm nada a ver com dor atrás dos olhos, e por uma diferença de 0,004. É o jeito de errar de quem conhece o assunto, mas nunca foi treinado para responder "qual destes textos responde a esta pergunta?". O e5 com prefixos, que repete o resultado do post 1, acerta o primeiro lugar.</p>
+          <p>A terceira rodada foi a que mais me chamou atenção. O mesmo e5, só que sem os prefixos, coloca a chikungunya em primeiro e a dengue em segundo. Nenhum erro, nenhum aviso: a busca simplesmente piorou em silêncio, exatamente como descrevi na seção anterior. Os valores também subiram todos, para a faixa de 0,86 a 0,90.</p>
+          <p>Dois cuidados antes de tirar conclusões. Primeiro, números de modelos diferentes não se comparam: o BERTimbau ir de 0,51 a 0,71 e o e5 de 0,84 a 0,87 não quer dizer que um separa melhor que o outro, porque cada modelo tem a sua escala. O que se compara é a ordem. Segundo, uma pergunta e cinco documentos são uma demonstração, não uma medição. Repare como a margem entre os três primeiros do e5 é apertada. Comparar modelos de verdade exige centenas de perguntas e métricas próprias, que são o assunto dos posts 5 e 6.</p>
+          <p class="post-note">Os exemplos de saúde deste post são didáticos e simplificados. Não são orientação médica: diante de sintomas, procure um serviço de saúde.</p>
+
+          <h2>E se eu quiser treinar o meu?</h2>
+          <p>Dá, e não é tão difícil quanto parece. Com a biblioteca <code>sentence-transformers</code>, o caminho mais curto é juntar pares (pergunta, trecho certo) do seu domínio e ajustar um modelo que já existe com a <a href="https://sbert.net/docs/package_reference/sentence_transformer/losses.html#multiplenegativesrankingloss" target="_blank" rel="noopener"><code>MultipleNegativesRankingLoss</code></a>, que é justamente a InfoNCE com negativos do próprio lote. A documentação recomenda lotes grandes, pelo motivo que vimos acima. O <a href="https://huggingface.co/blog/train-sentence-transformers" target="_blank" rel="noopener">tutorial do Tom Aarsen</a>, na seção de referências, mostra o passo a passo. Na maioria dos casos, porém, um bom modelo pronto resolve, e a primeira pergunta deveria ser outra: o modelo que já existe é bom o bastante para os meus dados? Saber responder isso com números é o assunto do post 5.</p>
+          <h2>Para fechar</h2>
+          <p>Se tiver que guardar uma frase deste post, é esta: <strong>um modelo de embeddings é um encoder que foi treinado por comparação.</strong> Entender a língua vem do pré-treino; saber colocar textos parecidos perto um do outro vem do treino contrastivo, com pares, negativos e uma temperatura. E cada modelo carrega as convenções do jeito como foi treinado, como os prefixos e a escala das similaridades.</p>
+          <p>No próximo post a gente sai do modelo e vai para a busca em si: como encontrar os vizinhos mais próximos entre milhões de vetores sem comparar a pergunta com um por um.</p>
+          <h2>Para ir mais fundo</h2>
+          <p><strong>Livros</strong></p>
+          <ul>
+          <li>Jurafsky, D.; Martin, J. H. <em>Speech and Language Processing</em>, 3ª ed. (rascunho). <a href="https://web.stanford.edu/~jurafsky/slp3/" target="_blank" rel="noopener">Online e gratuito</a>. O capítulo de recuperação de informação e RAG conecta embeddings e busca, e vai servir para os próximos posts também.</li>
+          <li>Caseli, H. M.; Nunes, M. G. V. (orgs.). <em>Processamento de Linguagem Natural: Conceitos, Técnicas e Aplicações em Português</em>. 4ª ed., BPLN, 2026. <a href="https://brasileiraspln.ufscar.br/livro-pln-4ed-vol1/" target="_blank" rel="noopener">Online e gratuito</a>. O capítulo 10, "Representação vetorial e semântica distribucional", é a melhor porta de entrada em português.</li>
+          </ul>
+          <p><strong>Artigos</strong></p>
+          <ul>
+          <li>Reimers, N.; Gurevych, I. <a href="https://arxiv.org/abs/1908.10084" target="_blank" rel="noopener">Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks</a>. EMNLP, 2019. De onde vêm os números do BERT contra o GloVe, e a proposta de treinar o encoder para gerar vetores de frase.</li>
+          <li>Ethayarajh, K. <a href="https://arxiv.org/abs/1909.00512" target="_blank" rel="noopener">How Contextual are Contextualized Word Representations?</a> EMNLP, 2019. O estudo que mostrou os vetores espremidos num cone estreito.</li>
+          <li>van den Oord, A.; Li, Y.; Vinyals, O. <a href="https://arxiv.org/abs/1807.03748" target="_blank" rel="noopener">Representation Learning with Contrastive Predictive Coding</a>. 2018. A origem da perda InfoNCE.</li>
+          <li>Karpukhin, V. et al. <a href="https://arxiv.org/abs/2004.04906" target="_blank" rel="noopener">Dense Passage Retrieval for Open-Domain Question Answering</a>. EMNLP, 2020. Negativos do próprio lote e negativos difíceis vindos do BM25, na prática.</li>
+          <li>Wang, L. et al. <a href="https://arxiv.org/abs/2212.03533" target="_blank" rel="noopener">Text Embeddings by Weakly-Supervised Contrastive Pre-training</a>. 2022. O E5: pares tirados da web e treino em duas etapas.</li>
+          <li>Wang, L. et al. <a href="https://arxiv.org/abs/2402.05672" target="_blank" rel="noopener">Multilingual E5 Text Embeddings: A Technical Report</a>. 2024. A versão multilíngue, com 1 bilhão de pares.</li>
+          <li>Zhang, Y. et al. <a href="https://arxiv.org/abs/2506.05176" target="_blank" rel="noopener">Qwen3 Embedding: Advancing Text Embedding and Reranking Through Foundation Models</a>. 2025. Como usar um modelo de linguagem grande para gerar dados de treino.</li>
+          </ul>
+          <p><strong>Em português</strong></p>
+          <ul>
+          <li>Souza, F.; Nogueira, R.; Lotufo, R. <a href="https://link.springer.com/chapter/10.1007/978-3-030-61377-8_28" target="_blank" rel="noopener">BERTimbau: Pretrained BERT Models for Brazilian Portuguese</a>. BRACIS, 2020. O encoder usado como contraexemplo, com os modelos <a href="https://huggingface.co/neuralmind/bert-base-portuguese-cased" target="_blank" rel="noopener">no Hugging Face</a>.</li>
+          <li>Bonifacio, L. et al. <a href="https://arxiv.org/abs/2108.13897" target="_blank" rel="noopener">mMARCO: A Multilingual Version of the MS MARCO Passage Ranking Dataset</a>. 2021. O MS MARCO em português, feito na Unicamp; os dados estão <a href="https://huggingface.co/datasets/unicamp-dl/mmarco" target="_blank" rel="noopener">no Hugging Face</a>.</li>
+          <li>Gomes, L. et al. <a href="https://arxiv.org/abs/2407.19527" target="_blank" rel="noopener">Open Sentence Embeddings for Portuguese with the Serafim PT* encoders family</a>. 2024. Encoders de frases abertos para o português, do grupo PORTULAN.</li>
+          </ul>
+          <p><strong>Blogs e documentação</strong></p>
+          <ul>
+          <li>Weng, L. <a href="https://lilianweng.github.io/posts/2021-05-31-contrastive/" target="_blank" rel="noopener">Contrastive Representation Learning</a>. 2021. O panorama mais completo que conheço sobre perdas contrastivas, lotes grandes e negativos difíceis.</li>
+          <li>Aarsen, T. <a href="https://huggingface.co/blog/train-sentence-transformers" target="_blank" rel="noopener">Training and Finetuning Embedding Models with Sentence Transformers</a>. Hugging Face, 2024. O passo a passo para treinar o seu, com a <code>MultipleNegativesRankingLoss</code>.</li>
+          <li>intfloat. <a href="https://huggingface.co/intfloat/multilingual-e5-small" target="_blank" rel="noopener">Cartão do multilingual-e5-small</a>. O FAQ explica os prefixos e por que as similaridades ficam entre 0,7 e 1,0.</li>
+          </ul>
+        </div>
+      </article>
+      <a class="section-link" href="../blog.html">Voltar ao blog</a>
+    </main>
+    <footer class="footer"><p>© <span id="year"></span> Sebastião Rogério.</p><a href="../index.html">Início</a></footer>
+    <script src="../script.js"></script>
+  </body>
+</html>
