@@ -1,4 +1,4 @@
-/* Camada interativa: busca global, animações, demo semântica e filtros.
+/* Camada interativa: busca global, animações e filtros.
    Usa as variáveis de cor do styles.css, então funciona nos temas claro e escuro. */
 
 /* ---------- Botão de busca na navegação ---------- */
@@ -119,42 +119,12 @@ body.cmdk-open { overflow: hidden; }
 /* ---------- Entrada ao rolar ---------- */
 .reveal {
   opacity: 0;
-  transform: translateY(18px);
+  transform: translateY(12px);
   transition: opacity 600ms ease, transform 600ms cubic-bezier(.2,.8,.2,1);
 }
 .reveal.is-visible { opacity: 1; transform: none; }
-.blog-grid .reveal:nth-child(2) { transition-delay: 80ms; }
-.blog-grid .reveal:nth-child(3) { transition-delay: 160ms; }
-
-/* ---------- Brilho que segue o mouse ---------- */
-.blog-card,
-.pub,
-.cv-what,
-.profile-panel {
-  position: relative;
-  isolation: isolate;
-}
-.blog-card::after,
-.pub::after,
-.cv-what::after,
-.profile-panel::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: inherit;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 220ms ease;
-  background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%),
-    color-mix(in srgb, var(--teal) 14%, transparent), transparent 65%);
-}
-.blog-card:hover::after,
-.pub:hover::after,
-.cv-what:hover::after,
-.profile-panel:hover::after { opacity: 1; }
-.blog-card { transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease; }
-.blog-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: color-mix(in srgb, var(--teal) 40%, var(--line)); }
+.work-grid .reveal:nth-child(3n+2) { transition-delay: 70ms; }
+.work-grid .reveal:nth-child(3n) { transition-delay: 140ms; }
 
 /* ---------- Chips e barras de filtro ---------- */
 .filter-bar {
@@ -163,9 +133,7 @@ body.cmdk-open { overflow: hidden; }
   gap: 8px;
   margin: 0 0 28px;
 }
-.filter-bar .chip,
-.demo-chip,
-.demo-mode button {
+.filter-bar .chip {
   padding: 7px 14px;
   border: 1px solid var(--line);
   border-radius: 999px;
@@ -177,12 +145,8 @@ body.cmdk-open { overflow: hidden; }
   cursor: pointer;
   transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
 }
-.filter-bar .chip:hover,
-.demo-chip:hover,
-.demo-mode button:hover { border-color: var(--teal); }
-.filter-bar .chip.is-active,
-.demo-chip.is-active,
-.demo-mode button.is-active {
+.filter-bar .chip:hover { border-color: var(--teal); }
+.filter-bar .chip.is-active {
   background: var(--ink);
   border-color: var(--ink);
   color: var(--bg);
@@ -209,51 +173,8 @@ body.cmdk-open { overflow: hidden; }
 .pub-toolbar .filter-bar { margin-bottom: 10px; }
 .pub-counter { margin: 0; color: var(--muted); font-size: 0.88rem; }
 
-/* ---------- Demo de busca semântica ---------- */
-.demo-sem {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 28px;
-  padding: 28px;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: var(--surface);
-}
-.demo-intro { grid-column: 1 / -1; margin: 0; color: var(--muted); max-width: 70ch; }
-.demo-intro a { color: var(--teal); font-weight: 600; }
-.demo-chips { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; }
-.demo-chip { font-size: 0.85rem; text-align: left; }
-.demo-map { width: 100%; height: auto; overflow: visible; }
-.demo-tri { fill: color-mix(in srgb, var(--teal) 5%, transparent); stroke: var(--line); stroke-dasharray: 4 6; }
-.demo-axis { fill: var(--muted); font-size: 12px; font-weight: 600; letter-spacing: .03em; }
-.demo-doc { fill: var(--muted); opacity: .55; transition: fill 240ms ease, opacity 240ms ease, r 240ms ease; cursor: help; }
-.demo-doc.is-top { fill: var(--teal); opacity: 1; r: 8.5; }
-.demo-query { fill: var(--coral); transition: cx 500ms cubic-bezier(.2,.8,.2,1), cy 500ms cubic-bezier(.2,.8,.2,1); }
-.demo-halo {
-  fill: none; stroke: var(--coral); stroke-opacity: .45; stroke-dasharray: 3 5;
-  transition: cx 500ms cubic-bezier(.2,.8,.2,1), cy 500ms cubic-bezier(.2,.8,.2,1);
-  animation: demo-spin 12s linear infinite; transform-box: fill-box; transform-origin: center;
-}
-.demo-link { stroke: var(--teal); stroke-width: 1.6; stroke-opacity: .7; stroke-dasharray: 200; stroke-dashoffset: 200; animation: demo-draw 600ms ease forwards; }
-@keyframes demo-draw { to { stroke-dashoffset: 0; } }
-@keyframes demo-spin { to { transform: rotate(360deg); } }
-.demo-side { display: flex; flex-direction: column; gap: 14px; }
-.demo-mode { display: inline-flex; gap: 6px; }
-.demo-results { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
-.demo-row-top { display: flex; align-items: baseline; gap: 10px; }
-.demo-pos { flex: none; width: 20px; color: var(--muted); font-weight: 700; font-size: .85rem; }
-.demo-doc-title { flex: 1; font-size: .92rem; }
-.demo-score { flex: none; font: 600 .82rem ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--teal); }
-.demo-bar { height: 6px; margin: 6px 0 0 30px; border-radius: 999px; background: color-mix(in srgb, var(--line) 70%, transparent); overflow: hidden; }
-.demo-bar span { display: block; height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, var(--teal), var(--teal-dark)); transition: width 600ms cubic-bezier(.2,.8,.2,1); }
-.demo-common { margin: 4px 0 0 30px; font-size: .78rem; color: var(--coral); }
-.demo-note { margin: 0; font-size: .8rem; color: var(--muted); }
-@media (max-width: 860px) {
-  .demo-sem { grid-template-columns: 1fr; padding: 20px; }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; }
-  .demo-halo, .demo-link { animation: none; stroke-dashoffset: 0; }
-  .blog-card:hover { transform: none; }
+  .blog-card:hover, .work-card:hover { transform: none; }
+  .work-card:hover .work-thumb img { transform: none; }
 }

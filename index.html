@@ -15,7 +15,8 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css?v=20260926f" />
-    <link rel="stylesheet" href="interativo.css?v=20261219" />
+    <link rel="stylesheet" href="interativo.css?v=20261219b" />
+    <link rel="stylesheet" href="tema.css?v=20261219b" />
   </head>
   <body>
     <header class="site-header" id="topo">
@@ -25,11 +26,7 @@
           <span>Sebastião Rogério</span>
         </a>
         <div class="menu" id="menu">
-          <a href="sobre.html">Sobre</a>
-          <a href="materiais.html">Materiais</a>
-          <a href="blog.html">Blog</a>
-          <a href="publicacoes.html">Publicações</a>
-          <a href="contato.html">Contato</a>
+          <a href="sobre.html">Sobre</a><a href="projetos.html">Projetos</a><a href="blog.html">Blog</a><a href="publicacoes.html">Publicações</a><a href="materiais.html">Materiais</a><a href="contato.html">Contato</a>
         </div>
         <div class="nav-tools">
           <button class="theme-toggle" type="button" aria-label="Alternar tema claro ou escuro">
@@ -45,28 +42,17 @@
     </header>
 
     <main>
-      <section class="hero section">
-        <div class="hero-copy">
-          <p class="eyebrow">Busca, IA e educação em computação</p>
+      <section class="section intro">
+        <div class="intro-text">
+          <p class="eyebrow">Caruaru, PE · Brasil</p>
           <h1>Sebastião Rogério</h1>
-          <p class="role">
-            System Analyst no time de IA da FCx Labs, onde sou Tech Lead do time de busca,
-            e professor universitário na Faculdade SENAC Caruaru. Pesquisador em IA aplicada
-            à saúde no dotLAB Brazil e doutor em Engenharia da Computação.
-          </p>
-          <div class="hero-actions" aria-label="Ações principais">
-            <a class="button primary" href="sobre.html">Sobre mim</a>
-            <a class="button secondary" href="contato.html">Entrar em contato</a>
+          <p class="intro-role">System Analyst e Tech Lead de busca no time de IA da FCx Labs, professor universitário na Faculdade SENAC Caruaru e pesquisador em IA aplicada à saúde no dotLAB Brazil.</p>
+          <p class="intro-bio">Doutor em Engenharia da Computação pela UPE. Trabalho com busca semântica e recuperação de informação, ensino desenvolvimento de software e construo sistemas web para instituições, igrejas e projetos de pesquisa.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="projetos.html">Ver projetos</a>
+            <a class="button secondary" href="sobre.html">Sobre mim</a>
           </div>
-        </div>
-
-        <aside class="profile-panel" aria-label="Resumo do perfil">
-          <img
-            src="assets/sebastiao-rogerio.jpeg"
-            alt="Foto de Sebastião Rogério"
-            class="profile-photo"
-          />
-          <div class="profile-socials" aria-label="Links profissionais e acadêmicos">
+          <div class="icon-links" aria-label="Links profissionais e acadêmicos">
             <a href="https://github.com/sebastrogers" target="_blank" rel="noreferrer" aria-label="GitHub">
               <svg class="brand-icon brand-icon--github" viewBox="0 0 16 16" aria-hidden="true">
                 <path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z" />
@@ -97,61 +83,89 @@
               </svg>
             </a>
           </div>
-          <div>
-            <p class="profile-name">Sebastião Rogério</p>
-            <p class="profile-title">System Analyst · Professor universitário</p>
-          </div>
-          <dl class="quick-info">
-            <div>
-              <dt>Localização</dt>
-              <dd>Caruaru, PE · Brasil</dd>
-            </div>
-            <div>
-              <dt>Atuação</dt>
-              <dd>FCx Labs · SENAC Caruaru</dd>
-            </div>
-            <div>
-              <dt>Foco</dt>
-              <dd>ML, MLOps, GenAI, Semantic Search, RI</dd>
-            </div>
-          </dl>
-        </aside>
+        </div>
+        <img src="assets/sebastiao-rogerio.jpeg" alt="Foto de Sebastião Rogério" class="intro-photo" />
       </section>
 
-      <section class="section" id="blog">
-        <div class="section-heading">
-          <p class="eyebrow">Blog</p>
-          <h2>Textos recentes</h2>
+      <section class="section" aria-labelledby="atualmente">
+        <p class="eyebrow" id="atualmente">Atualmente</p>
+        <div class="now-grid">
+          <div class="now-item">
+            <p class="now-org">FCx Labs</p>
+            <h3>System Analyst · Tech Lead de busca</h3>
+            <p>Busca e recuperação de informação sobre dados em larga escala, no time de IA.</p>
+          </div>
+          <div class="now-item">
+            <p class="now-org">Faculdade SENAC Caruaru</p>
+            <h3>Professor universitário</h3>
+            <p>Coding, Cloud Computing e Engenharia de Requisitos em Análise e Desenvolvimento de Sistemas.</p>
+          </div>
+          <div class="now-item">
+            <p class="now-org">dotLAB Brazil · UPE</p>
+            <h3>Pesquisador</h3>
+            <p>IA aplicada à saúde: arboviroses, malária e hanseníase, com coorientação de mestrado.</p>
+          </div>
         </div>
-        <div class="blog-grid">
-          <article class="blog-card">
-            <p class="blog-meta">Busca semântica · 23 nov 2026</p>
-            <h3>Como um modelo aprende a gerar embeddings</h3>
-            <p>Segundo post da série sobre busca semântica: por que o BERTimbau, que entende português tão bem, não serve direto para busca, e como o aprendizado contrastivo transforma um encoder num modelo de embeddings.</p>
-            <a href="posts/como-um-modelo-aprende-a-gerar-embeddings.html">Ler texto</a>
-          </article>
-          <article class="blog-card">
-            <p class="blog-meta">Busca semântica · 26 set 2026</p>
-            <h3>O que é um embedding, afinal?</h3>
-            <p>Primeiro post da série sobre busca semântica: por que &quot;dor atrás dos olhos&quot; não encontra &quot;dor retro-orbitária&quot;, o que é um embedding e como transformar texto em vetores que carregam significado.</p>
-            <a href="posts/o-que-e-um-embedding-afinal.html">Ler texto</a>
-          </article>
-          <article class="blog-card">
-            <p class="blog-meta">Educação · 23 set 2026</p>
-            <h3>Aprender jogando: uma fazenda e uma software house em sala de aula</h3>
-            <p>Como transformei as disciplinas de Coding e Engenharia de Requisitos do SENAC em dois jogos, com uma ajudinha da IA generativa. Com vídeos e link para jogar.</p>
-            <a href="posts/aprender-jogando-fazenda-e-software-house.html">Ler texto</a>
-          </article>
+      </section>
+
+      <section class="section" aria-labelledby="projetos-destaque">
+        <div class="row-heading">
+          <div>
+            <p class="eyebrow">Portfólio</p>
+            <h2 id="projetos-destaque">Projetos selecionados</h2>
+          </div>
+          <a class="section-link" href="projetos.html">Todos os projetos</a>
         </div>
+        <div class="work-grid">
+          <a class="work-card" href="projetos.html#esteadeb-pe">
+            <div class="work-thumb"><img src="assets/projetos/esteadeb-pe.jpg" alt="" loading="lazy" /></div>
+            <div class="work-body">
+              <div class="work-meta"><span class="work-kind">Sistema</span><span class="status status--demo">Demonstração</span></div>
+              <h3>ESTEADEB-PE</h3>
+              <p>Site e gestão acadêmica para a Escola de Teologia da IEADPE.</p>
+            </div>
+          </a>
+          <a class="work-card" href="projetos.html#degrau-zero">
+            <div class="work-thumb"><img src="assets/projetos/degrau-zero.jpg" alt="" loading="lazy" /></div>
+            <div class="work-body">
+              <div class="work-meta"><span class="work-kind">Plataforma</span><span class="status status--demo">Demonstração</span></div>
+              <h3>Degrau Zero</h3>
+              <p>Primeira oportunidade em tecnologia para estudantes de Caruaru.</p>
+            </div>
+          </a>
+          <a class="work-card" href="projetos.html#valeria">
+            <div class="work-thumb"><img src="assets/projetos/valeria.jpg" alt="" loading="lazy" /></div>
+            <div class="work-body">
+              <div class="work-meta"><span class="work-kind">Pesquisa</span><span class="status status--live">No ar</span></div>
+              <h3>VALERIA</h3>
+              <p>Apoio ao diagnóstico de arboviroses com machine learning e MLOps na AWS.</p>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="textos">
+        <div class="row-heading">
+          <div>
+            <p class="eyebrow">Blog</p>
+            <h2 id="textos">Textos recentes</h2>
+          </div>
+          <a class="section-link" href="blog.html">Todos os textos</a>
+        </div>
+        <ul class="post-list">
+          <li><a href="posts/como-um-modelo-aprende-a-gerar-embeddings.html"><span class="post-date">23 nov 2026</span><span class="post-title">Como um modelo aprende a gerar embeddings</span><span class="post-tag">Busca semântica</span></a></li>
+          <li><a href="posts/o-que-e-um-embedding-afinal.html"><span class="post-date">26 set 2026</span><span class="post-title">O que é um embedding, afinal?</span><span class="post-tag">Busca semântica</span></a></li>
+          <li><a href="posts/aprender-jogando-fazenda-e-software-house.html"><span class="post-date">23 set 2026</span><span class="post-title">Aprender jogando: uma fazenda e uma software house em sala de aula</span><span class="post-tag">Educação</span></a></li>
+        </ul>
       </section>
     </main>
 
     <footer class="footer">
-      <p>© <span id="year"></span> Sebastião Rogério. Feito para GitHub Pages.</p>
+      <p>© <span id="year"></span> Sebastião Rogério</p>
       <a href="index.html">Início</a>
     </footer>
 
     <script src="script.js"></script>
-    <script src="interativo.js?v=20261219"></script>
+    <script src="interativo.js?v=20261219b"></script>
   </body>
 </html>

@@ -1,8 +1,8 @@
 /*
  * Camada interativa do site.
  * - Busca global (Ctrl/Cmd+K ou "/") em páginas, posts, materiais e publicações
- * - Animação de entrada ao rolar e brilho que segue o mouse nos cards
- * - Demo de busca semântica na página inicial (#demo-semantica)
+ * - Animação de entrada ao rolar
+ * - Filtro da página de projetos
  * - Filtros da trajetória (sobre.html) e das publicações (publicacoes.html)
  * Tudo funciona sem dependências e respeita prefers-reduced-motion.
  */
@@ -34,6 +34,7 @@
   var PAGINAS = [
     { tipo: "Página", titulo: "Início", url: "index.html", texto: "inicio home portfolio" },
     { tipo: "Página", titulo: "Sobre", url: "sobre.html", texto: "trajetoria formacao premios curriculo fcx labs senac dotlab" },
+    { tipo: "Página", titulo: "Projetos", url: "projetos.html", texto: "portfolio sistemas sites pesquisa dados abertos esteadeb sgme degrau zero revestidos conferencia missionaria livraria valeria iara mendeley datasets" },
     { tipo: "Página", titulo: "Materiais didáticos", url: "materiais.html", texto: "aulas roteiros coding cloud requisitos senac ensino" },
     { tipo: "Página", titulo: "Blog", url: "blog.html", texto: "textos posts busca semantica embeddings educacao" },
     { tipo: "Página", titulo: "Publicações", url: "publicacoes.html", texto: "artigos producao academica scholar orcid lattes" },
@@ -266,7 +267,7 @@
 
   function montarAnimacoes() {
     var alvos = document.querySelectorAll(
-      ".section-heading, .blog-card, .cv-item, .pub, .pub-group-head, .about-title, .demo-sem, .discipline, .contact-list, .profile-panel"
+      ".section-heading, .row-heading, .blog-card, .work-card, .now-grid, .post-list, .data-list, .cv-item, .pub-group-head, .about-title, .discipline, .contact-list"
     );
     if (!reduzMovimento && "IntersectionObserver" in window) {
       var obs = new IntersectionObserver(function (entradas) {
@@ -283,167 +284,28 @@
       });
     }
 
-    document.addEventListener("pointermove", function (e) {
-      var card = e.target.closest && e.target.closest(".blog-card, .pub, .cv-what, .profile-panel");
-      if (!card) return;
-      var r = card.getBoundingClientRect();
-      card.style.setProperty("--mx", (e.clientX - r.left) + "px");
-      card.style.setProperty("--my", (e.clientY - r.top) + "px");
-    });
   }
 
   /* ------------------------------------------------------------------ */
-  /* Demo de busca semântica (index.html)                                */
+  /* Filtro de projetos (projetos.html)                                  */
   /* ------------------------------------------------------------------ */
 
-  function montarDemo() {
-    var raiz = document.getElementById("demo-semantica");
-    if (!raiz) return;
-
-    // Vetores feitos à mão, como no post 1: [arbovirose, respiratório, cardiovascular]
-    var DOCS = [
-      { t: "Dengue: febre alta, dor retro-orbitária e exantema", v: [0.9, 0.1, 0.0] },
-      { t: "Chikungunya: febre e artralgia intensa nas mãos e pés", v: [0.85, 0.05, 0.1] },
-      { t: "Zika: exantema pruriginoso e hiperemia conjuntival", v: [0.7, 0.2, 0.1] },
-      { t: "Síndrome gripal: febre, tosse e coriza", v: [0.1, 0.9, 0.0] },
-      { t: "Asma: sibilância e dispneia noturna", v: [0.0, 0.85, 0.15] },
-      { t: "Hipertensão arterial na atenção primária", v: [0.0, 0.0, 0.95] },
-      { t: "Infarto: dor torácica irradiando para o braço esquerdo", v: [0.05, 0.15, 0.85] },
-      { t: "Crise hipertensiva com cefaleia e alteração visual", v: [0.05, 0.05, 0.9] }
-    ];
-    var QUERIES = [
-      { t: "dor atrás dos olhos e manchas vermelhas no corpo", v: [0.85, 0.15, 0.0] },
-      { t: "as juntas das mãos estão inchadas desde a febre", v: [0.85, 0.05, 0.1] },
-      { t: "nariz escorrendo, garganta arranhando e tosse", v: [0.15, 0.85, 0.0] },
-      { t: "aperto no peito que vai para o braço", v: [0.05, 0.15, 0.85] },
-      { t: "a pressão deu 15 por 10 e a vista embaçou", v: [0.0, 0.03, 0.97] }
-    ];
-    var STOP = "a o e de do da dos das no na nos nas em para por com que um uma os as".split(" ");
-
-    function cos(a, b) {
-      var d = 0, na = 0, nb = 0;
-      for (var i = 0; i < a.length; i++) { d += a[i] * b[i]; na += a[i] * a[i]; nb += b[i] * b[i]; }
-      return na && nb ? d / Math.sqrt(na * nb) : 0;
-    }
-    function palavras(s) {
-      return semAcento(s).match(/[a-z]+/g).filter(function (w) { return w.length > 2 && STOP.indexOf(w) === -1; });
-    }
-    function emComum(q, d) {
-      var pd = palavras(d);
-      return palavras(q).filter(function (w) {
-        return pd.some(function (x) { return x === w || (w.length > 4 && x.slice(0, 5) === w.slice(0, 5)); });
-      });
-    }
-
-    var chips = raiz.querySelector(".demo-chips");
-    var svg = raiz.querySelector(".demo-map");
-    var lista = raiz.querySelector(".demo-results");
-    var modoBtns = raiz.querySelectorAll("[data-modo]");
-    var modo = "semantica";
-    var atual = 0;
-    var NS = "http://www.w3.org/2000/svg";
-
-    // Projeção do "triângulo" de 3 dimensões para 2D (coordenadas baricêntricas)
-    var VERT = [[60, 250], [240, 40], [420, 250]];
-    // a raiz quadrada só afasta os pontos dos cantos no desenho; o cosseno usa os vetores originais
-    function proj(v0) {
-      var v = v0.map(Math.sqrt);
-      var s = v[0] + v[1] + v[2] || 1;
-      return [
-        (v[0] * VERT[0][0] + v[1] * VERT[1][0] + v[2] * VERT[2][0]) / s,
-        (v[0] * VERT[0][1] + v[1] * VERT[1][1] + v[2] * VERT[2][1]) / s
-      ];
-    }
-    function sv(tag, attrs, pai) {
-      var e = document.createElementNS(NS, tag);
-      for (var k in attrs) e.setAttribute(k, attrs[k]);
-      (pai || svg).appendChild(e);
-      return e;
-    }
-
-    sv("polygon", { points: VERT.map(function (p) { return p.join(","); }).join(" "), class: "demo-tri" });
-    [["arbovirose", VERT[0], "start", 0, 24], ["respiratório", VERT[1], "middle", 0, -14], ["cardiovascular", VERT[2], "end", 0, 24]].forEach(function (a) {
-      var t = sv("text", { x: a[1][0] + a[3], y: a[1][1] + a[4], "text-anchor": a[2], class: "demo-axis" });
-      t.textContent = a[0];
-    });
-    var linhas = sv("g", {});
-    var pontos = DOCS.map(function (d) {
-      var p = proj(d.v);
-      var c = sv("circle", { cx: p[0], cy: p[1], r: 7, class: "demo-doc" });
-      var tt = sv("title", {}, c);
-      tt.textContent = d.t;
-      return c;
-    });
-    var qp = sv("circle", { r: 10, class: "demo-query" });
-    var halo = sv("circle", { r: 26, class: "demo-halo" });
-
-    QUERIES.forEach(function (q, i) {
-      var b = el("button", "chip demo-chip", "“" + q.t + "”");
-      b.type = "button";
-      b.addEventListener("click", function () { atual = i; atualizar(); });
-      chips.appendChild(b);
-    });
-    modoBtns.forEach(function (b) {
-      b.addEventListener("click", function () { modo = b.dataset.modo; atualizar(); });
-    });
-
-    function atualizar() {
-      var q = QUERIES[atual];
-      Array.prototype.forEach.call(chips.children, function (b, i) {
-        b.classList.toggle("is-active", i === atual);
-        b.setAttribute("aria-pressed", String(i === atual));
-      });
-      modoBtns.forEach(function (b) {
-        b.classList.toggle("is-active", b.dataset.modo === modo);
-        b.setAttribute("aria-pressed", String(b.dataset.modo === modo));
-      });
-
-      var ranking = DOCS.map(function (d, i) {
-        var comum = emComum(q.t, d.t);
-        return { i: i, d: d, cos: cos(q.v, d.v), comum: comum, score: modo === "semantica" ? cos(q.v, d.v) : comum.length };
-      }).sort(function (a, b) {
-        // empate na busca por palavras fica na ordem original, sem ajuda da semântica
-        return b.score - a.score || (modo === "semantica" ? 0 : a.i - b.i);
-      });
-
-      var p = proj(q.v);
-      qp.setAttribute("cx", p[0]); qp.setAttribute("cy", p[1]);
-      halo.setAttribute("cx", p[0]); halo.setAttribute("cy", p[1]);
-
-      linhas.innerHTML = "";
-      pontos.forEach(function (c) { c.classList.remove("is-top"); });
-      ranking.slice(0, 3).forEach(function (r) {
-        if (modo === "palavras" && r.score === 0) return;
-        var pd = proj(r.d.v);
-        sv("line", { x1: p[0], y1: p[1], x2: pd[0], y2: pd[1], class: "demo-link" }, linhas);
-        pontos[r.i].classList.add("is-top");
-      });
-
-      lista.innerHTML = "";
-      var max = modo === "semantica" ? 1 : Math.max(1, ranking[0].score);
-      ranking.slice(0, 4).forEach(function (r, pos) {
-        var li = el("li", "demo-row");
-        var topo = el("div", "demo-row-top");
-        topo.appendChild(el("span", "demo-pos", String(pos + 1)));
-        topo.appendChild(el("span", "demo-doc-title", r.d.t));
-        var valor = modo === "semantica"
-          ? r.cos.toFixed(2)
-          : r.score + (r.score === 1 ? " palavra" : " palavras");
-        topo.appendChild(el("span", "demo-score", valor));
-        li.appendChild(topo);
-        var barra = el("div", "demo-bar");
-        var fill = el("span");
-        barra.appendChild(fill);
-        li.appendChild(barra);
-        if (modo === "palavras" && r.comum.length) li.appendChild(el("p", "demo-common", "em comum: " + r.comum.join(", ")));
-        lista.appendChild(li);
-        requestAnimationFrame(function () {
-          fill.style.width = Math.max(2, (r.score / max) * 100) + "%";
+  function montarFiltroProjetos() {
+    var barra = document.getElementById("filtro-projetos");
+    if (!barra) return;
+    var cards = document.querySelectorAll(".work-card[data-cat]");
+    barra.querySelectorAll("[data-filtro]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var f = b.dataset.filtro;
+        barra.querySelectorAll("[data-filtro]").forEach(function (x) {
+          x.classList.toggle("is-active", x === b);
+          x.setAttribute("aria-pressed", String(x === b));
+        });
+        cards.forEach(function (c) {
+          c.hidden = f !== "todos" && c.dataset.cat.split(" ").indexOf(f) === -1;
         });
       });
-    }
-
-    atualizar();
+    });
   }
 
   /* ------------------------------------------------------------------ */
@@ -560,7 +422,7 @@
 
   function iniciar() {
     montarBusca();
-    montarDemo();
+    montarFiltroProjetos();
     montarFiltroTrajetoria();
     montarFiltroPublicacoes();
     montarAnimacoes();
