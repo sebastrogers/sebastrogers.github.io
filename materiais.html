@@ -15,8 +15,8 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css" />
-    <link rel="stylesheet" href="interativo.css?v=20261219e" />
-    <link rel="stylesheet" href="tema.css?v=20261219e" />
+    <link rel="stylesheet" href="interativo.css?v=20261219f" />
+    <link rel="stylesheet" href="tema.css?v=20261219f" />
     <style>
       /* Estilos específicos desta página. O resto vem do styles.css e do tema.css. */
       .mat-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 32px; }
@@ -88,6 +88,7 @@
     </style>
   </head>
   <body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
     <header class="site-header" id="topo">
       <nav class="nav" aria-label="Navegação principal">
         <a class="brand" href="index.html" aria-label="Ir para a página inicial">
@@ -110,7 +111,7 @@
       </nav>
     </header>
 
-    <main>
+    <main id="conteudo">
       <section class="section page-hero">
         <p class="eyebrow">Ensino</p>
         <h1>Materiais didáticos</h1>
@@ -151,12 +152,18 @@
     </main>
 
     <footer class="footer">
-      <p>© <span id="year"></span> Sebastião Rogério. Feito para GitHub Pages.</p>
-      <a href="index.html">Início</a>
+      <p>© <span id="year"></span> Sebastião Rogério · Caruaru, PE</p>
+      <nav class="footer-links" aria-label="Rodapé">
+        <a href="mailto:sebast.rogers@gmail.com">E-mail</a>
+        <a href="https://www.linkedin.com/in/sebasti%C3%A3o-rog%C3%A9rio-ph-d-aa528533/" target="_blank" rel="noreferrer">LinkedIn</a>
+        <a href="https://github.com/sebastrogers" target="_blank" rel="noreferrer">GitHub</a>
+        <a href="https://scholar.google.com.br/citations?hl=pt-BR&amp;user=tWKswL8AAAAJ" target="_blank" rel="noreferrer">Scholar</a>
+        <a href="#conteudo">Topo ↑</a>
+      </nav>
     </footer>
 
     <script src="script.js"></script>
-    <script src="interativo.js?v=20261219e"></script>
-    <script src="materiais.js?v=20261219e"></script>
+    <script src="interativo.js?v=20261219f"></script>
+    <script src="materiais.js?v=20261219f"></script>
   </body>
 </html>

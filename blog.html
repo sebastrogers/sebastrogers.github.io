@@ -8,10 +8,11 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="styles.css" />
-    <link rel="stylesheet" href="interativo.css?v=20261219e" />
-    <link rel="stylesheet" href="tema.css?v=20261219e" />
+    <link rel="stylesheet" href="interativo.css?v=20261219f" />
+    <link rel="stylesheet" href="tema.css?v=20261219f" />
   </head>
   <body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
     <header class="site-header" id="topo">
       <nav class="nav" aria-label="Navegação principal">
         <a class="brand" href="index.html"><span class="brand-mark">SR</span><span>Sebastião Rogério</span></a>
@@ -25,57 +26,74 @@
       </nav>
     </header>
 
-    <main>
+    <main id="conteudo">
       <section class="section page-hero">
         <p class="eyebrow">Blog</p>
-        <h1>Textos, bastidores e reflexões</h1>
-        <p class="page-lead">Um feed para publicar posts sobre trabalho, tecnologia, estudos, vida pessoal e aprendizados da caminhada.</p>
+        <h1>Textos</h1>
+        <p class="page-lead">Sobre busca semântica, IA aplicada, ensino de computação e o que venho aprendendo no caminho.</p>
       </section>
 
-      <section class="section">
-        <div class="article-list">
-          <article class="article-preview">
-            <div>
-              <p class="article-meta">Busca semântica · 23 nov 2026 · 18 min de leitura</p>
+      <section class="section" style="padding-top:0" aria-labelledby="serie-titulo">
+        <div class="serie-card">
+          <div>
+            <p class="now-org">Série em andamento</p>
+            <h2 id="serie-titulo">Busca semântica, do zero à produção</h2>
+            <p>Sete posts, do conceito de embedding ao sistema em produção, com exemplos em português e código aberto no <a href="https://github.com/sebastrogers/semantic-search-pt" target="_blank" rel="noreferrer">semantic-search-pt</a>.</p>
+          </div>
+          <ol class="serie-list"><li class="is-out"><span class="serie-n">1</span><a href="posts/o-que-e-um-embedding-afinal.html">O que é um embedding</a><span class="serie-when">26 set 2026</span></li><li class="is-out"><span class="serie-n">2</span><a href="posts/como-um-modelo-aprende-a-gerar-embeddings.html">Como um modelo aprende a gerar embeddings</a><span class="serie-when">23 nov 2026</span></li><li><span class="serie-n">3</span><span>Buscando de verdade: similaridade e índices vetoriais</span><span class="serie-when">em breve</span></li><li><span class="serie-n">4</span><span>BM25 não morreu: busca híbrida e reranking</span><span class="serie-when">em breve</span></li><li><span class="serie-n">5</span><span>Como saber se a busca está boa</span><span class="serie-when">em breve</span></li><li><span class="serie-n">6</span><span>Um benchmark de modelos em português</span><span class="serie-when">em breve</span></li><li><span class="serie-n">7</span><span>Do protótipo à produção</span><span class="serie-when">em breve</span></li></ol>
+        </div>
+      </section>
+
+      <section class="section" style="padding-top:0" aria-label="Todos os textos">
+        <div class="filter-bar" id="filtro-blog" role="group" aria-label="Filtrar por tema"><button type="button" class="chip is-active" data-cat="todos" aria-pressed="true">Todos <span class="chip-count">4</span></button><button type="button" class="chip" data-cat="Busca semântica" aria-pressed="false">Busca semântica <span class="chip-count">2</span></button><button type="button" class="chip" data-cat="Educação" aria-pressed="false">Educação <span class="chip-count">1</span></button><button type="button" class="chip" data-cat="Curadoria" aria-pressed="false">Curadoria <span class="chip-count">1</span></button></div>
+        <div class="post-rows">
+          <article class="post-row" data-cat="Busca semântica">
+            <a class="post-row-thumb" href="posts/como-um-modelo-aprende-a-gerar-embeddings.html" tabindex="-1" aria-hidden="true"><img src="assets/blog/como-um-modelo-aprende-a-gerar-embeddings/image-j06p.webp" alt="" loading="lazy" /></a>
+            <div class="post-row-body">
+              <p class="post-row-meta"><span class="work-kind">Busca semântica</span><span>23 nov 2026</span><span>18 min de leitura</span><span class="role">Série · parte 2</span></p>
               <h2><a href="posts/como-um-modelo-aprende-a-gerar-embeddings.html">Como um modelo aprende a gerar embeddings</a></h2>
-              <p>Segundo post da série sobre busca semântica: por que o BERTimbau, que entende português tão bem, não serve direto para busca, e como o aprendizado contrastivo transforma um encoder num modelo de embeddings.</p>
-              <a class="section-link" href="posts/como-um-modelo-aprende-a-gerar-embeddings.html">Ler post</a>
+              <p>Por que o BERTimbau, que entende português tão bem, não serve direto para busca, e como o aprendizado contrastivo transforma um encoder num modelo de embeddings.</p>
             </div>
-            <div class="article-thumb" aria-hidden="true">05</div>
           </article>
-          <article class="article-preview">
-            <div>
-              <p class="article-meta">Busca semântica · 26 set 2026 · 11 min de leitura</p>
+          <article class="post-row" data-cat="Busca semântica">
+            <a class="post-row-thumb" href="posts/o-que-e-um-embedding-afinal.html" tabindex="-1" aria-hidden="true"><img src="assets/blog/o-que-e-um-embedding-afinal/busca-semantica-e-geometria-5fgr.webp" alt="" loading="lazy" /></a>
+            <div class="post-row-body">
+              <p class="post-row-meta"><span class="work-kind">Busca semântica</span><span>26 set 2026</span><span>11 min de leitura</span><span class="role">Série · parte 1</span></p>
               <h2><a href="posts/o-que-e-um-embedding-afinal.html">O que é um embedding, afinal?</a></h2>
-              <p>Primeiro post da série sobre busca semântica: por que &quot;dor atrás dos olhos&quot; não encontra &quot;dor retro-orbitária&quot;, o que é um embedding e como transformar texto em vetores que carregam significado.</p>
-              <a class="section-link" href="posts/o-que-e-um-embedding-afinal.html">Ler post</a>
+              <p>Por que “dor atrás dos olhos” não encontra “dor retro-orbitária”, o que é um embedding e como transformar texto em vetores que carregam significado.</p>
             </div>
-            <a class="article-thumb" href="posts/o-que-e-um-embedding-afinal.html" aria-hidden="true" tabindex="-1" style="overflow:hidden;padding:0"><img src="assets/blog/o-que-e-um-embedding-afinal/busca-semantica-e-geometria-5fgr.webp" alt="" style="width:100%;height:100%;object-fit:cover" /></a>
           </article>
-          <article class="article-preview">
-            <div>
-              <p class="article-meta">Educação · 23 set 2026 · 4 min de leitura</p>
+          <article class="post-row" data-cat="Educação">
+            <a class="post-row-thumb" href="posts/aprender-jogando-fazenda-e-software-house.html" tabindex="-1" aria-hidden="true"><img src="assets/blog/fazenda-dos-paradigmas.jpg" alt="" loading="lazy" /></a>
+            <div class="post-row-body">
+              <p class="post-row-meta"><span class="work-kind">Educação</span><span>23 set 2026</span><span>4 min de leitura</span></p>
               <h2><a href="posts/aprender-jogando-fazenda-e-software-house.html">Aprender jogando: uma fazenda e uma software house em sala de aula</a></h2>
-              <p>Como transformei as disciplinas de Coding e Engenharia de Requisitos do SENAC em dois jogos, com uma ajudinha da IA generativa. Com vídeos e link para jogar.</p>
-              <a class="section-link" href="posts/aprender-jogando-fazenda-e-software-house.html">Ler post</a>
+              <p>Como transformei as disciplinas de Coding e Engenharia de Requisitos do SENAC em dois jogos, com apoio de IA generativa. Com vídeos e link para jogar.</p>
             </div>
-            <a class="article-thumb" href="posts/aprender-jogando-fazenda-e-software-house.html" aria-hidden="true" tabindex="-1" style="overflow:hidden;padding:0"><img src="assets/blog/fazenda-dos-paradigmas.jpg" alt="" style="width:100%;height:100%;object-fit:cover" /></a>
           </article>
-          <article class="article-preview">
-            <div>
-              <p class="article-meta">Curadoria · 22 ago 2026 · 6 min de leitura</p>
+          <article class="post-row" data-cat="Curadoria">
+            <a class="post-row-thumb" href="posts/a-semana-em-tres-newsletters-17-a-22-de-agosto.html" tabindex="-1" aria-hidden="true"><span class="post-cover-text">3 newsletters</span></a>
+            <div class="post-row-body">
+              <p class="post-row-meta"><span class="work-kind">Curadoria</span><span>22 ago 2026</span><span>6 min de leitura</span></p>
               <h2><a href="posts/a-semana-em-tres-newsletters-17-a-22-de-agosto.html">A semana em três newsletters: 17 a 22 de agosto</a></h2>
-              <p>Um apanhado das edições da semana do M.Akita Chronicles, da newsletter do Filipe Deschamps e do the news — criptografia, IA na escola e RAM cara.</p>
-              <a class="section-link" href="posts/a-semana-em-tres-newsletters-17-a-22-de-agosto.html">Ler post</a>
+              <p>Um apanhado das edições da semana do M.Akita Chronicles, da newsletter do Filipe Deschamps e do the news: criptografia, IA na escola e RAM cara.</p>
             </div>
-            <div class="article-thumb" aria-hidden="true">04</div>
           </article>
         </div>
       </section>
     </main>
 
-    <footer class="footer"><p>© <span id="year"></span> Sebastião Rogério.</p><a href="index.html">Início</a></footer>
+    <footer class="footer">
+      <p>© <span id="year"></span> Sebastião Rogério · Caruaru, PE</p>
+      <nav class="footer-links" aria-label="Rodapé">
+        <a href="mailto:sebast.rogers@gmail.com">E-mail</a>
+        <a href="https://www.linkedin.com/in/sebasti%C3%A3o-rog%C3%A9rio-ph-d-aa528533/" target="_blank" rel="noreferrer">LinkedIn</a>
+        <a href="https://github.com/sebastrogers" target="_blank" rel="noreferrer">GitHub</a>
+        <a href="https://scholar.google.com.br/citations?hl=pt-BR&amp;user=tWKswL8AAAAJ" target="_blank" rel="noreferrer">Scholar</a>
+        <a href="#conteudo">Topo ↑</a>
+      </nav>
+    </footer>
     <script src="script.js"></script>
-    <script src="interativo.js?v=20261219e"></script>
+    <script src="interativo.js?v=20261219f"></script>
   </body>
 </html>

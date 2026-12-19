@@ -13,8 +13,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="../styles.css" />
-    <link rel="stylesheet" href="../interativo.css?v=20261219e" />
-    <link rel="stylesheet" href="../tema.css?v=20261219e" />
+    <link rel="stylesheet" href="../interativo.css?v=20261219f" />
+    <link rel="stylesheet" href="../tema.css?v=20261219f" />
     <style>
       .post-header { text-align: center; }
       .post-header h1 { max-width: none; font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: 1.1; margin: 14px auto 0; text-wrap: balance; }
@@ -28,6 +28,7 @@
     </style>
   </head>
   <body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
     <header class="site-header" id="topo">
       <nav class="nav" aria-label="Navegação principal">
         <a class="brand" href="../index.html"><span class="brand-mark">SR</span><span>Sebastião Rogério</span></a>
@@ -40,7 +41,7 @@
         </div>
       </nav>
     </header>
-    <main class="post-shell">
+    <main id="conteudo" class="post-shell">
       <article>
         <header class="post-header">
           <p class="post-meta">Educação · 23 set 2026 · 4 min de leitura</p>
@@ -98,8 +99,17 @@
       </article>
       <a class="section-link" href="../blog.html">Voltar ao blog</a>
     </main>
-    <footer class="footer"><p>© <span id="year"></span> Sebastião Rogério.</p><a href="../index.html">Início</a></footer>
+    <footer class="footer">
+      <p>© <span id="year"></span> Sebastião Rogério · Caruaru, PE</p>
+      <nav class="footer-links" aria-label="Rodapé">
+        <a href="mailto:sebast.rogers@gmail.com">E-mail</a>
+        <a href="https://www.linkedin.com/in/sebasti%C3%A3o-rog%C3%A9rio-ph-d-aa528533/" target="_blank" rel="noreferrer">LinkedIn</a>
+        <a href="https://github.com/sebastrogers" target="_blank" rel="noreferrer">GitHub</a>
+        <a href="https://scholar.google.com.br/citations?hl=pt-BR&amp;user=tWKswL8AAAAJ" target="_blank" rel="noreferrer">Scholar</a>
+        <a href="#conteudo">Topo ↑</a>
+      </nav>
+    </footer>
     <script src="../script.js"></script>
-    <script src="../interativo.js?v=20261219e"></script>
+    <script src="../interativo.js?v=20261219f"></script>
   </body>
 </html>

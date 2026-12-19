@@ -289,6 +289,130 @@
   }
 
   /* ------------------------------------------------------------------ */
+  /* Blog: filtro do índice e recursos de leitura nos posts              */
+  /* ------------------------------------------------------------------ */
+
+  function montarFiltroBlog() {
+    var barra = document.getElementById("filtro-blog");
+    if (!barra) return;
+    var linhas = document.querySelectorAll(".post-row[data-cat]");
+    barra.querySelectorAll("[data-cat]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        barra.querySelectorAll("[data-cat]").forEach(function (x) {
+          x.classList.toggle("is-active", x === b);
+          x.setAttribute("aria-pressed", String(x === b));
+        });
+        linhas.forEach(function (l) {
+          l.hidden = b.dataset.cat !== "todos" && l.dataset.cat !== b.dataset.cat;
+        });
+      });
+    });
+  }
+
+  function slug(t) {
+    return semAcento(t).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60);
+  }
+
+  function montarPost() {
+    var shell = document.querySelector(".post-shell");
+    if (!shell) return;
+    var conteudo = shell.querySelector(".post-content");
+    var header = shell.querySelector(".post-header");
+
+    /* barra de progresso */
+    var barra = el("div", "read-progress");
+    document.body.appendChild(barra);
+    function progresso() {
+      var r = shell.getBoundingClientRect();
+      var total = r.height - window.innerHeight;
+      var p = total > 0 ? Math.min(1, Math.max(0, -r.top / total)) : 1;
+      barra.style.transform = "scaleX(" + p + ")";
+    }
+    window.addEventListener("scroll", progresso, { passive: true });
+    progresso();
+
+    /* remove o "Voltar ao blog" antigo do fim do post */
+    shell.querySelectorAll("a.section-link[href$='blog.html']").forEach(function (x) { x.remove(); });
+
+    /* voltar ao blog */
+    if (header) {
+      var voltar = el("a", "post-back", "← Blog");
+      voltar.href = BASE + "blog.html";
+      header.insertBefore(voltar, header.firstChild);
+    }
+
+    /* sumário */
+    var titulos = conteudo ? conteudo.querySelectorAll("h2") : [];
+    if (titulos.length >= 3) {
+      var toc = el("nav", "post-toc");
+      toc.setAttribute("aria-label", "Neste post");
+      toc.appendChild(el("p", "post-toc-title", "Neste post"));
+      var ol = el("ol");
+      var links = [];
+      titulos.forEach(function (h) {
+        if (!h.id) h.id = slug(h.textContent);
+        var li = el("li");
+        var a = el("a", null, h.textContent);
+        a.href = "#" + h.id;
+        li.appendChild(a);
+        ol.appendChild(li);
+        links.push(a);
+      });
+      toc.appendChild(ol);
+      document.body.appendChild(toc);
+      if ("IntersectionObserver" in window) {
+        var obs = new IntersectionObserver(function (entradas) {
+          entradas.forEach(function (e) {
+            if (!e.isIntersecting) return;
+            links.forEach(function (a) { a.classList.toggle("is-active", a.getAttribute("href") === "#" + e.target.id); });
+          });
+        }, { rootMargin: "0px 0px -70% 0px" });
+        titulos.forEach(function (h) { obs.observe(h); });
+      }
+      window.addEventListener("scroll", function () {
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+          links.forEach(function (x, j) { x.classList.toggle("is-active", j === links.length - 1); });
+        }
+      }, { passive: true });
+    }
+
+    /* rodapé do post: copiar link e anterior/próximo */
+    var rodape = el("div", "post-footer");
+    var copiar = el("button", "button secondary", "Copiar link do post");
+    copiar.type = "button";
+    copiar.addEventListener("click", function () {
+      if (!navigator.clipboard) return;
+      navigator.clipboard.writeText(location.href.split("#")[0]).then(function () {
+        copiar.textContent = "Link copiado";
+        setTimeout(function () { copiar.textContent = "Copiar link do post"; }, 1600);
+      });
+    });
+    rodape.appendChild(copiar);
+    var nav = el("nav", "post-pager");
+    nav.setAttribute("aria-label", "Outros posts");
+    rodape.appendChild(nav);
+    shell.appendChild(rodape);
+
+    var atual = location.pathname.split("/").pop();
+    fetch(BASE + "blog.html").then(function (r) { return r.text(); }).then(function (t) {
+      var doc = new DOMParser().parseFromString(t, "text/html");
+      var lista = Array.prototype.map.call(doc.querySelectorAll(".post-row h2 a"), function (a) {
+        return { titulo: a.textContent.trim(), url: a.getAttribute("href") };
+      });
+      var i = lista.map(function (x) { return x.url.split("/").pop(); }).indexOf(atual);
+      if (i === -1) return;
+      [[lista[i + 1], "← Anterior"], [lista[i - 1], "Próximo →"]].forEach(function (par) {
+        if (!par[0]) { nav.appendChild(el("span")); return; }
+        var a = el("a", "post-pager-link");
+        a.href = BASE + par[0].url;
+        a.appendChild(el("span", "now-org", par[1]));
+        a.appendChild(el("span", "post-pager-title", par[0].titulo));
+        nav.appendChild(a);
+      });
+    }).catch(function () {});
+  }
+
+  /* ------------------------------------------------------------------ */
   /* Filtro de projetos (projetos.html)                                  */
   /* ------------------------------------------------------------------ */
 
@@ -425,6 +549,8 @@
   function iniciar() {
     montarBusca();
     montarFiltroProjetos();
+    montarFiltroBlog();
+    montarPost();
     document.querySelectorAll("[data-copiar]").forEach(function (b) {
       b.addEventListener("click", function () {
         if (!navigator.clipboard) return;
