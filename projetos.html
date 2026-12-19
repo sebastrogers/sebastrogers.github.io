@@ -8,15 +8,15 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="styles.css?v=20260926f" />
-    <link rel="stylesheet" href="interativo.css?v=20261219c" />
-    <link rel="stylesheet" href="tema.css?v=20261219c" />
+    <link rel="stylesheet" href="interativo.css?v=20261219e" />
+    <link rel="stylesheet" href="tema.css?v=20261219e" />
   </head>
   <body>
     <header class="site-header" id="topo">
       <nav class="nav" aria-label="Navegação principal">
         <a class="brand" href="index.html"><span class="brand-mark">SR</span><span>Sebastião Rogério</span></a>
         <div class="menu" id="menu">
-          <a href="sobre.html">Sobre</a><a href="projetos.html" aria-current="page">Projetos</a><a href="blog.html">Blog</a><a href="publicacoes.html">Publicações</a><a href="materiais.html">Materiais</a><a href="contato.html">Contato</a>
+          <a href="sobre.html">Sobre</a><a href="projetos.html" aria-current="page">Projetos</a><a href="jogos.html">Jogos</a><a href="blog.html">Blog</a><a href="publicacoes.html">Publicações</a><a href="materiais.html">Materiais</a><a href="links.html">Links</a><a href="contato.html">Contato</a>
         </div>
         <div class="nav-tools">
           <button class="theme-toggle" type="button" aria-label="Alternar tema claro ou escuro"><span class="theme-icon" aria-hidden="true">☾</span></button>
@@ -29,227 +29,244 @@
       <section class="section page-hero">
         <p class="eyebrow">Portfólio</p>
         <h1>Projetos</h1>
-        <p class="page-lead">Sistemas, sites e pesquisas que desenvolvi para instituições, igrejas, alunos e grupos de pesquisa. Inclui as bases de dados abertas que construí ou coassinei no dotLAB Brazil, com artigo, dados e código.</p>
+        <p class="page-lead">Sistemas, sites e pesquisas que desenvolvi para instituições, igrejas e grupos de pesquisa, além das bases de dados abertas e do código que publico.</p>
+        <nav class="filter-bar section-nav" aria-label="Seções do portfólio"><a class="chip" href="#sistemas">Sistemas <span class="chip-count">4</span></a><a class="chip" href="#sites">Sites <span class="chip-count">3</span></a><a class="chip" href="#pesquisa">Pesquisa <span class="chip-count">3</span></a><a class="chip" href="#dados">Dados abertos <span class="chip-count">4</span></a><a class="chip" href="#codigo">Código aberto <span class="chip-count">5</span></a><a class="chip" href="jogos.html">Jogos educativos ↗</a></nav>
       </section>
 
-      <section class="section" style="padding-top:0">
-        <div class="filter-bar" id="filtro-projetos" role="group" aria-label="Filtrar projetos">
-          <button type="button" class="chip is-active" data-filtro="todos" aria-pressed="true">Todos</button>
-          <button type="button" class="chip" data-filtro="sistemas" aria-pressed="false">Sistemas</button>
-          <button type="button" class="chip" data-filtro="sites" aria-pressed="false">Sites</button>
-          <button type="button" class="chip" data-filtro="pesquisa" aria-pressed="false">Pesquisa</button>
-          <button type="button" class="chip" data-filtro="dados" aria-pressed="false">Dados abertos</button>
-          <button type="button" class="chip" data-filtro="codigo" aria-pressed="false">Código aberto</button>
-          <button type="button" class="chip" data-filtro="ensino" aria-pressed="false">Ensino</button>
+      <section class="section work-section" id="sistemas" aria-labelledby="t-sistemas">
+        <div class="work-section-head">
+          <h2 id="t-sistemas">Sistemas</h2>
+          <p>Aplicações completas, com autenticação, banco de dados e painéis por perfil.</p>
         </div>
         <div class="work-grid">
-          <article class="work-card" id="esteadeb-pe" data-cat="sistemas">
-            <div class="work-thumb"><img src="assets/projetos/esteadeb-pe.jpg" alt="Tela do projeto ESTEADEB-PE" loading="lazy" /></div>
-            <div class="work-body">
-              <div class="work-meta"><span class="work-kind">Sistema</span><span class="status status--demo">Demonstração</span></div>
-              <h3>ESTEADEB-PE</h3>
-              <p>Site e sistema de gestão acadêmica para a Escola de Teologia da IEADPE: pré-inscrição, portal por perfil (gestão, secretaria, núcleos, professores e alunos) e validação pública de certificados.</p>
-              <div class="tags"><span>Next.js</span><span>Supabase</span><span>Tailwind</span></div>
-              <div class="work-links"><a href="https://esteadeb-pe.vercel.app" target="_blank" rel="noreferrer">Ver site</a></div>
-            </div>
-          </article>
-          <article class="work-card" id="sgme" data-cat="sistemas">
-            <div class="work-thumb"><img src="assets/projetos/sgme.jpg" alt="Tela do projeto SGME" loading="lazy" /></div>
-            <div class="work-body">
-              <div class="work-meta"><span class="work-kind">Sistema</span><span class="status status--demo">Demonstração</span></div>
-              <h3>SGME</h3>
-              <p>Gestão da alimentação escolar para prefeituras: recebimento no depósito, estoque por lote e validade, pedidos das escolas, expedição, inventário, alertas e trilha de auditoria.</p>
-              <div class="tags"><span>React</span><span>Fastify</span><span>Prisma</span><span>TypeScript</span></div>
-              <div class="work-links"><a href="https://sgme-frontend.vercel.app" target="_blank" rel="noreferrer">Ver sistema</a></div>
-            </div>
-          </article>
-          <article class="work-card" id="degrau-zero" data-cat="sistemas">
-            <div class="work-thumb"><img src="assets/projetos/degrau-zero.jpg" alt="Tela do projeto Degrau Zero" loading="lazy" /></div>
-            <div class="work-body">
-              <div class="work-meta"><span class="work-kind">Plataforma</span><span class="status status--demo">Demonstração</span></div>
-              <h3>Degrau Zero</h3>
-              <p>Conecta estudantes de Caruaru à primeira oportunidade em tecnologia, com vitrine de projetos, selo do professor e recomendação de vagas a partir do que o aluno já fez.</p>
-              <div class="tags"><span>Next.js</span><span>Supabase</span><span>Claude API</span></div>
-              <div class="work-links"><a href="https://degrau-zero.vercel.app" target="_blank" rel="noreferrer">Ver site</a></div>
-            </div>
-          </article>
-          <article class="work-card" id="revestidos" data-cat="sites">
-            <div class="work-thumb"><img src="assets/projetos/revestidos.jpg" alt="Tela do projeto Revestidos · UniJovem 2027" loading="lazy" /></div>
-            <div class="work-body">
-              <div class="work-meta"><span class="work-kind">Site e app</span><span class="status status--live">No ar</span></div>
-              <h3>Revestidos · UniJovem 2027</h3>
-              <p>Site e aplicativo da juventude da IEADPE Templo Central: inscrições, agenda, frequência e pontuação dos participantes.</p>
-              <div class="tags"><span>Next.js</span><span>Supabase</span></div>
-              <div class="work-links"><a href="https://revestidos-one.vercel.app" target="_blank" rel="noreferrer">Ver site</a></div>
-            </div>
-          </article>
-          <article class="work-card" id="conferencia-missionaria" data-cat="sites">
-            <div class="work-thumb"><img src="assets/projetos/conferencia-missionaria.jpg" alt="Tela do projeto Conferência Missionária “Eis-me aqui”" loading="lazy" /></div>
-            <div class="work-body">
-              <div class="work-meta"><span class="work-kind">Site de evento</span><span class="status status--live">No ar</span></div>
-              <h3>Conferência Missionária “Eis-me aqui”</h3>
-              <p>Site oficial da 2ª Conferência Missionária da IEADPE Caruaru: programação, páginas dos países em foco, inscrição e painel de inscritos com exportação para Excel.</p>
-              <div class="tags"><span>HTML/CSS/JS</span><span>Supabase</span></div>
-              <div class="work-links"><a href="https://conferencia-missionaria.vercel.app" target="_blank" rel="noreferrer">Ver site</a></div>
-            </div>
-          </article>
-          <article class="work-card" id="adna-barbosa" data-cat="sites">
-            <div class="work-thumb"><img src="assets/projetos/adna-barbosa.jpg" alt="Tela do projeto Adna Barbosa" loading="lazy" /></div>
-            <div class="work-body">
-              <div class="work-meta"><span class="work-kind">Site pessoal</span><span class="status status--live">No ar</span></div>
-              <h3>Adna Barbosa</h3>
-              <p>Site da escritora e educadora Adna Barbosa, com livros, cursos, vídeos, podcast e palestras.</p>
-              <div class="tags"><span>HTML/CSS</span><span>JavaScript</span></div>
-              <div class="work-links"><a href="https://www.adnabarbosa.com.br/" target="_blank" rel="noreferrer">Ver site</a></div>
-            </div>
-          </article>
-          <article class="work-card" id="livraria-elshaday" data-cat="sistemas">
-            <div class="work-thumb"><img src="assets/projetos/livraria-elshaday.jpg" alt="Tela do projeto Livraria El Shaday" loading="lazy" /></div>
-            <div class="work-body">
-              <div class="work-meta"><span class="work-kind">Loja virtual</span><span class="status status--dev">Em desenvolvimento</span></div>
-              <h3>Livraria El Shaday</h3>
-              <p>Loja de livraria cristã em Garanhuns: catálogo, carrinho, Pix e cartão, área do cliente, acompanhamento de pedidos e chat de atendimento.</p>
-              <div class="tags"><span>Next.js</span><span>Tailwind</span><span>TypeScript</span></div>
-              <div class="work-links"><span class="private">Projeto de cliente, em desenvolvimento</span></div>
-            </div>
-          </article>
-          <article class="work-card" id="urna-aberta" data-cat="codigo">
-            <div class="work-thumb"><img src="assets/projetos/urna-aberta.jpg" alt="Tela do projeto Urna Aberta PE 2026" loading="lazy" /></div>
-            <div class="work-body">
-              <div class="work-meta"><span class="work-kind">Dados públicos</span><span class="status status--live">No ar</span></div>
-              <h3>Urna Aberta PE 2026</h3>
-              <p>Guia interativo dos candidatos a governador e senador de Pernambuco: propostas, processos, pesquisas registradas no TSE e emendas dos deputados federais.</p>
-              <div class="tags"><span>HTML/CSS/JS</span><span>Dados abertos</span></div>
-              <div class="work-links"><a href="https://sebastrogers.github.io/urna-aberta-pe-2026/" target="_blank" rel="noreferrer">Ver site</a><a href="https://github.com/sebastrogers/urna-aberta-pe-2026" target="_blank" rel="noreferrer">Código</a></div>
-            </div>
-          </article>
-          <article class="work-card" id="valeria" data-cat="pesquisa">
-            <div class="work-thumb"><img src="assets/projetos/valeria.jpg" alt="Tela do projeto VALERIA" loading="lazy" /></div>
-            <div class="work-body">
-              <div class="work-meta"><span class="work-kind">Pesquisa · dotLAB</span><span class="status status--live">No ar</span></div>
-              <h3>VALERIA</h3>
-              <p>Suporte à decisão para o diagnóstico diferencial de dengue, chikungunya e zika com machine learning, implantado com MLOps na AWS.</p>
-              <div class="tags"><span>Python</span><span>scikit-learn</span><span>AWS</span><span>MLflow</span></div>
-              <div class="work-links"><a href="https://valeria.dotlabbrazil.com.br/" target="_blank" rel="noreferrer">Ver projeto</a></div>
-            </div>
-          </article>
-          <article class="work-card" id="iara" data-cat="pesquisa">
-            <div class="work-thumb"><img src="assets/projetos/iara.jpg" alt="Tela do projeto IAra" loading="lazy" /></div>
-            <div class="work-body">
-              <div class="work-meta"><span class="work-kind">Pesquisa · dotLAB</span><span class="status status--live">No ar</span></div>
-              <h3>IAra</h3>
-              <p>Vigilância epidemiológica da malária na Amazônia Legal, combinando machine learning, agrupamento espacial e séries temporais.</p>
-              <div class="tags"><span>Python</span><span>ML</span><span>Dados espaciais</span></div>
-              <div class="work-links"><a href="https://iara-dotlab.com.br/sobre" target="_blank" rel="noreferrer">Ver projeto</a></div>
-            </div>
-          </article>
-          <article class="work-card" id="rsl-saude-materna" data-cat="pesquisa codigo">
-            <div class="work-thumb"><img src="assets/projetos/rsl-saude-materna.jpg" alt="Tela do projeto RSL: IA em Saúde Materna" loading="lazy" /></div>
-            <div class="work-body">
-              <div class="work-meta"><span class="work-kind">Pesquisa</span><span class="status status--live">No ar</span></div>
-              <h3>RSL: IA em Saúde Materna</h3>
-              <p>Mapa interativo de uma revisão sistemática: grafo de artigos, distribuição geográfica, autores e temas.</p>
-              <div class="tags"><span>Next.js</span><span>NLP</span><span>OpenAlex</span></div>
-              <div class="work-links"><a href="https://rsl-eduarda-web.vercel.app" target="_blank" rel="noreferrer">Ver site</a><a href="https://github.com/sebastrogers/rsl-eduarda" target="_blank" rel="noreferrer">Código</a></div>
-            </div>
-          </article>
-          <article class="work-card" id="dados-dengue-chikungunya" data-cat="dados pesquisa">
-            <div class="work-thumb work-thumb--data"><span class="data-stat">7,6 mi</span><span class="data-stat-label">registros · 56 atributos</span></div>
-            <div class="work-body">
-              <div class="work-meta"><span class="work-kind">Dados abertos</span><span class="role">Primeiro autor</span></div>
-              <h3>Dengue e Chikungunya, Brasil (2013–2020)</h3>
-              <p>Base unificada com dados clínicos, sociodemográficos e laboratoriais de casos confirmados e descartados, construída a partir do SINAN. Publicada na Scientific Data.</p>
-              <div class="tags"><span>SINAN</span><span>Python</span><span>Mendeley Data</span></div>
-              <div class="work-links"><a href="https://doi.org/10.1038/s41597-022-01312-7" target="_blank" rel="noreferrer">Artigo</a><a href="https://data.mendeley.com/datasets/2d3kr8zynf/2" target="_blank" rel="noreferrer">Dados</a><a href="https://github.com/dotlab-brazil/arbovirus-dataset-brazil" target="_blank" rel="noreferrer">Código</a></div>
-            </div>
-          </article>
-          <article class="work-card" id="dados-zika" data-cat="dados pesquisa codigo">
-            <div class="work-thumb work-thumb--data"><span class="data-stat">2016–2021</span><span class="data-stat-label">casos de Zika · SINAN</span></div>
-            <div class="work-body">
-              <div class="work-meta"><span class="work-kind">Dados abertos</span><span class="role">Primeiro autor</span></div>
-              <h3>Registros de Zika, Brasil (2016–2021)</h3>
-              <p>Casos de Zika diagnosticados e confirmados com informações sociodemográficas, incluindo recortes para gestantes. Construí a base e o código de filtragem.</p>
-              <div class="tags"><span>SINAN</span><span>Python</span><span>Mendeley Data</span></div>
-              <div class="work-links"><a href="https://doi.org/10.53805/lads.v4i1.66" target="_blank" rel="noreferrer">Artigo</a><a href="https://data.mendeley.com/datasets/fd83m2yj7j/1" target="_blank" rel="noreferrer">Dados</a><a href="https://github.com/dotlab-brazil/Socio-demographic-data-of-Zika-records-Brazil-2016-2021" target="_blank" rel="noreferrer">Código</a></div>
-            </div>
-          </article>
-          <article class="work-card" id="dados-malaria" data-cat="dados pesquisa codigo">
-            <div class="work-thumb work-thumb--data"><span class="data-stat">20 anos</span><span class="data-stat-label">notificações · SIVEP-Malária</span></div>
-            <div class="work-body">
-              <div class="work-meta"><span class="work-kind">Dados abertos</span><span class="role">Coautor</span></div>
-              <h3>Malária na Amazônia Legal (2003–2022)</h3>
-              <p>Notificações de casos confirmados de malária a partir do SIVEP-Malária, com o processamento populacional dos municípios da Amazônia Legal. Fiz os notebooks de construção da base.</p>
-              <div class="tags"><span>SIVEP-Malária</span><span>Python</span><span>Mendeley Data</span></div>
-              <div class="work-links"><a href="https://doi.org/10.53805/lads.v4i1.67" target="_blank" rel="noreferrer">Artigo</a><a href="https://data.mendeley.com/datasets/9n6b97fsbd/1" target="_blank" rel="noreferrer">Dados</a><a href="https://github.com/dotlab-brazil/Malaria_Legal_Amazon" target="_blank" rel="noreferrer">Código</a></div>
-            </div>
-          </article>
-          <article class="work-card" id="dados-hanseniase" data-cat="dados pesquisa">
-            <div class="work-thumb work-thumb--data"><span class="data-stat">2014–2025</span><span class="data-stat-label">centro de referência · PE</span></div>
-            <div class="work-body">
-              <div class="work-meta"><span class="work-kind">Dados abertos</span><span class="role">Coautor</span></div>
-              <h3>Avaliação Neurológica Simplificada · Hanseníase PE (2014–2025)</h3>
-              <p>Base relacional com dados demográficos, clínicos e funcionais de pacientes de um centro de referência em Pernambuco.</p>
-              <div class="tags"><span>Hanseníase</span><span>Dados clínicos</span><span>Mendeley Data</span></div>
-              <div class="work-links"><a href="https://doi.org/10.17632/hjgfjkj3tv.1" target="_blank" rel="noreferrer">Dados</a><a href="https://github.com/dotlab-brazil/leprosy-dataset" target="_blank" rel="noreferrer">Código</a></div>
-            </div>
-          </article>
-          <article class="work-card" id="conversor-datasus" data-cat="codigo dados">
-            <div class="work-thumb work-thumb--code" aria-hidden="true">$ .dbc → .csv</div>
-            <div class="work-body">
-              <div class="work-meta"><span class="work-kind">Código aberto</span></div>
-              <h3>Conversor DBC/DBF do DATASUS</h3>
-              <p>Converte arquivos .dbc e .dbf do DATASUS para CSV, primeiro passo para trabalhar com SINAN, SIM e SIH em Python.</p>
-              <div class="tags"><span>Python</span><span>DATASUS</span></div>
-              <div class="work-links"><a href="https://github.com/sebastrogers/conversor_dbc_dbf_csv" target="_blank" rel="noreferrer">Código</a></div>
-            </div>
-          </article>
-          <article class="work-card" id="greyreview-leprosy" data-cat="codigo pesquisa">
-            <div class="work-thumb work-thumb--code" aria-hidden="true">$ python main.py</div>
-            <div class="work-body">
-              <div class="work-meta"><span class="work-kind">Código aberto</span></div>
-              <h3>Grey review · Hanseníase</h3>
-              <p>Coletor incremental de literatura cinzenta sobre hanseníase (Google, PubMed, OMS, CDC), com histórico de URLs e visualizações automáticas.</p>
-              <div class="tags"><span>Python</span><span>Web scraping</span><span>PubMed</span></div>
-              <div class="work-links"><a href="https://github.com/dotlab-brazil/greyreview_leprosy" target="_blank" rel="noreferrer">Código</a></div>
-            </div>
-          </article>
-          <article class="work-card" id="semantic-search-pt" data-cat="codigo">
-            <div class="work-thumb work-thumb--code" aria-hidden="true">$ python scripts/04_evaluate.py</div>
-            <div class="work-body">
-              <div class="work-meta"><span class="work-kind">Código aberto</span></div>
-              <h3>semantic-search-pt</h3>
-              <p>Busca semântica em português, do BM25 ao fine-tuning contrastivo do BERTimbau. Código que acompanha a série do blog.</p>
-              <div class="tags"><span>Python</span><span>Sentence Transformers</span><span>BM25</span></div>
-              <div class="work-links"><a href="https://github.com/sebastrogers/semantic-search-pt" target="_blank" rel="noreferrer">Código</a></div>
-            </div>
-          </article>
-          <article class="work-card" id="jogos-educativos" data-cat="ensino">
-            <div class="work-thumb"><img src="assets/projetos/../blog/fazenda-dos-paradigmas.jpg" alt="Tela do projeto Fazenda dos Paradigmas e Nexo Software" loading="lazy" /></div>
-            <div class="work-body">
-              <div class="work-meta"><span class="work-kind">Ensino</span><span class="status status--live">Em uso</span></div>
-              <h3>Fazenda dos Paradigmas e Nexo Software</h3>
-              <p>Dois jogos usados nas disciplinas de Coding e Engenharia de Requisitos do SENAC, feitos com apoio de IA generativa.</p>
-              <div class="tags"><span>Jogos educativos</span><span>IA generativa</span></div>
-              <div class="work-links"><a href="posts/aprender-jogando-fazenda-e-software-house.html">Ler sobre</a></div>
-            </div>
-          </article>
-          <article class="work-card" id="loja-roupas" data-cat="ensino codigo">
-            <div class="work-thumb work-thumb--code" aria-hidden="true">$ pytest -v</div>
-            <div class="work-body">
-              <div class="work-meta"><span class="work-kind">Ensino</span></div>
-              <h3>Loja de Roupas</h3>
-              <p>Projeto construído aula a aula na disciplina de Coding: Python, orientação a objetos, testes com pytest, API FastAPI e front-end.</p>
-              <div class="tags"><span>Python</span><span>FastAPI</span><span>pytest</span></div>
-              <div class="work-links"><a href="https://github.com/sebastrogers/loja-roupas-gabarito" target="_blank" rel="noreferrer">Código</a></div>
-            </div>
-          </article>
+            <article class="work-card" id="esteadeb-pe">
+              <div class="work-thumb"><img src="assets/projetos/esteadeb-pe.jpg" alt="Tela do projeto ESTEADEB-PE" loading="lazy" /></div>
+              <div class="work-body">
+                <div class="work-meta"><span class="work-kind">Sistema</span><span class="status status--demo">Demonstração</span></div>
+                <h3>ESTEADEB-PE</h3>
+                <p>Site e sistema de gestão acadêmica para a Escola de Teologia da IEADPE: pré-inscrição, portal por perfil (gestão, secretaria, núcleos, professores e alunos) e validação pública de certificados.</p>
+                <div class="tags"><span>Next.js</span><span>Supabase</span><span>Tailwind</span></div>
+                <div class="work-links"><a href="https://esteadeb-pe.vercel.app" target="_blank" rel="noreferrer">Ver site</a></div>
+              </div>
+            </article>
+            <article class="work-card" id="sgme">
+              <div class="work-thumb"><img src="assets/projetos/sgme.jpg" alt="Tela do projeto SGME" loading="lazy" /></div>
+              <div class="work-body">
+                <div class="work-meta"><span class="work-kind">Sistema</span><span class="status status--demo">Demonstração</span></div>
+                <h3>SGME</h3>
+                <p>Gestão da alimentação escolar para prefeituras: recebimento no depósito, estoque por lote e validade, pedidos das escolas, expedição, inventário, alertas e trilha de auditoria.</p>
+                <div class="tags"><span>React</span><span>Fastify</span><span>Prisma</span><span>TypeScript</span></div>
+                <div class="work-links"><a href="https://sgme-frontend.vercel.app" target="_blank" rel="noreferrer">Ver sistema</a></div>
+              </div>
+            </article>
+            <article class="work-card" id="degrau-zero">
+              <div class="work-thumb"><img src="assets/projetos/degrau-zero.jpg" alt="Tela do projeto Degrau Zero" loading="lazy" /></div>
+              <div class="work-body">
+                <div class="work-meta"><span class="work-kind">Plataforma</span><span class="status status--demo">Demonstração</span></div>
+                <h3>Degrau Zero</h3>
+                <p>Conecta estudantes de Caruaru à primeira oportunidade em tecnologia, com vitrine de projetos, selo do professor e recomendação de vagas a partir do que o aluno já fez.</p>
+                <div class="tags"><span>Next.js</span><span>Supabase</span><span>Claude API</span></div>
+                <div class="work-links"><a href="https://degrau-zero.vercel.app" target="_blank" rel="noreferrer">Ver site</a></div>
+              </div>
+            </article>
+            <article class="work-card" id="livraria-elshaday">
+              <div class="work-thumb"><img src="assets/projetos/livraria-elshaday.jpg" alt="Tela do projeto Livraria El Shaday" loading="lazy" /></div>
+              <div class="work-body">
+                <div class="work-meta"><span class="work-kind">Loja virtual</span><span class="status status--dev">Em desenvolvimento</span></div>
+                <h3>Livraria El Shaday</h3>
+                <p>Loja de livraria cristã em Garanhuns: catálogo, carrinho, Pix e cartão, área do cliente, acompanhamento de pedidos e chat de atendimento.</p>
+                <div class="tags"><span>Next.js</span><span>Tailwind</span><span>TypeScript</span></div>
+                <div class="work-links"><span class="private">Projeto de cliente, em desenvolvimento</span></div>
+              </div>
+            </article>
         </div>
       </section>
-
+      <section class="section work-section" id="sites" aria-labelledby="t-sites">
+        <div class="work-section-head">
+          <h2 id="t-sites">Sites</h2>
+          <p>Sites institucionais e de eventos, com inscrição e gestão de conteúdo.</p>
+        </div>
+        <div class="work-grid">
+            <article class="work-card" id="revestidos">
+              <div class="work-thumb"><img src="assets/projetos/revestidos.jpg" alt="Tela do projeto Revestidos · UniJovem 2027" loading="lazy" /></div>
+              <div class="work-body">
+                <div class="work-meta"><span class="work-kind">Site e app</span><span class="status status--live">No ar</span></div>
+                <h3>Revestidos · UniJovem 2027</h3>
+                <p>Site e aplicativo da juventude da IEADPE Templo Central: inscrições, agenda, frequência e pontuação dos participantes.</p>
+                <div class="tags"><span>Next.js</span><span>Supabase</span></div>
+                <div class="work-links"><a href="https://revestidos-one.vercel.app" target="_blank" rel="noreferrer">Ver site</a></div>
+              </div>
+            </article>
+            <article class="work-card" id="conferencia-missionaria">
+              <div class="work-thumb"><img src="assets/projetos/conferencia-missionaria.jpg" alt="Tela do projeto Conferência Missionária “Eis-me aqui”" loading="lazy" /></div>
+              <div class="work-body">
+                <div class="work-meta"><span class="work-kind">Site de evento</span><span class="status status--live">No ar</span></div>
+                <h3>Conferência Missionária “Eis-me aqui”</h3>
+                <p>Site oficial da 2ª Conferência Missionária da IEADPE Caruaru: programação, páginas dos países em foco, inscrição e painel de inscritos com exportação para Excel.</p>
+                <div class="tags"><span>HTML/CSS/JS</span><span>Supabase</span></div>
+                <div class="work-links"><a href="https://conferencia-missionaria.vercel.app" target="_blank" rel="noreferrer">Ver site</a></div>
+              </div>
+            </article>
+            <article class="work-card" id="adna-barbosa">
+              <div class="work-thumb"><img src="assets/projetos/adna-barbosa.jpg" alt="Tela do projeto Adna Barbosa" loading="lazy" /></div>
+              <div class="work-body">
+                <div class="work-meta"><span class="work-kind">Site pessoal</span><span class="status status--live">No ar</span></div>
+                <h3>Adna Barbosa</h3>
+                <p>Site da escritora e educadora Adna Barbosa, com livros, cursos, vídeos, podcast e palestras.</p>
+                <div class="tags"><span>HTML/CSS</span><span>JavaScript</span></div>
+                <div class="work-links"><a href="https://www.adnabarbosa.com.br/" target="_blank" rel="noreferrer">Ver site</a></div>
+              </div>
+            </article>
+        </div>
+      </section>
+      <section class="section work-section" id="pesquisa" aria-labelledby="t-pesquisa">
+        <div class="work-section-head">
+          <h2 id="t-pesquisa">Pesquisa</h2>
+          <p>Projetos do dotLAB Brazil (UPE) em IA aplicada à saúde.</p>
+        </div>
+        <div class="work-grid">
+            <article class="work-card" id="valeria">
+              <div class="work-thumb"><img src="assets/projetos/valeria.jpg" alt="Tela do projeto VALERIA" loading="lazy" /></div>
+              <div class="work-body">
+                <div class="work-meta"><span class="work-kind">Pesquisa · dotLAB</span><span class="status status--live">No ar</span></div>
+                <h3>VALERIA</h3>
+                <p>Suporte à decisão para o diagnóstico diferencial de dengue, chikungunya e zika com machine learning, implantado com MLOps na AWS.</p>
+                <div class="tags"><span>Python</span><span>scikit-learn</span><span>AWS</span><span>MLflow</span></div>
+                <div class="work-links"><a href="https://valeria.dotlabbrazil.com.br/" target="_blank" rel="noreferrer">Ver projeto</a></div>
+              </div>
+            </article>
+            <article class="work-card" id="iara">
+              <div class="work-thumb"><img src="assets/projetos/iara.jpg" alt="Tela do projeto IAra" loading="lazy" /></div>
+              <div class="work-body">
+                <div class="work-meta"><span class="work-kind">Pesquisa · dotLAB</span><span class="status status--live">No ar</span></div>
+                <h3>IAra</h3>
+                <p>Vigilância epidemiológica da malária na Amazônia Legal, combinando machine learning, agrupamento espacial e séries temporais.</p>
+                <div class="tags"><span>Python</span><span>ML</span><span>Dados espaciais</span></div>
+                <div class="work-links"><a href="https://iara-dotlab.com.br/sobre" target="_blank" rel="noreferrer">Ver projeto</a></div>
+              </div>
+            </article>
+            <article class="work-card" id="rsl-saude-materna">
+              <div class="work-thumb"><img src="assets/projetos/rsl-saude-materna.jpg" alt="Tela do projeto RSL: IA em Saúde Materna" loading="lazy" /></div>
+              <div class="work-body">
+                <div class="work-meta"><span class="work-kind">Pesquisa</span><span class="status status--live">No ar</span></div>
+                <h3>RSL: IA em Saúde Materna</h3>
+                <p>Mapa interativo de uma revisão sistemática: grafo de artigos, distribuição geográfica, autores e temas.</p>
+                <div class="tags"><span>Next.js</span><span>NLP</span><span>OpenAlex</span></div>
+                <div class="work-links"><a href="https://rsl-eduarda-web.vercel.app" target="_blank" rel="noreferrer">Ver site</a><a href="https://github.com/sebastrogers/rsl-eduarda" target="_blank" rel="noreferrer">Código</a></div>
+              </div>
+            </article>
+        </div>
+      </section>
+      <section class="section work-section work-section--data" id="dados" aria-labelledby="t-dados">
+        <div class="work-section-head">
+          <h2 id="t-dados">Dados abertos</h2>
+          <p>Bases de dados públicas que construí ou coassinei, com artigo de dados, arquivos no Mendeley Data e código de construção.</p>
+        </div>
+        <div class="work-grid">
+            <article class="work-card work-card--data" id="dados-dengue-chikungunya">
+              <div class="work-thumb work-thumb--data"><svg class="db-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/><path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"/></svg><span class="data-stat">7,6 mi</span><span class="data-stat-label">registros · 56 atributos</span></div>
+              <div class="work-body">
+                <div class="work-meta"><span class="work-kind">Dados abertos</span><span class="role">Primeiro autor</span></div>
+                <h3>Dengue e Chikungunya, Brasil (2013–2020)</h3>
+                <p>Base unificada com dados clínicos, sociodemográficos e laboratoriais de casos confirmados e descartados, construída a partir do SINAN. Publicada na Scientific Data.</p>
+                <div class="tags"><span>SINAN</span><span>Python</span><span>Mendeley Data</span></div>
+                <div class="work-links"><a href="https://doi.org/10.1038/s41597-022-01312-7" target="_blank" rel="noreferrer">Artigo</a><a href="https://data.mendeley.com/datasets/2d3kr8zynf/2" target="_blank" rel="noreferrer">Dados</a><a href="https://github.com/dotlab-brazil/arbovirus-dataset-brazil" target="_blank" rel="noreferrer">Código</a></div>
+              </div>
+            </article>
+            <article class="work-card work-card--data" id="dados-zika">
+              <div class="work-thumb work-thumb--data"><svg class="db-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/><path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"/></svg><span class="data-stat">2016–2021</span><span class="data-stat-label">casos de Zika · SINAN</span></div>
+              <div class="work-body">
+                <div class="work-meta"><span class="work-kind">Dados abertos</span><span class="role">Primeiro autor</span></div>
+                <h3>Registros de Zika, Brasil (2016–2021)</h3>
+                <p>Casos de Zika diagnosticados e confirmados com informações sociodemográficas, incluindo recortes para gestantes. Construí a base e o código de filtragem.</p>
+                <div class="tags"><span>SINAN</span><span>Python</span><span>Mendeley Data</span></div>
+                <div class="work-links"><a href="https://doi.org/10.53805/lads.v4i1.66" target="_blank" rel="noreferrer">Artigo</a><a href="https://data.mendeley.com/datasets/fd83m2yj7j/1" target="_blank" rel="noreferrer">Dados</a><a href="https://github.com/dotlab-brazil/Socio-demographic-data-of-Zika-records-Brazil-2016-2021" target="_blank" rel="noreferrer">Código</a></div>
+              </div>
+            </article>
+            <article class="work-card work-card--data" id="dados-malaria">
+              <div class="work-thumb work-thumb--data"><svg class="db-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/><path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"/></svg><span class="data-stat">20 anos</span><span class="data-stat-label">notificações · SIVEP-Malária</span></div>
+              <div class="work-body">
+                <div class="work-meta"><span class="work-kind">Dados abertos</span><span class="role">Coautor</span></div>
+                <h3>Malária na Amazônia Legal (2003–2022)</h3>
+                <p>Notificações de casos confirmados de malária a partir do SIVEP-Malária, com o processamento populacional dos municípios da Amazônia Legal. Fiz os notebooks de construção da base.</p>
+                <div class="tags"><span>SIVEP-Malária</span><span>Python</span><span>Mendeley Data</span></div>
+                <div class="work-links"><a href="https://doi.org/10.53805/lads.v4i1.67" target="_blank" rel="noreferrer">Artigo</a><a href="https://data.mendeley.com/datasets/9n6b97fsbd/1" target="_blank" rel="noreferrer">Dados</a><a href="https://github.com/dotlab-brazil/Malaria_Legal_Amazon" target="_blank" rel="noreferrer">Código</a></div>
+              </div>
+            </article>
+            <article class="work-card work-card--data" id="dados-hanseniase">
+              <div class="work-thumb work-thumb--data"><svg class="db-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/><path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"/></svg><span class="data-stat">2014–2025</span><span class="data-stat-label">centro de referência · PE</span></div>
+              <div class="work-body">
+                <div class="work-meta"><span class="work-kind">Dados abertos</span><span class="role">Coautor</span></div>
+                <h3>Avaliação Neurológica Simplificada · Hanseníase PE (2014–2025)</h3>
+                <p>Base relacional com dados demográficos, clínicos e funcionais de pacientes de um centro de referência em Pernambuco.</p>
+                <div class="tags"><span>Hanseníase</span><span>Dados clínicos</span><span>Mendeley Data</span></div>
+                <div class="work-links"><a href="https://doi.org/10.17632/hjgfjkj3tv.1" target="_blank" rel="noreferrer">Dados</a><a href="https://github.com/dotlab-brazil/leprosy-dataset" target="_blank" rel="noreferrer">Código</a></div>
+              </div>
+            </article>
+        </div>
+      </section>
+      <section class="section work-section" id="codigo" aria-labelledby="t-codigo">
+        <div class="work-section-head">
+          <h2 id="t-codigo">Código aberto</h2>
+          <p>Repositórios públicos: ferramentas, material de aula e projetos de dados.</p>
+        </div>
+        <div class="work-grid">
+            <article class="work-card" id="urna-aberta">
+              <div class="work-thumb"><img src="assets/projetos/urna-aberta.jpg" alt="Tela do projeto Urna Aberta PE 2026" loading="lazy" /></div>
+              <div class="work-body">
+                <div class="work-meta"><span class="work-kind">Código aberto · Dados públicos</span><span class="status status--live">No ar</span></div>
+                <h3>Urna Aberta PE 2026</h3>
+                <p>Guia interativo dos candidatos a governador e senador de Pernambuco: propostas, processos, pesquisas registradas no TSE e emendas dos deputados federais.</p>
+                <div class="tags"><span>HTML/CSS/JS</span><span>Dados abertos</span></div>
+                <div class="work-links"><a href="https://sebastrogers.github.io/urna-aberta-pe-2026/" target="_blank" rel="noreferrer">Ver site</a><a href="https://github.com/sebastrogers/urna-aberta-pe-2026" target="_blank" rel="noreferrer">Código</a></div>
+              </div>
+            </article>
+            <article class="work-card" id="conversor-datasus">
+              <div class="work-thumb work-thumb--code" aria-hidden="true">$ .dbc → .csv</div>
+              <div class="work-body">
+                <div class="work-meta"><span class="work-kind">Código aberto</span></div>
+                <h3>Conversor DBC/DBF do DATASUS</h3>
+                <p>Converte arquivos .dbc e .dbf do DATASUS para CSV, primeiro passo para trabalhar com SINAN, SIM e SIH em Python.</p>
+                <div class="tags"><span>Python</span><span>DATASUS</span></div>
+                <div class="work-links"><a href="https://github.com/sebastrogers/conversor_dbc_dbf_csv" target="_blank" rel="noreferrer">Código</a></div>
+              </div>
+            </article>
+            <article class="work-card" id="greyreview-leprosy">
+              <div class="work-thumb work-thumb--code" aria-hidden="true">$ python main.py</div>
+              <div class="work-body">
+                <div class="work-meta"><span class="work-kind">Código aberto</span></div>
+                <h3>Grey review · Hanseníase</h3>
+                <p>Coletor incremental de literatura cinzenta sobre hanseníase (Google, PubMed, OMS, CDC), com histórico de URLs e visualizações automáticas.</p>
+                <div class="tags"><span>Python</span><span>Web scraping</span><span>PubMed</span></div>
+                <div class="work-links"><a href="https://github.com/dotlab-brazil/greyreview_leprosy" target="_blank" rel="noreferrer">Código</a></div>
+              </div>
+            </article>
+            <article class="work-card" id="semantic-search-pt">
+              <div class="work-thumb work-thumb--code" aria-hidden="true">$ python scripts/04_evaluate.py</div>
+              <div class="work-body">
+                <div class="work-meta"><span class="work-kind">Código aberto</span></div>
+                <h3>semantic-search-pt</h3>
+                <p>Busca semântica em português, do BM25 ao fine-tuning contrastivo do BERTimbau. Código que acompanha a série do blog.</p>
+                <div class="tags"><span>Python</span><span>Sentence Transformers</span><span>BM25</span></div>
+                <div class="work-links"><a href="https://github.com/sebastrogers/semantic-search-pt" target="_blank" rel="noreferrer">Código</a></div>
+              </div>
+            </article>
+            <article class="work-card" id="loja-roupas">
+              <div class="work-thumb work-thumb--code" aria-hidden="true">$ pytest -v</div>
+              <div class="work-body">
+                <div class="work-meta"><span class="work-kind">Código aberto · Ensino</span></div>
+                <h3>Loja de Roupas</h3>
+                <p>Projeto construído aula a aula na disciplina de Coding: Python, orientação a objetos, testes com pytest, API FastAPI e front-end.</p>
+                <div class="tags"><span>Python</span><span>FastAPI</span><span>pytest</span></div>
+                <div class="work-links"><a href="https://github.com/sebastrogers/loja-roupas-gabarito" target="_blank" rel="noreferrer">Código</a></div>
+              </div>
+            </article>
+        </div>
+      </section>
     </main>
 
     <footer class="footer"><p>© <span id="year"></span> Sebastião Rogério.</p><a href="index.html">Início</a></footer>
     <script src="script.js"></script>
-    <script src="interativo.js?v=20261219c"></script>
+    <script src="interativo.js?v=20261219e"></script>
   </body>
 </html>

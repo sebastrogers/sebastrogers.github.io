@@ -35,6 +35,8 @@
     { tipo: "Página", titulo: "Início", url: "index.html", texto: "inicio home portfolio" },
     { tipo: "Página", titulo: "Sobre", url: "sobre.html", texto: "trajetoria formacao premios curriculo fcx labs senac dotlab" },
     { tipo: "Página", titulo: "Projetos", url: "projetos.html", texto: "portfolio sistemas sites pesquisa dados abertos esteadeb sgme degrau zero revestidos conferencia missionaria livraria valeria iara mendeley datasets" },
+    { tipo: "Página", titulo: "Jogos educativos", url: "jogos.html", texto: "jogos educativos fazenda paradigmas nexo software xaxado reboot ti painel aws petvida lumen varejo trilha juizes encantados" },
+    { tipo: "Página", titulo: "Links e referências", url: "links.html", texto: "links artigos videos cursos repositorios referencias mongodb claude academy rattle" },
     { tipo: "Página", titulo: "Materiais didáticos", url: "materiais.html", texto: "aulas roteiros coding cloud requisitos senac ensino" },
     { tipo: "Página", titulo: "Blog", url: "blog.html", texto: "textos posts busca semantica embeddings educacao" },
     { tipo: "Página", titulo: "Publicações", url: "publicacoes.html", texto: "artigos producao academica scholar orcid lattes" },

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Links | Sebastião Rogério</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css?v=20260926f" />
+    <link rel="stylesheet" href="interativo.css?v=20261219e" />
+    <link rel="stylesheet" href="tema.css?v=20261219e" />
+  </head>
+  <body>
+    <header class="site-header" id="topo">
+      <nav class="nav" aria-label="Navegação principal">
+        <a class="brand" href="index.html"><span class="brand-mark">SR</span><span>Sebastião Rogério</span></a>
+        <div class="menu" id="menu">
+          <a href="sobre.html">Sobre</a><a href="projetos.html">Projetos</a><a href="jogos.html">Jogos</a><a href="blog.html">Blog</a><a href="publicacoes.html">Publicações</a><a href="materiais.html">Materiais</a><a href="links.html" aria-current="page">Links</a><a href="contato.html">Contato</a>
+        </div>
+        <div class="nav-tools">
+          <button class="theme-toggle" type="button" aria-label="Alternar tema claro ou escuro"><span class="theme-icon" aria-hidden="true">☾</span></button>
+          <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="section page-hero">
+        <p class="eyebrow">Links</p>
+        <h1>Links e referências</h1>
+        <p class="page-lead">Artigos, vídeos, repositórios e cursos que guardo para revisitar e recomendar.</p>
+      </section>
+
+      <section class="section" style="padding-top:0">
+        <div id="links-app"></div>
+        <noscript><p>Ative o JavaScript para ver a lista, ou abra o arquivo <a href="links.json">links.json</a>.</p></noscript>
+      </section>
+    </main>
+
+    <footer class="footer"><p>© <span id="year"></span> Sebastião Rogério.</p><a href="index.html">Início</a></footer>
+    <script src="script.js"></script>
+    <script src="links.js?v=20261219e"></script>
+    <script src="interativo.js?v=20261219e"></script>
+  </body>
+</html>

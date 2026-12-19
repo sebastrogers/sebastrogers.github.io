@@ -15,139 +15,75 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css" />
-    <link rel="stylesheet" href="interativo.css?v=20261219c" />
-    <link rel="stylesheet" href="tema.css?v=20261219c" />
+    <link rel="stylesheet" href="interativo.css?v=20261219e" />
+    <link rel="stylesheet" href="tema.css?v=20261219e" />
     <style>
-      /* Estilos específicos desta página. O resto vem do styles.css do site. */
-      .filters {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: end;
-        justify-content: space-between;
-        gap: 20px;
-        padding-bottom: 26px;
-        border-bottom: 1px solid var(--line);
+      /* Estilos específicos desta página. O resto vem do styles.css e do tema.css. */
+      .mat-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 32px; }
+      .mat-tab {
+        display: flex; flex-direction: column; gap: 6px; text-align: left;
+        padding: 18px 20px; border: 1px solid var(--line); border-radius: var(--radius);
+        background: var(--surface); color: var(--ink); font: inherit; cursor: pointer;
+        transition: border-color 150ms ease, box-shadow 150ms ease;
       }
-      .chip-row {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-      }
-      .chip {
-        min-height: 40px;
-        display: inline-flex;
-        align-items: center;
-        padding: 8px 15px;
-        border: 1px solid var(--line);
-        border-radius: 999px;
-        background: var(--surface);
-        color: var(--muted);
-        font: inherit;
-        font-size: 0.86rem;
-        font-weight: 800;
-        cursor: pointer;
-      }
-      .chip:hover,
-      .chip:focus-visible {
-        border-color: var(--coral);
-        color: var(--teal-dark);
-      }
-      .chip[aria-pressed="true"] {
-        background: var(--ink);
-        border-color: var(--ink);
-        color: var(--bg);
-      }
+      .mat-tab:hover { border-color: color-mix(in srgb, var(--ink) 25%, var(--line)); }
+      .mat-tab[aria-selected="true"] { border-color: var(--ink); box-shadow: var(--shadow); }
+      .mat-tab-name { font-weight: 700; font-size: 1.02rem; letter-spacing: -0.01em; }
+      .mat-tab-meta { font-family: var(--mono); font-size: 0.72rem; color: var(--muted); }
 
-      .discipline {
-        padding-top: 40px;
-      }
-      .discipline-head {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: baseline;
-        justify-content: space-between;
-        gap: 12px;
-        margin-bottom: 16px;
-      }
-      .discipline-head h2 {
-        font-size: clamp(1.6rem, 3vw, 2.3rem);
-      }
-      .discipline-meta {
-        margin: 0;
-        color: var(--muted);
-        font-size: 0.9rem;
-        font-weight: 700;
-      }
-      .discipline-lead {
-        max-width: 760px;
-        margin: 0 0 18px;
-        color: var(--muted);
-      }
+      .mat-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: end; margin-bottom: 24px; }
+      .mat-head h2 { margin: 4px 0 8px; }
+      .mat-head p { margin: 0; color: var(--muted); max-width: 720px; }
+      .mat-facts { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 12px; font-size: 0.88rem; color: var(--muted); }
+      .mat-facts strong { color: var(--ink); font-weight: 600; }
 
-      .material-list {
-        margin: 0;
-        padding: 0;
-        list-style: none;
-        border-top: 1px solid var(--line);
+      .mat-start { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-bottom: 32px; }
+      .mat-start a {
+        display: flex; flex-direction: column; gap: 4px; padding: 16px 18px;
+        border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface);
+        transition: border-color 150ms ease;
       }
-      .material-card {
-        display: grid;
-        grid-template-columns: 64px minmax(0, 1fr);
-        align-items: baseline;
-        gap: 16px;
-        padding: 7px 4px;
-        border-bottom: 1px solid var(--line);
-      }
-      .material-date {
-        color: var(--muted);
-        font-size: 0.88rem;
-        font-weight: 700;
-        font-variant-numeric: tabular-nums;
-        white-space: nowrap;
-      }
-      .material-main {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: baseline;
-        gap: 4px 14px;
-      }
-      .material-link {
-        color: var(--ink);
-        font-weight: 700;
-        text-decoration: none;
-      }
-      .material-link:hover,
-      .material-link:focus-visible {
-        color: var(--teal-dark);
-        text-decoration: underline;
-        text-underline-offset: 3px;
-      }
-      .material-ext {
-        color: var(--muted);
-        font-size: 0.82rem;
-        font-weight: 600;
-      }
-      .material-extra {
-        color: var(--muted);
-        font-size: 0.86rem;
-        font-weight: 600;
-      }
-      .material-card[hidden],
-      .discipline[hidden] { display: none; }
+      .mat-start a:hover { border-color: color-mix(in srgb, var(--ink) 25%, var(--line)); }
+      .mat-start .mat-start-title { font-weight: 600; }
+      .mat-start .mat-start-desc { color: var(--muted); font-size: 0.88rem; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+      .mat-start .tag { align-self: flex-start; margin-bottom: 4px; }
 
-      .empty-state,
-      .load-error {
-        padding: 26px;
-        border: 1px dashed var(--line);
-        border-radius: var(--radius);
-        color: var(--muted);
-        text-align: center;
-        font-weight: 700;
-      }
+      .mat-toolbar { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+      .mat-toolbar .pub-search { max-width: 340px; margin: 0; }
+      .mat-toolbar .filter-bar { margin: 0; }
 
-      @media (max-width: 860px) {
-        .material-card { grid-template-columns: 52px minmax(0, 1fr); gap: 12px; }
-        .filters { flex-direction: column; align-items: stretch; }
+      .mat-week { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 20px; padding: 18px 0; border-top: 1px solid var(--line); }
+      .mat-week-date { font-family: var(--mono); font-size: 0.78rem; color: var(--muted); padding-top: 4px; }
+      .mat-week-date strong { display: block; font-family: Inter, ui-sans-serif, system-ui, sans-serif; font-size: 1.05rem; color: var(--ink); letter-spacing: -0.01em; }
+      .mat-items { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+      .mat-item a.mat-title { font-weight: 600; color: var(--ink); }
+      .mat-item a.mat-title:hover { color: var(--teal); }
+      .mat-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; }
+      .mat-desc { margin: 3px 0 0; color: var(--muted); font-size: 0.9rem; line-height: 1.5; max-width: 760px; }
+      .mat-fmt { font-family: var(--mono); font-size: 0.68rem; color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; }
+      .mat-extra { font-size: 0.85rem; font-weight: 600; color: var(--muted); }
+      .mat-extra::after { content: "\00a0↗"; }
+      .mat-extra:hover { color: var(--teal); }
+
+      .tag { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 0.7rem; font-weight: 600; white-space: nowrap; }
+      .tag-cronograma { background: #ede9fe; color: #5b21b6; }
+      .tag-aula { background: #dbeafe; color: #1e40af; }
+      .tag-roteiro { background: #dcfce7; color: #166534; }
+      .tag-projeto { background: #ffedd5; color: #9a3412; }
+      .tag-jogo { background: #fce7f3; color: #9d174d; }
+      .tag-apoio { background: #f1f5f9; color: #475569; }
+      body[data-theme="dark"] .tag-cronograma { background: rgba(167, 139, 250, 0.16); color: #c4b5fd; }
+      body[data-theme="dark"] .tag-aula { background: rgba(96, 165, 250, 0.16); color: #93c5fd; }
+      body[data-theme="dark"] .tag-roteiro { background: rgba(74, 222, 128, 0.14); color: #86efac; }
+      body[data-theme="dark"] .tag-projeto { background: rgba(251, 146, 60, 0.16); color: #fdba74; }
+      body[data-theme="dark"] .tag-jogo { background: rgba(244, 114, 182, 0.16); color: #f9a8d4; }
+      body[data-theme="dark"] .tag-apoio { background: rgba(148, 163, 184, 0.16); color: #cbd5e1; }
+
+      .empty-state, .load-error { color: var(--muted); padding: 24px 0; }
+      @media (max-width: 760px) {
+        .mat-tabs { grid-template-columns: 1fr; }
+        .mat-head { grid-template-columns: 1fr; }
+        .mat-week { grid-template-columns: 1fr; gap: 8px; }
       }
     </style>
   </head>
@@ -159,7 +95,7 @@
           <span>Sebastião Rogério</span>
         </a>
         <div class="menu" id="menu">
-          <a href="sobre.html">Sobre</a><a href="projetos.html">Projetos</a><a href="blog.html">Blog</a><a href="publicacoes.html">Publicações</a><a href="materiais.html" aria-current="page">Materiais</a><a href="contato.html">Contato</a>
+          <a href="sobre.html">Sobre</a><a href="projetos.html">Projetos</a><a href="jogos.html">Jogos</a><a href="blog.html">Blog</a><a href="publicacoes.html">Publicações</a><a href="materiais.html" aria-current="page">Materiais</a><a href="links.html">Links</a><a href="contato.html">Contato</a>
         </div>
         <div class="nav-tools">
           <button class="theme-toggle" type="button" aria-label="Alternar tema claro ou escuro">
@@ -178,6 +114,9 @@
       <section class="section page-hero">
         <p class="eyebrow">Ensino</p>
         <h1>Materiais didáticos</h1>
+        <p class="page-lead">Aulas, roteiros de laboratório, projetos e jogos das minhas disciplinas na Faculdade SENAC Pernambuco, organizados por encontro. Pode usar e adaptar na sua turma.</p>
+        <p class="pub-counter" id="ultimaAtualizacao"></p>
+        <div class="mat-tabs" id="abasDisciplinas" role="tablist" aria-label="Disciplinas"></div>
       </section>
 
       <section class="section" style="padding-top: 0" aria-label="Lista de materiais">
@@ -217,7 +156,7 @@
     </footer>
 
     <script src="script.js"></script>
-    <script src="interativo.js?v=20261219c"></script>
-    <script src="materiais.js?v=20260926b"></script>
+    <script src="interativo.js?v=20261219e"></script>
+    <script src="materiais.js?v=20261219e"></script>
   </body>
 </html>
