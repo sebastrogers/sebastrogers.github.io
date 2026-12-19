@@ -8,6 +8,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="styles.css?v=20260926f" />
+    <link rel="stylesheet" href="interativo.css?v=20261219" />
   </head>
   <body>
     <header class="site-header" id="topo">
@@ -37,7 +38,7 @@
       <section class="section about-body">
         <h2 class="about-title">Trajetória</h2>
         <ol class="cv-timeline">
-          <li class="cv-item is-current">
+          <li class="cv-item is-current" data-area="industria">
             <div class="cv-what">
               <p class="cv-when">dez/2025 – hoje</p>
               <h3>System Analyst</h3>
@@ -46,7 +47,7 @@
               <p class="cv-desc">Busca e recuperação de informação sobre dados em larga escala.</p>
             </div>
           </li>
-          <li class="cv-item is-current">
+          <li class="cv-item is-current" data-area="ensino">
             <div class="cv-what">
               <p class="cv-when">abr/2026 – hoje</p>
               <h3>Professor universitário</h3>
@@ -54,7 +55,7 @@
               <p class="cv-desc">Curso de Análise e Desenvolvimento de Sistemas: Coding, Cloud Computing e Engenharia de Requisitos.</p>
             </div>
           </li>
-          <li class="cv-item is-current">
+          <li class="cv-item is-current" data-area="pesquisa">
             <div class="cv-what">
               <p class="cv-when">2020 – hoje</p>
               <h3>Pesquisador</h3>
@@ -62,7 +63,7 @@
               <p class="cv-desc">IA aplicada à saúde: VALERIA (diagnóstico de arboviroses com ML e MLOps na AWS), CHIKA (evolução crônica da chikungunya) e Hansen.ai (hanseníase). Coorientação de alunos de mestrado.</p>
             </div>
           </li>
-          <li class="cv-item">
+          <li class="cv-item" data-area="ensino">
             <div class="cv-what">
               <p class="cv-when">2025</p>
               <h3>Embaixador das Masterclasses</h3>
@@ -70,7 +71,7 @@
               <p class="cv-desc">Primeiro embaixador da rede: masterclasses internacionais com Fordham University, Osgoode Hall Law School e University of North Texas.</p>
             </div>
           </li>
-          <li class="cv-item">
+          <li class="cv-item" data-area="ensino">
             <div class="cv-what">
               <p class="cv-when">2024 – 2025</p>
               <h3>Curador Adjunto de TI</h3>
@@ -79,7 +80,7 @@
               <p class="cv-desc">Curadoria e validação de conteúdos de TI para cursos técnicos, graduações e MBAs.</p>
             </div>
           </li>
-          <li class="cv-item">
+          <li class="cv-item" data-area="ensino">
             <div class="cv-what">
               <p class="cv-when">2023 – 2025</p>
               <h3>Coordenador acadêmico dos cursos de TI</h3>
@@ -87,7 +88,7 @@
               <p class="cv-desc">Colegiado, NDE e PPCs; coordenação do Laboratório de Transformação Digital, com projetos para Unimed Caruaru e APAE. Também coordenei cursos de TI a distância na Wyden.</p>
             </div>
           </li>
-          <li class="cv-item">
+          <li class="cv-item" data-area="ensino">
             <div class="cv-what">
               <p class="cv-when">2022 – 2025</p>
               <h3>Professor</h3>
@@ -95,14 +96,14 @@
               <p class="cv-desc">Programação, algoritmos e estruturas de dados, Python, Java, computação em nuvem e banco de dados.</p>
             </div>
           </li>
-          <li class="cv-item">
+          <li class="cv-item" data-area="ensino">
             <div class="cv-what">
               <p class="cv-when">2018 – 2022</p>
               <h3>Professor do Técnico em Redes de Computadores</h3>
               <p class="cv-org">ETE Governador Eduardo Campos</p>
             </div>
           </li>
-          <li class="cv-item">
+          <li class="cv-item" data-area="ensino">
             <div class="cv-what">
               <p class="cv-when">2015 – 2016</p>
               <h3>Professor do Técnico em Desenvolvimento de Sistemas</h3>
@@ -132,5 +133,6 @@
 
     <footer class="footer"><p>© <span id="year"></span> Sebastião Rogério.</p><a href="index.html">Início</a></footer>
     <script src="script.js"></script>
+    <script src="interativo.js?v=20261219"></script>
   </body>
 </html>

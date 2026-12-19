@@ -15,6 +15,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css?v=20260926f" />
+    <link rel="stylesheet" href="interativo.css?v=20261219" />
   </head>
   <body>
     <header class="site-header" id="topo">
@@ -117,6 +118,26 @@
         </aside>
       </section>
 
+      <section class="section" id="experimente">
+        <div class="section-heading">
+          <p class="eyebrow">Experimente</p>
+          <h2>Busca semântica em miniatura</h2>
+        </div>
+        <div class="demo-sem" id="demo-semantica">
+          <p class="demo-intro">Escolha uma pergunta escrita do jeito que um paciente escreveria. Cada texto vira um ponto no espaço, e a busca procura os pontos mais próximos da pergunta, mesmo sem palavras em comum. Troque para <strong>busca por palavras</strong> para ver a diferença. Os vetores aqui são feitos à mão, como no <a href="posts/o-que-e-um-embedding-afinal.html">primeiro post da série</a>; a versão com modelos de verdade está no <a href="https://github.com/sebastrogers/semantic-search-pt" target="_blank" rel="noreferrer">semantic-search-pt</a>.</p>
+          <div class="demo-chips" role="group" aria-label="Perguntas de exemplo"></div>
+          <svg class="demo-map" viewBox="0 0 480 290" role="img" aria-label="Mapa de embeddings em três dimensões: arbovirose, respiratório e cardiovascular"></svg>
+          <div class="demo-side">
+            <div class="demo-mode" role="group" aria-label="Tipo de busca">
+              <button type="button" data-modo="semantica">Busca semântica</button>
+              <button type="button" data-modo="palavras">Busca por palavras</button>
+            </div>
+            <ol class="demo-results" aria-live="polite"></ol>
+            <p class="demo-note">Semântica: similaridade de cosseno entre vetores. Palavras: quantos termos a pergunta e o texto têm em comum.</p>
+          </div>
+        </div>
+      </section>
+
       <section class="section" id="blog">
         <div class="section-heading">
           <p class="eyebrow">Blog</p>
@@ -151,5 +172,6 @@
     </footer>
 
     <script src="script.js"></script>
+    <script src="interativo.js?v=20261219"></script>
   </body>
 </html>
