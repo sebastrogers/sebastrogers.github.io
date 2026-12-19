@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Educational games | Sebastião Rogério</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../styles.css?v=20260926f" />
+    <link rel="stylesheet" href="../interativo.css?v=20261219g" />
+    <link rel="stylesheet" href="../tema.css?v=20261219g" />
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo">Skip to content</a>
+    <header class="site-header" id="topo">
+      <nav class="nav" aria-label="Main navigation">
+        <a class="brand" href="index.html"><span class="brand-mark">SR</span><span>Sebastião Rogério</span></a>
+        <div class="menu" id="menu">
+          <a href="about.html">About</a><a href="projects.html">Projects</a><a href="games.html" aria-current="page">Games</a><a href="blog.html">Blog</a><a href="publications.html">Publications</a><a href="materials.html">Teaching</a><a href="links.html">Links</a><a href="contact.html">Contact</a>
+        </div>
+        <div class="nav-tools">
+          <a class="lang-switch" href="../jogos.html" hreflang="pt-BR" lang="pt-BR" aria-label="Ler em português">PT</a>
+          <button class="theme-toggle" type="button" aria-label="Toggle light or dark theme"><span class="theme-icon" aria-hidden="true">☾</span></button>
+          <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+        </div>
+      </nav>
+    </header>
+
+    <main id="conteudo">
+      <section class="section page-hero">
+        <p class="eyebrow">Teaching</p>
+        <h1>Educational games</h1>
+        <p class="page-lead">13 games I built to review content, simulate real work situations and get students working as a team. They all run in the browser with nothing to install, and I built them with help from generative AI, starting from my class materials. The games themselves are in Portuguese.</p>
+        <nav class="filter-bar section-nav" aria-label="Contexts"><a class="chip" href="#graduacao">Undergraduate <span class="chip-count">9</span></a><a class="chip" href="#mba">MBA <span class="chip-count">2</span></a><a class="chip" href="#ebd">Sunday School <span class="chip-count">1</span></a><a class="chip" href="#prototipos">Prototypes <span class="chip-count">1</span></a><a class="chip" href="posts/learning-by-playing-farm-and-software-house.html">How I use them in class ↗</a></nav>
+      </section>
+
+      <section class="section work-section" id="graduacao" aria-labelledby="t-graduacao">
+        <div class="work-section-head">
+          <p class="now-org">Faculdade SENAC Caruaru · Fall 2026</p>
+          <h2 id="t-graduacao">Undergraduate · Systems Analysis and Development</h2>
+          <p>Games built for my own courses. Students sign in with name and student ID, and results go straight to a class spreadsheet.</p>
+        </div>
+        <div class="work-grid">
+            <article class="work-card game-card">
+              <a class="work-thumb" href="../assets/materiais/coding/jogo-fazenda-dos-paradigmas.html"><img src="../assets/jogos/../blog/fazenda-dos-paradigmas.jpg" alt="Screenshot of Fazenda dos Paradigmas (Paradigm Farm)" loading="lazy" /></a>
+              <div class="work-body">
+                <div class="work-meta"><span class="work-kind">Coding</span></div>
+                <h3>Fazenda dos Paradigmas (Paradigm Farm)</h3>
+                <p>Pixel-art farming game: plant, water, harvest, fish for bugs and fulfill orders across 44 activities, from the first “Hello, world” to the final delivery.</p>
+                <div class="tags"><span>Solo · whole course</span></div>
+                <div class="work-links"><a href="../assets/materiais/coding/jogo-fazenda-dos-paradigmas.html">Play</a></div>
+              </div>
+            </article>
+            <article class="work-card game-card">
+              <a class="work-thumb" href="../assets/materiais/requisitos/jogo-nexo-software.html"><img src="../assets/jogos/../blog/nexo-software.jpg" alt="Screenshot of Nexo Software: a semester as an analyst" loading="lazy" /></a>
+              <div class="work-body">
+                <div class="work-meta"><span class="work-kind">Requirements Engineering</span></div>
+                <h3>Nexo Software: a semester as an analyst</h3>
+                <p>Room-based game with an avatar and characters: 18 real-world problems at a software house, from day one of the project to the spec review.</p>
+                <div class="tags"><span>Solo · whole course</span></div>
+                <div class="work-links"><a href="../assets/materiais/requisitos/jogo-nexo-software.html">Play</a></div>
+              </div>
+            </article>
+            <article class="work-card game-card">
+              <a class="work-thumb" href="../assets/materiais/requisitos/jogo-xaxado-software.html"><img src="../assets/jogos/xaxado-software.jpg" alt="Screenshot of Xaxado Software: from vague request to traceability matrix" loading="lazy" /></a>
+              <div class="work-body">
+                <div class="work-meta"><span class="work-kind">Requirements Engineering</span></div>
+                <h3>Xaxado Software: from vague request to traceability matrix</h3>
+                <p>Reviews classes 1–12 by following one app project for a São João festival, from a vague client request to the traceability matrix, with clues split across the team.</p>
+                <div class="tags"><span>Solo or teams of 2–6 · review</span></div>
+                <div class="work-links"><a href="../assets/materiais/requisitos/jogo-xaxado-software.html">Play</a></div>
+              </div>
+            </article>
+            <article class="work-card game-card">
+              <a class="work-thumb" href="../assets/materiais/cloud/jogo-reboot-ti.html"><img src="../assets/jogos/reboot-ti.jpg" alt="Screenshot of Reboot TI: a full on-call shift in the cloud" loading="lazy" /></a>
+              <div class="work-body">
+                <div class="work-meta"><span class="work-kind">Cloud Computing</span></div>
+                <h3>Reboot TI: a full on-call shift in the cloud</h3>
+                <p>Six rooms and 24 support tickets at a local company cover EC2, S3, Lambda, VPC, cost and reliability. Some clues only show up on your partner&#x27;s screen.</p>
+                <div class="tags"><span>Pairs, one computer each · review</span></div>
+                <div class="work-links"><a href="../assets/materiais/cloud/jogo-reboot-ti.html">Play</a></div>
+              </div>
+            </article>
+            <article class="work-card game-card">
+              <a class="work-thumb" href="../assets/materiais/cloud/jogo-aula-05-painel-aws.html"><img src="../assets/jogos/painel-aws.jpg" alt="Screenshot of AWS Console: the bill is running" loading="lazy" /></a>
+              <div class="work-body">
+                <div class="work-meta"><span class="work-kind">Cloud Computing</span></div>
+                <h3>AWS Console: the bill is running</h3>
+                <p>A simulated EC2 lab with a live cost meter and the classic traps people fall into on their first AWS account.</p>
+                <div class="tags"><span>Solo · simulation</span></div>
+                <div class="work-links"><a href="../assets/materiais/cloud/jogo-aula-05-painel-aws.html">Play</a></div>
+              </div>
+            </article>
+            <article class="work-card game-card">
+              <a class="work-thumb" href="../assets/materiais/requisitos/jogo-plantao-petvida.html"><img src="../assets/jogos/plantao-petvida.jpg" alt="Screenshot of PetVida on call: ship it or hold it?" loading="lazy" /></a>
+              <div class="work-body">
+                <div class="work-meta"><span class="work-kind">Requirements Engineering</span></div>
+                <h3>PetVida on call: ship it or hold it?</h3>
+                <p>Half the team interviews the client, the other half reads test reports. Only by combining both can the team decide whether the release goes live.</p>
+                <div class="tags"><span>Team race</span></div>
+                <div class="work-links"><a href="../assets/materiais/requisitos/jogo-plantao-petvida.html">Play</a></div>
+              </div>
+            </article>
+            <article class="work-card game-card">
+              <a class="work-thumb" href="../assets/materiais/requisitos/jogo-atelie-modelagem-petvida.html"><img src="../assets/jogos/atelie-modelagem.jpg" alt="Screenshot of Modeling Studio: PetVida Clinic" loading="lazy" /></a>
+              <div class="work-body">
+                <div class="work-meta"><span class="work-kind">Requirements Engineering</span></div>
+                <h3>Modeling Studio: PetVida Clinic</h3>
+                <p>From a pet grooming clinic&#x27;s use case to the domain model and activity diagram, with Dona Rita as the client.</p>
+                <div class="tags"><span>Team · six stations</span></div>
+                <div class="work-links"><a href="../assets/materiais/requisitos/jogo-atelie-modelagem-petvida.html">Play</a></div>
+              </div>
+            </article>
+            <article class="work-card game-card">
+              <a class="work-thumb" href="../assets/materiais/requisitos/jogo-atelie-rnf-petvida.html"><img src="../assets/jogos/atelie-rnf.jpg" alt="Screenshot of NFR Studio: PetVida" loading="lazy" /></a>
+              <div class="work-body">
+                <div class="work-meta"><span class="work-kind">Requirements Engineering</span></div>
+                <h3>NFR Studio: PetVida</h3>
+                <p>From vague wishes (“fast, secure, easy”) to non-functional requirements with context, a metric and a way to verify them.</p>
+                <div class="tags"><span>Team · six stations</span></div>
+                <div class="work-links"><a href="../assets/materiais/requisitos/jogo-atelie-rnf-petvida.html">Play</a></div>
+              </div>
+            </article>
+            <article class="work-card game-card">
+              <a class="work-thumb" href="../assets/materiais/requisitos/jogos-revisao.html"><img src="../assets/jogos/jogos-revisao.jpg" alt="Screenshot of Review games: classes 1–5" loading="lazy" /></a>
+              <div class="work-body">
+                <div class="work-meta"><span class="work-kind">Requirements Engineering</span></div>
+                <h3>Review games: classes 1–5</h3>
+                <p>One short game per class, to review at your own pace before the exam.</p>
+                <div class="tags"><span>Solo · 10–15 min per class</span></div>
+                <div class="work-links"><a href="../assets/materiais/requisitos/jogos-revisao.html">Play</a></div>
+              </div>
+            </article>
+        </div>
+      </section>
+      <section class="section work-section" id="mba" aria-labelledby="t-mba">
+        <div class="work-section-head">
+          <p class="now-org">Senac Pernambuco · Data Visualization and Storytelling</p>
+          <h2 id="t-mba">MBA in Data Science and AI</h2>
+          <p>Simulations where students play a data analyst at a fictional retail chain, and every decision changes how much the board trusts them.</p>
+        </div>
+        <div class="work-grid">
+            <article class="work-card game-card">
+              <a class="work-thumb" href="../assets/materiais/pos-cd/jogo-aula-01-sala-de-situacao.html"><img src="../assets/jogos/sala-de-situacao.jpg" alt="Screenshot of Situation Room: Lumen Retail" loading="lazy" /></a>
+              <div class="work-body">
+                <div class="work-meta"><span class="work-kind">Class 1</span></div>
+                <h3>Situation Room: Lumen Retail</h3>
+                <p>A week as a data analyst, mostly reading and choosing charts to answer the board&#x27;s questions.</p>
+                <div class="tags"><span>Solo · 25 scenarios · 20 min</span></div>
+                <div class="work-links"><a href="../assets/materiais/pos-cd/jogo-aula-01-sala-de-situacao.html">Play</a></div>
+              </div>
+            </article>
+            <article class="work-card game-card">
+              <a class="work-thumb" href="../assets/materiais/pos-cd/jogo-aula-03-painel-do-conselho.html"><img src="../assets/jogos/painel-do-conselho.jpg" alt="Screenshot of The Board Dashboard: Lumen Retail" loading="lazy" /></a>
+              <div class="work-body">
+                <div class="work-meta"><span class="work-kind">Class 3</span></div>
+                <h3>The Board Dashboard: Lumen Retail</h3>
+                <p>Four days to build the dashboard that goes to the board: storytelling, KPIs, design and ethics in data visualization.</p>
+                <div class="tags"><span>Solo · 17 scenarios · 15 min</span></div>
+                <div class="work-links"><a href="../assets/materiais/pos-cd/jogo-aula-03-painel-do-conselho.html">Play</a></div>
+              </div>
+            </article>
+        </div>
+      </section>
+      <section class="section work-section" id="ebd" aria-labelledby="t-ebd">
+        <div class="work-section-head">
+          <p class="now-org">Youth class · Bible lessons, Q3 2026</p>
+          <h2 id="t-ebd">Sunday School</h2>
+          <p>A game to review the quarter on the Book of Judges with the youth class.</p>
+        </div>
+        <div class="work-grid">
+            <article class="work-card game-card">
+              <a class="work-thumb" href="../jogos/trilha-dos-juizes/"><img src="../assets/jogos/trilha-dos-juizes.jpg" alt="Screenshot of Trilha dos Juízes (Path of the Judges)" loading="lazy" /></a>
+              <div class="work-body">
+                <div class="work-meta"><span class="work-kind">Book of Judges</span></div>
+                <h3>Trilha dos Juízes (Path of the Judges)</h3>
+                <p>Pick one of Israel&#x27;s judges and live their story: hide the wheat from the Midianites, escape Eglon&#x27;s guards, rally Barak&#x27;s troops.</p>
+                <div class="tags"><span>Solo · with leaderboard</span></div>
+                <div class="work-links"><a href="../jogos/trilha-dos-juizes/">Play</a></div>
+              </div>
+            </article>
+        </div>
+      </section>
+      <section class="section work-section" id="prototipos" aria-labelledby="t-prototipos">
+        <div class="work-section-head">
+          <p class="now-org">Personal projects</p>
+          <h2 id="t-prototipos">Prototypes</h2>
+          <p>Game experiments outside the classroom.</p>
+        </div>
+        <div class="work-grid">
+            <article class="work-card game-card">
+              <a class="work-thumb" href="../jogos/encantados/"><img src="../assets/jogos/encantados.jpg" alt="Screenshot of Encantados" loading="lazy" /></a>
+              <div class="work-body">
+                <div class="work-meta"><span class="work-kind">Brazilian folklore</span></div>
+                <h3>Encantados</h3>
+                <p>São João night: creatures from Brazilian folklore show up from the village bonfire to the backlands. Mix elements, invent spells and try not to blow yourself up.</p>
+                <div class="tags"><span>Action · keyboard and mouse</span></div>
+                <div class="work-links"><a href="../jogos/encantados/">Play</a></div>
+              </div>
+            </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>© <span id="year"></span> Sebastião Rogério · Caruaru, Brazil</p>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="mailto:sebast.rogers@gmail.com">E-mail</a>
+        <a href="https://www.linkedin.com/in/sebasti%C3%A3o-rog%C3%A9rio-ph-d-aa528533/" target="_blank" rel="noreferrer">LinkedIn</a>
+        <a href="https://github.com/sebastrogers" target="_blank" rel="noreferrer">GitHub</a>
+        <a href="https://scholar.google.com.br/citations?hl=pt-BR&amp;user=tWKswL8AAAAJ" target="_blank" rel="noreferrer">Scholar</a>
+        <a href="#conteudo">Top ↑</a>
+      </nav>
+    </footer>
+    <script src="../script.js"></script>
+    <script src="../interativo.js?v=20261219g"></script>
+  </body>
+</html>

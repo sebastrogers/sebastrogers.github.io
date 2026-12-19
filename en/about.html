@@ -8,20 +8,30 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="../styles.css?v=20260926f" />
+    <link rel="stylesheet" href="../interativo.css?v=20261219g" />
+    <link rel="stylesheet" href="../tema.css?v=20261219g" />
   </head>
   <body>
+    <a class="skip-link" href="#conteudo">Skip to content</a>
     <header class="site-header" id="topo">
       <nav class="nav" aria-label="Main navigation">
         <a class="brand" href="index.html"><span class="brand-mark">SR</span><span>Sebastião Rogério</span></a>
-        <div class="menu" id="menu"><a href="about.html">About</a><a href="../materiais.html">Materials</a><a href="blog.html">Blog</a><a href="publications.html">Publications</a><a href="contact.html">Contact</a></div>
-        <div class="nav-tools"><a class="lang-switch" href="../sobre.html" aria-label="Ver versão em português">PT</a><button class="theme-toggle" type="button" aria-label="Toggle light or dark theme"><span class="theme-icon" aria-hidden="true">☾</span></button><button class="menu-button" type="button" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button></div>
+        <div class="menu" id="menu">
+          <a href="about.html" aria-current="page">About</a><a href="projects.html">Projects</a><a href="games.html">Games</a><a href="blog.html">Blog</a><a href="publications.html">Publications</a><a href="materials.html">Teaching</a><a href="links.html">Links</a><a href="contact.html">Contact</a>
+        </div>
+        <div class="nav-tools">
+          <a class="lang-switch" href="../sobre.html" hreflang="pt-BR" lang="pt-BR" aria-label="Ler em português">PT</a>
+          <button class="theme-toggle" type="button" aria-label="Toggle light or dark theme"><span class="theme-icon" aria-hidden="true">☾</span></button>
+          <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+        </div>
       </nav>
     </header>
-    <main>
+
+    <main id="conteudo">
       <section class="section page-hero about-hero">
         <p class="eyebrow">About</p>
         <h1>Sebastião Rogério</h1>
-        <p class="page-lead">System Analyst on the AI team at FCx Labs, where I am Tech Lead of the search team, and university lecturer at Faculdade SENAC Caruaru, in the Systems Analysis and Development program. Researcher in AI for health at dotLAB Brazil and Ph.D. in Computer Engineering from the University of Pernambuco.</p>
+        <p class="page-lead">Systems Analyst on the AI team at FCx Labs, where I lead the search team, and university lecturer at Faculdade SENAC Caruaru in the Systems Analysis and Development program. I also do AI-for-healthcare research at dotLAB Brazil and hold a PhD in Computer Engineering from the University of Pernambuco (UPE).</p>
         <div class="hero-actions">
           <a class="button primary" href="contact.html">Contact</a>
           <a class="button secondary" href="http://lattes.cnpq.br/5589837708731892" target="_blank" rel="noreferrer">Lattes CV</a>
@@ -31,16 +41,16 @@
       <section class="section about-body">
         <h2 class="about-title">Experience</h2>
         <ol class="cv-timeline">
-          <li class="cv-item is-current">
+          <li class="cv-item is-current" data-area="industria">
             <div class="cv-what">
               <p class="cv-when">Dec 2025 – present</p>
               <h3>System Analyst</h3>
-              <p class="cv-sub">Tech Lead of the search team, AI team</p>
+              <p class="cv-sub">Search Tech Lead, AI team</p>
               <p class="cv-org">FCx Labs</p>
               <p class="cv-desc">Search and information retrieval over large-scale data.</p>
             </div>
           </li>
-          <li class="cv-item is-current">
+          <li class="cv-item is-current" data-area="ensino">
             <div class="cv-what">
               <p class="cv-when">Apr 2026 – present</p>
               <h3>University lecturer</h3>
@@ -48,40 +58,40 @@
               <p class="cv-desc">Systems Analysis and Development program: Coding, Cloud Computing and Requirements Engineering.</p>
             </div>
           </li>
-          <li class="cv-item is-current">
+          <li class="cv-item is-current" data-area="pesquisa">
             <div class="cv-what">
               <p class="cv-when">2020 – present</p>
               <h3>Researcher</h3>
               <p class="cv-org">dotLAB Brazil</p>
-              <p class="cv-desc">AI for health: VALERIA (arbovirus diagnosis with ML and MLOps on AWS), CHIKA (chronic chikungunya) and Hansen.ai (leprosy). Co-advising master's students.</p>
+              <p class="cv-desc">AI for healthcare: VALERIA (arbovirus diagnosis with ML and MLOps on AWS), CHIKA (chronic chikungunya progression) and Hansen.ai (leprosy). Co-advising master's students.</p>
             </div>
           </li>
-          <li class="cv-item">
+          <li class="cv-item" data-area="ensino">
             <div class="cv-what">
               <p class="cv-when">2025</p>
               <h3>Masterclass Ambassador</h3>
               <p class="cv-org">Wyden</p>
-              <p class="cv-desc">First ambassador of the network: international masterclasses with Fordham University, Osgoode Hall Law School and University of North Texas.</p>
+              <p class="cv-desc">First ambassador in the network: international masterclasses with Fordham University, Osgoode Hall Law School and the University of North Texas.</p>
             </div>
           </li>
-          <li class="cv-item">
+          <li class="cv-item" data-area="ensino">
             <div class="cv-what">
               <p class="cv-when">2024 – 2025</p>
               <h3>Associate IT Content Curator</h3>
-              <p class="cv-sub">Previously, Instructional Quality Analyst</p>
+              <p class="cv-sub">Previously Instructional Quality Analyst</p>
               <p class="cv-org">Ensineme</p>
-              <p class="cv-desc">Curation and review of IT content for technical, undergraduate and MBA programs.</p>
+              <p class="cv-desc">Curated and reviewed IT content for technical, undergraduate and MBA programs.</p>
             </div>
           </li>
-          <li class="cv-item">
+          <li class="cv-item" data-area="ensino">
             <div class="cv-what">
               <p class="cv-when">2023 – 2025</p>
               <h3>Academic Coordinator, IT programs</h3>
               <p class="cv-org">UniFavip Wyden, Caruaru</p>
-              <p class="cv-desc">Program board, curriculum and accreditation; led the Digital Transformation Lab, with projects for Unimed Caruaru and APAE. Also coordinated online IT programs at Wyden.</p>
+              <p class="cv-desc">Ran program committees and curricula; led the Digital Transformation Lab, with projects for Unimed Caruaru and APAE. Also coordinated Wyden's online IT programs.</p>
             </div>
           </li>
-          <li class="cv-item">
+          <li class="cv-item" data-area="ensino">
             <div class="cv-what">
               <p class="cv-when">2022 – 2025</p>
               <h3>Lecturer</h3>
@@ -89,14 +99,14 @@
               <p class="cv-desc">Programming, algorithms and data structures, Python, Java, cloud computing and databases.</p>
             </div>
           </li>
-          <li class="cv-item">
+          <li class="cv-item" data-area="ensino">
             <div class="cv-what">
               <p class="cv-when">2018 – 2022</p>
               <h3>Teacher, Computer Networks technical program</h3>
               <p class="cv-org">ETE Governador Eduardo Campos</p>
             </div>
           </li>
-          <li class="cv-item">
+          <li class="cv-item" data-area="ensino">
             <div class="cv-what">
               <p class="cv-when">2015 – 2016</p>
               <h3>Teacher, Software Development technical program</h3>
@@ -106,24 +116,35 @@
         </ol>
         <h2 class="about-title">Education</h2>
         <ul class="cv-list">
-          <li><span class="cv-when">2020 – 2024</span><span><strong>Ph.D. in Computer Engineering</strong>, Universidade de Pernambuco (POLI-UPE)</span></li>
-          <li><span class="cv-when">2024</span><span><strong>Ph.D. exchange, Erasmus+</strong>, Dublin City University, Irlanda</span></li>
-          <li><span class="cv-when">2021 – 2022</span><span><strong>Specialization in Business Intelligence, Big Data and Analytics</strong>, UNOPAR</span></li>
-          <li><span class="cv-when">2015 – 2017</span><span><strong>M.Sc. in Computer Science</strong>, Universidade Federal de Alagoas (UFAL)</span></li>
-          <li><span class="cv-when">2011 – 2014</span><span><strong>B.Ed. in Computing</strong>, Universidade de Pernambuco, Garanhuns</span></li>
+          <li><span class="cv-when">2020 – 2024</span><span><strong>PhD in Computer Engineering</strong>, University of Pernambuco (POLI-UPE)</span></li>
+          <li><span class="cv-when">2024</span><span><strong>Erasmus+ PhD research stay</strong>, Dublin City University, Ireland</span></li>
+          <li><span class="cv-when">2021 – 2022</span><span><strong>Graduate certificate in Business Intelligence, Big Data and Analytics</strong>, UNOPAR</span></li>
+          <li><span class="cv-when">2015 – 2017</span><span><strong>MSc in Computer Science</strong>, Federal University of Alagoas (UFAL)</span></li>
+          <li><span class="cv-when">2011 – 2014</span><span><strong>BSc in Computing Education</strong>, University of Pernambuco, Garanhuns</span></li>
         </ul>
         <h2 class="about-title">Awards</h2>
         <ul class="cv-list">
-          <li><span class="cv-when">2025</span><span>Best paper in track at CONICAT, for the DIGAIR chatbot for income-tax assistance</span></li>
-          <li><span class="cv-when">2024</span><span>2nd place in the Information Systems Research Track at SBSI</span></li>
+          <li><span class="cv-when">2025</span><span>Best paper in track at CONICAT, for DIGAIR, a chatbot that helps people file income tax returns</span></li>
+          <li><span class="cv-when">2024</span><span>2nd place, Information Systems research track, SBSI</span></li>
           <li><span class="cv-when">2024</span><span>Honorable mention, UniFavip Wyden</span></li>
-          <li><span class="cv-when">2023</span><span>Outstanding coordinator, UniFavip Wyden · Academic Star, Wyden</span></li>
+          <li><span class="cv-when">2023</span><span>Outstanding Coordinator, UniFavip Wyden · Academic Star, Wyden</span></li>
         </ul>
         <h2 class="about-title">Interests</h2>
-        <p class="about-areas">Semantic search and information retrieval, machine learning, MLOps, natural language processing, AI for health and computing education.</p>
+        <p class="about-areas">Semantic search and information retrieval, machine learning, MLOps, natural language processing, AI for healthcare and computing education.</p>
       </section>
     </main>
-    <footer class="footer"><p>© <span id="year"></span> Sebastião Rogério.</p><a href="index.html">Home</a></footer>
+
+    <footer class="footer">
+      <p>© <span id="year"></span> Sebastião Rogério · Caruaru, Brazil</p>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="mailto:sebast.rogers@gmail.com">E-mail</a>
+        <a href="https://www.linkedin.com/in/sebasti%C3%A3o-rog%C3%A9rio-ph-d-aa528533/" target="_blank" rel="noreferrer">LinkedIn</a>
+        <a href="https://github.com/sebastrogers" target="_blank" rel="noreferrer">GitHub</a>
+        <a href="https://scholar.google.com.br/citations?hl=pt-BR&amp;user=tWKswL8AAAAJ" target="_blank" rel="noreferrer">Scholar</a>
+        <a href="#conteudo">Top ↑</a>
+      </nav>
+    </footer>
     <script src="../script.js"></script>
+    <script src="../interativo.js?v=20261219g"></script>
   </body>
 </html>

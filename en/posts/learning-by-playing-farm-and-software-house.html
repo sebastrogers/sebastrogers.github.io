@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Learning by playing: a farm and a software house in the classroom | Sebastião Rogério</title>
+    <meta name="description" content="How I turned my Coding and Requirements Engineering courses at SENAC into two games, with help from generative AI. With videos and links to play." />
+    <meta property="og:title" content="Aprender jogando: uma fazenda e uma software house em sala de aula" />
+    <meta property="og:description" content="Dois jogos feitos com IA generativa para as disciplinas de Coding e Engenharia de Requisitos do curso de ADS do SENAC." />
+    <meta property="og:image" content="https://sebastrogers.github.io/assets/blog/fazenda-dos-paradigmas.jpg" />
+    <meta property="og:type" content="article" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../styles.css" />
+    <link rel="stylesheet" href="../../interativo.css?v=20261219g" />
+    <link rel="stylesheet" href="../../tema.css?v=20261219g" />
+    <style>
+      .post-header { text-align: center; }
+      .post-header h1 { max-width: none; font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: 1.1; margin: 14px auto 0; text-wrap: balance; }
+      .post-video { margin: 8px 0 0; }
+      .post-video video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #111820; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+      .post-video figcaption { margin-top: 10px; color: var(--muted); font-size: 0.94rem; font-weight: 700; }
+      .post-content h3 { margin-top: 18px; font-size: 1.45rem; color: var(--ink); }
+      .post-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+      .post-note { padding: 14px 18px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); font-size: 0.98rem; }
+      .post-ref { padding-top: 22px; border-top: 1px solid var(--line); font-size: 0.92rem; }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo">Skip to content</a>
+    <header class="site-header" id="topo">
+      <nav class="nav" aria-label="Main navigation">
+        <a class="brand" href="../index.html"><span class="brand-mark">SR</span><span>Sebastião Rogério</span></a>
+        <div class="menu" id="menu">
+          <a href="../about.html">About</a><a href="../projects.html">Projects</a><a href="../games.html">Games</a><a href="../blog.html" aria-current="page">Blog</a><a href="../publications.html">Publications</a><a href="../materials.html">Teaching</a><a href="../links.html">Links</a><a href="../contact.html">Contact</a>
+        </div>
+        <div class="nav-tools">
+          <a class="lang-switch" href="../../posts/aprender-jogando-fazenda-e-software-house.html" hreflang="pt-BR" lang="pt-BR" aria-label="Ler em português">PT</a>
+          <button class="theme-toggle" type="button" aria-label="Toggle light or dark theme"><span class="theme-icon" aria-hidden="true">☾</span></button>
+          <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+        </div>
+      </nav>
+    </header>
+    <main id="conteudo" class="post-shell">
+      <article>
+        <header class="post-header">
+          <p class="post-meta">Education · Sep 23, 2026 · 4 min read</p>
+          <h1>Learning by playing: a farm and a software house in the classroom</h1>
+        </header>
+        <div class="post-content">
+          <p>I've loved games since I was a kid. My undergraduate thesis was on games, and I kept some of that research going during my master's. Life took me in other directions, but I never stopped playing, experimenting, meeting people and having a lot of fun with it. Isn't that the point, after all?</p>
+
+          <p>Back in college I came across several researchers working on games in education, and one of them stuck with me. João Mattar wrote something I still think about:</p>
+
+          <blockquote>"Learning requires motivation for deep engagement, and that is exactly what games deliver." (MATTAR, 2010, my translation)</blockquote>
+
+          <p>I couldn't agree more. There are many ways to teach something, and games are easily one of the most powerful.</p>
+
+          <p>Today, with generative AI assistants like Claude and ChatGPT, building interactive material got a lot easier. A recent example comes from two courses I teach in the Systems Analysis and Development program at SENAC: Coding and Requirements Engineering. One is very hands-on, the other more theoretical. How do you get a class engaged in both?</p>
+
+          <p>Here's what I did: I asked Claude for two games, one inspired by Stardew Valley for Coding and one inspired by Habbo for Requirements Engineering. Before long, both were ready, covering each course's content in a playful way. The students loved them, and so did I.</p>
+
+          <h3>Fazenda dos Paradigmas (Paradigm Farm) · Coding</h3>
+
+          <figure class="post-video">
+            <video controls preload="metadata" playsinline poster="../assets/blog/fazenda-dos-paradigmas.jpg">
+              <source src="../../assets/blog/fazenda-dos-paradigmas.mp4" type="video/mp4" />
+              Your browser can't play this video.
+            </video>
+            <figcaption>Thirty seconds of gameplay, with the farm's original soundtrack.</figcaption>
+          </figure>
+
+          <p>Students inherit a farm with five plots, one for each unit of the course, from basic Python to full stack. To plant, they answer programming scenarios; to water, they decide whether a statement is fact or myth; at the pond, they fish for bugs hidden in code snippets; at the order board, they put Git commands in order or classify concepts. Every finished chapter grows the farm: a chicken coop, a greenhouse, a barn and a windmill show up. The scene even follows the player's clock, so the lanterns light up at night.</p>
+
+          <div class="post-actions">
+            <a class="button primary" href="../../assets/materiais/coding/jogo-fazenda-dos-paradigmas.html" target="_blank" rel="noopener">Play Fazenda dos Paradigmas</a>
+          </div>
+
+          <h3>Nexo Software · Requirements Engineering</h3>
+
+          <figure class="post-video">
+            <video controls preload="metadata" playsinline poster="../assets/blog/nexo-software.jpg">
+              <source src="../../assets/blog/nexo-software.mp4" type="video/mp4" />
+              Your browser can't play this video.
+            </video>
+            <figcaption>A walk through the software house's five rooms.</figcaption>
+          </figure>
+
+          <p>Here the student is a newly hired requirements analyst at a small software house in Caruaru, and the first client is a vet clinic. They build an avatar, walk through isometric rooms, talk to the team and the client in speech bubbles, and work through 18 real-world problems: unbiased interviews, user stories, MoSCoW prioritization, use cases, traceability, change control and, at the end, defending the requirements spec. Each room has its own music.</p>
+
+          <div class="post-actions">
+            <a class="button primary" href="../../assets/materiais/requisitos/jogo-nexo-software.html" target="_blank" rel="noopener">Play Nexo Software</a>
+          </div>
+
+          <p class="post-note">Both games were built for my students, so they ask for a name and student ID at the start, and they are in Portuguese. If you're just curious, any name works.</p>
+
+          <p class="post-ref">MATTAR, João. <em>Games em educação: como os nativos digitais aprendem</em>. São Paulo: Pearson Prentice Hall, 2010.</p>
+        </div>
+      </article>
+
+    </main>
+    <footer class="footer">
+      <p>© <span id="year"></span> Sebastião Rogério · Caruaru, Brazil</p>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="mailto:sebast.rogers@gmail.com">E-mail</a>
+        <a href="https://www.linkedin.com/in/sebasti%C3%A3o-rog%C3%A9rio-ph-d-aa528533/" target="_blank" rel="noreferrer">LinkedIn</a>
+        <a href="https://github.com/sebastrogers" target="_blank" rel="noreferrer">GitHub</a>
+        <a href="https://scholar.google.com.br/citations?hl=pt-BR&amp;user=tWKswL8AAAAJ" target="_blank" rel="noreferrer">Scholar</a>
+        <a href="#conteudo">Top ↑</a>
+      </nav>
+    </footer>
+    <script src="../../script.js"></script>
+    <script src="../../interativo.js?v=20261219g"></script>
+  </body>
+</html>

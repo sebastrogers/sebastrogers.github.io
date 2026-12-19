@@ -671,3 +671,22 @@ body[data-theme="dark"] {
 .footer-links { display: flex; flex-wrap: wrap; gap: 4px 18px; }
 .footer-links a { color: var(--muted); font-weight: 500; }
 .footer-links a:hover { color: var(--ink); }
+
+/* seletor de idioma */
+.lang-switch {
+  height: 38px;
+  min-width: 38px;
+  padding: 0 10px;
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+.lang-switch:hover,
+.lang-switch:focus-visible { color: var(--ink); border-color: var(--ink); }

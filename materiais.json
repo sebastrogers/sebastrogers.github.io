@@ -293,7 +293,11 @@
           "data": "10/11/2026",
           "tags": "javascript async await promise fetch cors pdf"
         }
-      ]
+      ],
+      "nome_en": "Coding: Programming Languages and Techniques",
+      "dia_en": "Tuesdays",
+      "instituicao_en": "Faculdade SENAC Pernambuco · Systems Analysis and Development (B.Tech)",
+      "resumo_en": "How programming languages work under the hood and how to build software with object-oriented design. Over 17 classes, each team takes a product from an object-oriented core to a deployed full-stack app."
     },
     {
       "id": "cloud",
@@ -519,7 +523,11 @@
           "data": "19/11/2026",
           "tags": "atividade roteiro sqs dlq lambda concorrencia cloudwatch alarme sns teste de carga lock-in matriz entrega"
         }
-      ]
+      ],
+      "nome_en": "Cloud Computing: Setup and Development",
+      "dia_en": "Thursdays",
+      "instituicao_en": "Faculdade SENAC Pernambuco · Systems Analysis and Development (B.Tech)",
+      "resumo_en": "How to run an application on a cloud provider's infrastructure, and the decisions that come with it. Hands-on labs on AWS, within the free tier."
     },
     {
       "id": "requisitos",
@@ -761,7 +769,12 @@
           "data": "12/11/2026",
           "tags": "linha de base controle de mudancas analise de impacto pdf"
         }
-      ]
+      ],
+      "nome_en": "Requirements Engineering",
+      "dia_en": "Thursdays",
+      "instituicao_en": "Faculdade SENAC Pernambuco · Systems Analysis and Development (B.Tech)",
+      "resumo_en": "How to figure out what a system needs to do before writing code, and how to write it down so someone else can verify it. Each team delivers a complete requirements specification."
     }
-  ]
+  ],
+  "atualizado_en": "November 19, 2026"
 }

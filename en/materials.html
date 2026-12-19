@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Lectures, lab guides, projects and games from Sebastião Rogério&#x27;s courses." />
+    <title>Teaching materials | Sebastião Rogério</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../styles.css" />
+    <link rel="stylesheet" href="../interativo.css?v=20261219g" />
+    <link rel="stylesheet" href="../tema.css?v=20261219g" />
+    <style>
+      /* Estilos específicos desta página. O resto vem do styles.css e do tema.css. */
+      .mat-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 32px; }
+      .mat-tab {
+        display: flex; flex-direction: column; gap: 6px; text-align: left;
+        padding: 18px 20px; border: 1px solid var(--line); border-radius: var(--radius);
+        background: var(--surface); color: var(--ink); font: inherit; cursor: pointer;
+        transition: border-color 150ms ease, box-shadow 150ms ease;
+      }
+      .mat-tab:hover { border-color: color-mix(in srgb, var(--ink) 25%, var(--line)); }
+      .mat-tab[aria-selected="true"] { border-color: var(--ink); box-shadow: var(--shadow); }
+      .mat-tab-name { font-weight: 700; font-size: 1.02rem; letter-spacing: -0.01em; }
+      .mat-tab-meta { font-family: var(--mono); font-size: 0.72rem; color: var(--muted); }
+
+      .mat-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: end; margin-bottom: 24px; }
+      .mat-head h2 { margin: 4px 0 8px; }
+      .mat-head p { margin: 0; color: var(--muted); max-width: 720px; }
+      .mat-facts { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 12px; font-size: 0.88rem; color: var(--muted); }
+      .mat-facts strong { color: var(--ink); font-weight: 600; }
+
+      .mat-start { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-bottom: 32px; }
+      .mat-start a {
+        display: flex; flex-direction: column; gap: 4px; padding: 16px 18px;
+        border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface);
+        transition: border-color 150ms ease;
+      }
+      .mat-start a:hover { border-color: color-mix(in srgb, var(--ink) 25%, var(--line)); }
+      .mat-start .mat-start-title { font-weight: 600; }
+      .mat-start .mat-start-desc { color: var(--muted); font-size: 0.88rem; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+      .mat-start .tag { align-self: flex-start; margin-bottom: 4px; }
+
+      .mat-toolbar { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+      .mat-toolbar .pub-search { max-width: 340px; margin: 0; }
+      .mat-toolbar .filter-bar { margin: 0; }
+
+      .mat-week { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 20px; padding: 18px 0; border-top: 1px solid var(--line); }
+      .mat-week-date { font-family: var(--mono); font-size: 0.78rem; color: var(--muted); padding-top: 4px; }
+      .mat-week-date strong { display: block; font-family: Inter, ui-sans-serif, system-ui, sans-serif; font-size: 1.05rem; color: var(--ink); letter-spacing: -0.01em; }
+      .mat-items { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+      .mat-item a.mat-title { font-weight: 600; color: var(--ink); }
+      .mat-item a.mat-title:hover { color: var(--teal); }
+      .mat-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; }
+      .mat-desc { margin: 3px 0 0; color: var(--muted); font-size: 0.9rem; line-height: 1.5; max-width: 760px; }
+      .mat-fmt { font-family: var(--mono); font-size: 0.68rem; color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; }
+      .mat-extra { font-size: 0.85rem; font-weight: 600; color: var(--muted); }
+      .mat-extra::after { content: "\00a0↗"; }
+      .mat-extra:hover { color: var(--teal); }
+
+      .tag { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 0.7rem; font-weight: 600; white-space: nowrap; }
+      .tag-cronograma { background: #ede9fe; color: #5b21b6; }
+      .tag-aula { background: #dbeafe; color: #1e40af; }
+      .tag-roteiro { background: #dcfce7; color: #166534; }
+      .tag-projeto { background: #ffedd5; color: #9a3412; }
+      .tag-jogo { background: #fce7f3; color: #9d174d; }
+      .tag-apoio { background: #f1f5f9; color: #475569; }
+      body[data-theme="dark"] .tag-cronograma { background: rgba(167, 139, 250, 0.16); color: #c4b5fd; }
+      body[data-theme="dark"] .tag-aula { background: rgba(96, 165, 250, 0.16); color: #93c5fd; }
+      body[data-theme="dark"] .tag-roteiro { background: rgba(74, 222, 128, 0.14); color: #86efac; }
+      body[data-theme="dark"] .tag-projeto { background: rgba(251, 146, 60, 0.16); color: #fdba74; }
+      body[data-theme="dark"] .tag-jogo { background: rgba(244, 114, 182, 0.16); color: #f9a8d4; }
+      body[data-theme="dark"] .tag-apoio { background: rgba(148, 163, 184, 0.16); color: #cbd5e1; }
+
+      .empty-state, .load-error { color: var(--muted); padding: 24px 0; }
+      @media (max-width: 760px) {
+        .mat-tabs { grid-template-columns: 1fr; }
+        .mat-head { grid-template-columns: 1fr; }
+        .mat-week { grid-template-columns: 1fr; gap: 8px; }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo">Skip to content</a>
+    <header class="site-header" id="topo">
+      <nav class="nav" aria-label="Main navigation">
+        <a class="brand" href="index.html" aria-label="Go to homepage">
+          <span class="brand-mark">SR</span>
+          <span>Sebastião Rogério</span>
+        </a>
+        <div class="menu" id="menu">
+          <a href="about.html">About</a><a href="projects.html">Projects</a><a href="games.html">Games</a><a href="blog.html">Blog</a><a href="publications.html">Publications</a><a href="materials.html" aria-current="page">Teaching</a><a href="links.html">Links</a><a href="contact.html">Contact</a>
+        </div>
+        <div class="nav-tools">
+          <a class="lang-switch" href="../materiais.html" hreflang="pt-BR" lang="pt-BR" aria-label="Ler em português">PT</a>
+          <button class="theme-toggle" type="button" aria-label="Toggle light or dark theme">
+            <span class="theme-icon" aria-hidden="true">☾</span>
+          </button>
+          <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <main id="conteudo">
+      <section class="section page-hero">
+        <p class="eyebrow">Teaching</p>
+        <h1>Teaching materials</h1>
+        <p class="page-lead">Lectures, lab guides, projects and games from my courses at Faculdade SENAC Pernambuco, organized by class. The materials themselves are in Portuguese. Feel free to use and adapt them.</p>
+        <p class="pub-counter" id="ultimaAtualizacao"></p>
+        <div class="mat-tabs" id="abasDisciplinas" role="tablist" aria-label="Courses"></div>
+      </section>
+
+      <section class="section" style="padding-top: 0" aria-label="Materials">
+        <div id="listaMateriais"></div>
+
+        <p class="empty-state" id="semResultado" hidden>
+          No materials match this filter.
+        </p>
+        <p class="load-error" id="erroCarga" hidden>Could not load the materials list.</p>
+      </section>
+
+      <section class="section content-band">
+        <div class="section-heading">
+          <p class="eyebrow">Use and license</p>
+          <h2>Free to use</h2>
+        </div>
+        <div class="two-column">
+          <p>These materials are shared for educational use. Download, print, adapt them for your class and share them with colleagues.</p>
+          <p>If you reuse them in another course or institution, please credit the author and link to this page. Corrections, suggestions and stories of how you used them are welcome.</p>
+        </div>
+        <a class="section-link inverted" href="contact.html">Send a suggestion or correction</a>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>© <span id="year"></span> Sebastião Rogério · Caruaru, Brazil</p>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="mailto:sebast.rogers@gmail.com">E-mail</a>
+        <a href="https://www.linkedin.com/in/sebasti%C3%A3o-rog%C3%A9rio-ph-d-aa528533/" target="_blank" rel="noreferrer">LinkedIn</a>
+        <a href="https://github.com/sebastrogers" target="_blank" rel="noreferrer">GitHub</a>
+        <a href="https://scholar.google.com.br/citations?hl=pt-BR&amp;user=tWKswL8AAAAJ" target="_blank" rel="noreferrer">Scholar</a>
+        <a href="#conteudo">Top ↑</a>
+      </nav>
+    </footer>
+
+    <script src="../script.js"></script>
+    <script src="../interativo.js?v=20261219g"></script>
+    <script src="../materiais.js?v=20261219g"></script>
+  </body>
+</html>

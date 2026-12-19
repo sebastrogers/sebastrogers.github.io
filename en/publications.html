@@ -8,26 +8,39 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="../styles.css?v=20260926c" />
+    <link rel="stylesheet" href="../interativo.css?v=20261219g" />
+    <link rel="stylesheet" href="../tema.css?v=20261219g" />
   </head>
   <body>
+    <a class="skip-link" href="#conteudo">Skip to content</a>
     <header class="site-header" id="topo">
       <nav class="nav" aria-label="Main navigation">
         <a class="brand" href="index.html"><span class="brand-mark">SR</span><span>Sebastião Rogério</span></a>
-        <div class="menu" id="menu"><a href="about.html">About</a><a href="../materiais.html">Materials</a><a href="blog.html">Blog</a><a href="publications.html">Publications</a><a href="contact.html">Contact</a></div>
-        <div class="nav-tools"><a class="lang-switch" href="../publicacoes.html" aria-label="Ver versão em português">PT</a><button class="theme-toggle" type="button" aria-label="Toggle light or dark theme"><span class="theme-icon" aria-hidden="true">☾</span></button><button class="menu-button" type="button" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button></div>
+        <div class="menu" id="menu">
+          <a href="about.html">About</a><a href="projects.html">Projects</a><a href="games.html">Games</a><a href="blog.html">Blog</a><a href="publications.html" aria-current="page">Publications</a><a href="materials.html">Teaching</a><a href="links.html">Links</a><a href="contact.html">Contact</a>
+        </div>
+        <div class="nav-tools">
+          <a class="lang-switch" href="../publicacoes.html" hreflang="pt-BR" lang="pt-BR" aria-label="Ler em português">PT</a>
+          <button class="theme-toggle" type="button" aria-label="Toggle light or dark theme"><span class="theme-icon" aria-hidden="true">☾</span></button>
+          <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+        </div>
       </nav>
     </header>
-    <main>
+
+    <main id="conteudo">
       <section class="section page-hero">
         <p class="eyebrow">Publications</p>
-        <h1>Academic and technical output</h1>
-        <p class="page-lead">Updated in September 2026 from Google Scholar and ORCID, organized by year.</p>
+        <h1>Research and publications</h1>
+        <p class="page-lead">
+          Updated September 2026 from Google Scholar and ORCID, grouped by year.
+        </p>
         <div class="hero-actions">
           <a class="button primary" href="https://scholar.google.com.br/citations?hl=pt-BR&user=tWKswL8AAAAJ&view_op=list_works&sortby=pubdate" target="_blank" rel="noreferrer">Google Scholar</a>
           <a class="button secondary" href="https://orcid.org/0000-0001-8109-697X" target="_blank" rel="noreferrer">ORCID</a>
           <a class="button secondary" href="http://lattes.cnpq.br/5589837708731892" target="_blank" rel="noreferrer">Lattes</a>
         </div>
       </section>
+
       <section class="section content-band">
         <div class="publication-list by-year">
             <section class="pub-group" aria-labelledby="ano-2026">
@@ -306,7 +319,18 @@
           </div>
       </section>
     </main>
-    <footer class="footer"><p>© <span id="year"></span> Sebastião Rogério.</p><a href="index.html">Home</a></footer>
+
+    <footer class="footer">
+      <p>© <span id="year"></span> Sebastião Rogério · Caruaru, Brazil</p>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="mailto:sebast.rogers@gmail.com">E-mail</a>
+        <a href="https://www.linkedin.com/in/sebasti%C3%A3o-rog%C3%A9rio-ph-d-aa528533/" target="_blank" rel="noreferrer">LinkedIn</a>
+        <a href="https://github.com/sebastrogers" target="_blank" rel="noreferrer">GitHub</a>
+        <a href="https://scholar.google.com.br/citations?hl=pt-BR&amp;user=tWKswL8AAAAJ" target="_blank" rel="noreferrer">Scholar</a>
+        <a href="#conteudo">Top ↑</a>
+      </nav>
+    </footer>
     <script src="../script.js"></script>
+    <script src="../interativo.js?v=20261219g"></script>
   </body>
 </html>

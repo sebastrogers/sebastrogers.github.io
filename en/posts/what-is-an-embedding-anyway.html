@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>What is an embedding, anyway? | Sebastião Rogério</title>
+    <meta name="description" content="Why “pain behind the eyes” doesn&#x27;t match “retro-orbital pain”, what an embedding is and how to turn text into vectors that carry meaning." />
+    <meta property="og:title" content="O que é um embedding, afinal?" />
+    <meta property="og:description" content="Primeiro post da série sobre busca semântica: por que &quot;dor atrás dos olhos&quot; não encontra &quot;dor retro-orbitária&quot;, o que é um embedding e como transformar texto em vetores que carregam significado." />
+    <meta property="og:image" content="https://sebastrogers.github.io/assets/blog/o-que-e-um-embedding-afinal/busca-semantica-e-geometria-5fgr.webp" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://sebastrogers.github.io/posts/o-que-e-um-embedding-afinal.html" />
+    <link rel="canonical" href="https://sebastrogers.github.io/posts/o-que-e-um-embedding-afinal.html" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../styles.css" />
+    <link rel="stylesheet" href="../../interativo.css?v=20261219g" />
+    <link rel="stylesheet" href="../../tema.css?v=20261219g" />
+    <style>
+      .post-header { text-align: center; }
+      .post-header h1 { max-width: none; font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: 1.1; margin: 14px auto 0; text-wrap: balance; }
+      .post-content h2 { margin: 18px 0 0; font-size: 1.75rem; line-height: 1.2; color: var(--ink); }
+      .post-content h3 { margin: 18px 0 0; font-size: 1.45rem; line-height: 1.25; color: var(--ink); }
+      .post-content h4 { margin: 12px 0 0; font-size: 1.15rem; color: var(--ink); }
+      .post-content a { color: var(--teal-dark); text-decoration: underline; text-underline-offset: 3px; }
+      .post-content a.button { text-decoration: none; }
+      .post-content a.button.primary { color: var(--bg); }
+      .post-content ol { margin: 0; }
+      .post-content strong { color: var(--ink); }
+      .post-content hr { width: 100%; border: 0; border-top: 1px solid var(--line); margin: 8px 0; }
+      .post-content code { padding: 2px 6px; border-radius: 5px; background: var(--surface); border: 1px solid var(--line); font-size: 0.88em; }
+      .post-content pre { margin: 0; padding: 16px 18px; overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); font-size: 0.9rem; line-height: 1.55; }
+      .post-content pre code { padding: 0; border: 0; background: none; font-size: inherit; }
+      .post-content table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+      .post-content th, .post-content td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; }
+      .post-content th { color: var(--ink); }
+      .post-figure, .post-video { margin: 8px 0 0; }
+      .post-figure img { display: block; width: auto; max-width: 100%; max-height: 460px; height: auto; margin: 0 auto; border: 1px solid var(--line); border-radius: var(--radius); }
+      .post-figure figcaption { text-align: center; }
+      .post-video video, .post-video iframe { display: block; width: 100%; aspect-ratio: 16 / 9; background: #111820; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+      .post-figure figcaption, .post-video figcaption { margin-top: 10px; color: var(--muted); font-size: 0.94rem; font-weight: 700; }
+      .post-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+      .post-note { padding: 14px 18px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); font-size: 0.98rem; }
+      .post-ref { padding-top: 22px; border-top: 1px solid var(--line); font-size: 0.92rem; }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo">Skip to content</a>
+    <header class="site-header" id="topo">
+      <nav class="nav" aria-label="Main navigation">
+        <a class="brand" href="../index.html"><span class="brand-mark">SR</span><span>Sebastião Rogério</span></a>
+        <div class="menu" id="menu">
+          <a href="../about.html">About</a><a href="../projects.html">Projects</a><a href="../games.html">Games</a><a href="../blog.html" aria-current="page">Blog</a><a href="../publications.html">Publications</a><a href="../materials.html">Teaching</a><a href="../links.html">Links</a><a href="../contact.html">Contact</a>
+        </div>
+        <div class="nav-tools">
+          <a class="lang-switch" href="../../posts/o-que-e-um-embedding-afinal.html" hreflang="pt-BR" lang="pt-BR" aria-label="Ler em português">PT</a>
+          <button class="theme-toggle" type="button" aria-label="Toggle light or dark theme"><span class="theme-icon" aria-hidden="true">☾</span></button>
+          <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+        </div>
+      </nav>
+    </header>
+    <main id="conteudo" class="post-shell">
+      <article>
+        <header class="post-header">
+          <p class="post-meta">Semantic search · Sep 26, 2026 · 11 min read</p>
+          <h1>What is an embedding, anyway?</h1>
+        </header>
+        <div class="post-content">
+          <p>Picture someone at home on day three of a fever, typing into their phone: "pain behind the eyes and red spots on my body". The answer exists. It's in Brazil's dengue clinical management guidelines, which describe exactly that as <strong>retro-orbital pain</strong> and <strong>rash</strong>. But keyword search can't connect the two. The problem isn't missing information. The patient and the people who wrote the guidelines use different words for the same thing.</p>
+          <p>Arboviruses (dengue, Zika, chikungunya) have been part of my research for years, and that gap between how patients describe symptoms and how clinicians write them down has always caught my attention. It's one of the best examples I know of why searching by words alone isn't enough.</p>
+          <p>I've been working on this problem a lot over the past few months, so I decided to turn what I'm learning into a series on <strong>semantic search</strong>: searching by meaning, not just by words. This is the first post, and it starts with the piece everything else is built on: the embedding.</p>
+          <p class="post-note"><strong>A note on language.</strong> I work with Portuguese, so the examples, documents and code use Portuguese text. I've added English glosses where it matters; the ideas carry over to any language.</p>
+          <p class="post-note"><strong>Series: semantic search, from zero to production.</strong> 1. What is an embedding (this post) · 2. How a model learns to generate embeddings · 3. Searching for real: similarity and vector indexes · 4. BM25 isn't dead: hybrid search and reranking · 5. How to tell if your search is good · 6. A benchmark of Portuguese embedding models · 7. From prototype to production</p>
+
+          <h2>Where keyword search falls short</h2>
+          <p>Traditional search, the kind behind most search boxes we use, works roughly like this: split the text into words, count which ones show up in each document, and give more weight to rare words. It works very well, it's fast and, as we'll see in post 4, it's still hard to beat in a lot of scenarios.</p>
+          <p>But it trips up in three very common situations:</p>
+          <ul>
+          <li><strong>Synonyms and paraphrases</strong>: "pain behind the eyes" and "retro-orbital pain" describe the same thing without sharing a single word.</li>
+          <li><strong>Same word, different meanings</strong>: "pressure" can be blood pressure or pressure from your boss.</li>
+          <li><strong>Natural-language questions</strong>: "my stomach hurts a lot and I can't stop throwing up, is it serious?" versus a document titled "Warning signs in dengue".</li>
+          </ul>
+          <p>What we want is a way to represent text that captures its <strong>meaning</strong>. That's where embeddings come in.</p>
+          <h2>Text becomes coordinates</h2>
+          <p>An embedding is a list of numbers that represents a piece of text. Something like <code>[0.12, -0.45, 0.89, ...]</code>, with a few hundred or a few thousand numbers. The core idea is simple: <strong>texts with similar meanings become similar lists of numbers.</strong></p>
+          <figure class="post-figure"><img src="../../assets/blog/o-que-e-um-embedding-afinal/embedding-fluxo-8khz.jpg" alt="From text to vector: the embedding model turns a sentence into a list of numbers. Illustration made with AI (Gemini)." loading="lazy"><figcaption>From text to vector: the embedding model turns a sentence into a list of numbers. Illustration made with AI (Gemini).</figcaption></figure>
+          <p>One way to picture it is a map. Each text becomes a point on the map, and the embedding model decides where each point goes. A good model puts "pain behind the eyes", "retro-orbital pain" and "it hurts to move my eyes" close together, and far from "high blood pressure".</p>
+          <figure class="post-figure"><img src="../../assets/blog/o-que-e-um-embedding-afinal/embedding-mapa-an9b.jpg" alt="Texts with the same meaning end up close together in space, even with no words in common. In practice there are hundreds of dimensions, not three. Illustration made with AI (Gemini)." loading="lazy"><figcaption>Texts with the same meaning end up close together in space, even with no words in common. In practice there are hundreds of dimensions, not three. Illustration made with AI (Gemini).</figcaption></figure>
+          <p>The difference from a real map is that it doesn't have two dimensions, it has hundreds. You can't draw it, but the math works the same way: you can measure the distance between two points. And that's what search becomes. You turn the query into a point and look for the documents closest to it.</p>
+          <h2>A three-dimensional example</h2>
+          <p>To make it concrete, I'll make up a very simplified model with just three numbers per text. Each number measures how much the text is about one topic: <strong>arbovirus</strong>, <strong>respiratory</strong> and <strong>cardiovascular</strong>.</p>
+          <table>
+          <thead>
+          <tr>
+          <th>Text</th>
+          <th>arbovirus</th>
+          <th>respiratory</th>
+          <th>cardiovascular</th>
+          </tr>
+          </thead>
+          <tbody><tr>
+          <td>"Dengue: high fever, retro-orbital pain and rash"</td>
+          <td>0.9</td>
+          <td>0.1</td>
+          <td>0.0</td>
+          </tr>
+          <tr>
+          <td>"Flu-like illness: fever, cough and runny nose"</td>
+          <td>0.1</td>
+          <td>0.9</td>
+          <td>0.0</td>
+          </tr>
+          <tr>
+          <td>"Hypertension in primary care"</td>
+          <td>0.0</td>
+          <td>0.0</td>
+          <td>0.95</td>
+          </tr>
+          <tr>
+          <td><strong>Query</strong>: "pain behind the eyes and red spots on my body"</td>
+          <td>0.8</td>
+          <td>0.2</td>
+          <td>0.0</td>
+          </tr>
+          </tbody></table>
+          <p>Notice the query has a little bit of "respiratory": someone with a fever could have lots of things, and the model isn't completely sure. None of the query's words appear in the dengue text, yet their numbers are almost the same. The most common way to measure that similarity is <strong>cosine similarity</strong>: it compares the direction of two vectors and goes from −1 (opposite) to 1 (same direction). Running the numbers:</p>
+          <ul>
+          <li>query × dengue: <strong>0.99</strong></li>
+          <li>query × flu-like illness: <strong>0.35</strong></li>
+          <li>query × hypertension: <strong>0.00</strong></li>
+          </ul>
+          <p>The right text comes first, with no words in common with the query. Real models do exactly this, except nobody picks what each dimension means by hand: the model learns it from lots of examples, and the dimensions don't have names we can read. How that learning happens is the topic of the next post.</p>
+          <h2>A very quick history</h2>
+          <p>The idea is older than it looks. In 1957, linguist J. R. Firth summed up the distributional hypothesis in a line that became the field's motto: <em>"you shall know a word by the company it keeps"</em>. Words that show up in similar contexts tend to have similar meanings. Embeddings are, at heart, that idea turned into math.</p>
+          <p>In 2013, <strong>word2vec</strong> showed you could learn word vectors from ordinary text, and became famous for "king − man + woman ≈ queen". The catch was that each word had a single vector, so "bank" was always the same point, whether it was a river bank or the kind that holds your money.</p>
+          <p>In 2018 came <strong>BERT</strong>, which produces context-dependent representations: the same word gets different vectors in different sentences. In 2019, <strong>Sentence-BERT</strong> showed how to train these models to produce one vector per sentence, ready to compare. For Portuguese, NILC-USP released word embeddings trained on Brazilian and European text in 2017, and in 2020 NeuralMind released BERTimbau, a BERT trained on Brazilian Portuguese. Many of today's open embedding models, like bge-m3, the multilingual-e5 family and Qwen3-Embedding, descend from this line. Several of them will show up in the benchmark in post 6.</p>
+          <h2>Hands-on</h2>
+          <p>Enough theory. The code below uses the <code>sentence-transformers</code> library and a small multilingual model that works well in Portuguese. It runs in any notebook or on Google Colab (<code>pip install sentence-transformers</code>). The documents are in Portuguese: dengue, dengue warning signs, chikungunya, flu-like illness and hypertension, in that order.</p>
+          <pre><code class="language-python">from sentence_transformers import SentenceTransformer
+
+modelo = SentenceTransformer("intfloat/multilingual-e5-small")
+
+documentos = [
+    "Dengue: febre alta, dor retro-orbitária, dor muscular e exantema",
+    "Sinais de alarme na dengue: dor abdominal intensa, vômitos persistentes e sangramento de mucosas",
+    "Chikungunya: febre e dor intensa nas articulações, que pode durar meses",
+    "Síndrome gripal: febre, tosse, coriza e dor de garganta",
+    "Hipertensão arterial: diagnóstico e acompanhamento na atenção primária",
+]
+pergunta = "dor atrás dos olhos e manchas vermelhas no corpo"  # "pain behind the eyes and red spots on my body"
+
+# this model expects the "query:" and "passage:" prefixes
+docs_vec = modelo.encode(["passage: " + d for d in documentos], normalize_embeddings=True)
+perg_vec = modelo.encode("query: " + pergunta, normalize_embeddings=True)
+
+similaridades = docs_vec @ perg_vec   # with normalized vectors, this is already the cosine
+for doc, sim in sorted(zip(documentos, similaridades), key=lambda x: -x[1]):
+    print(f"{sim:.3f}  {doc}")</code></pre>
+          <p>When I ran it, this is what I got:</p>
+          <pre><code>0.873  Dengue: febre alta, dor retro-orbitária, dor muscular e exantema
+0.867  Chikungunya: febre e dor intensa nas articulações, que pode durar meses
+0.866  Sinais de alarme na dengue: dor abdominal intensa, vômitos persistentes e sangramento de mucosas
+0.855  Síndrome gripal: febre, tosse, coriza e dor de garganta
+0.843  Hipertensão arterial: diagnóstico e acompanhamento na atenção primária</code></pre>
+          <p>The order makes sense: dengue first, chikungunya right behind it (another arbovirus, also with fever and pain) and hypertension last. But look at the numbers: they're all between 0.84 and 0.87, nowhere near the 0.99 versus 0.00 from the made-up three-dimensional example. That's not a bug. The e5 models were trained in a way that squeezes similarities into a narrow band, roughly 0.7 to 1.0, and the authors say so <a href="https://huggingface.co/intfloat/multilingual-e5-small" target="_blank" rel="noopener">in the model's FAQ</a>. Every model has its own "scale", so a value like 0.85 means nothing on its own.</p>
+          <p>Three more things to notice. First, each document became a vector of 384 numbers (<code>docs_vec.shape</code> shows that). Second, the <code>query:</code> and <code>passage:</code> prefixes: this model was trained that way, and each model family has its own convention, a detail that really matters and comes back in the next post. Third, and most important: in search, what matters is the <strong>order</strong>, not the absolute number. Here the order came out right, but with a small margin between the top results. Other models change the scale and the margin, and comparing several of them in Portuguese is what post 6 is about.</p>
+          <p>Try playing with it: swap the query for "minha barriga dói muito e não paro de vomitar" (my stomach hurts a lot and I can't stop throwing up), "meus joelhos e punhos doem demais depois da febre" (my knees and wrists hurt a lot after the fever) or "tô com tosse e nariz escorrendo" (I have a cough and a runny nose) and watch the ranking change.</p>
+          <p class="post-note">The health examples in this post are simplified for teaching. They're not medical advice: if you have symptoms, see a doctor.</p>
+
+          <h2>What embeddings don't solve</h2>
+          <p>It would be dishonest to finish without the limitations, because they set up the rest of the series:</p>
+          <ul>
+          <li><strong>Names, codes and exact terms.</strong> Someone searching for "ICD A90" wants that exact code, and keyword search usually does better. That's why so many systems combine the two (post 4).</li>
+          <li><strong>Similar isn't the same as relevant.</strong> "Dengue with warning signs" and "dengue without warning signs" sit very close on the map, but the clinical management for each is very different. A mistake here isn't just a bad search result.</li>
+          <li><strong>The model matters, and so does the language.</strong> A model trained only on English does poorly on Portuguese, and bigger models are better but slower and more expensive. Measuring that in Portuguese is exactly the goal of post 6.</li>
+          </ul>
+          <h2>Wrapping up</h2>
+          <p>If you keep one sentence from this post, make it this: <strong>an embedding turns meaning into geometry.</strong> Similar texts become nearby points, and search becomes finding neighbors. The rest of the series (training, indexing, combining, evaluating and shipping to production) is about making that work well, fast and at scale.</p>
+          <p>In the next post we open the box: how a model learns where to put each point, and why not every language model is good at it.</p>
+          <h2>Further reading</h2>
+          <p>Here's what I read (and reread) to write this post, with a line on why each one is worth it.</p>
+          <p><strong>Books</strong></p>
+          <ul>
+          <li>Jurafsky, D.; Martin, J. H. <em>Speech and Language Processing</em>, 3rd ed. (draft, 2026), ch. 5, "Embeddings". <a href="https://web.stanford.edu/~jurafsky/slp3/" target="_blank" rel="noopener">Free online</a>. The best teaching explanation I know of vectors, cosine and word2vec. Ch. 11 ("Information Retrieval and RAG") will be useful for the next posts.</li>
+          <li>Manning, C. D.; Raghavan, P.; Schütze, H. <em>Introduction to Information Retrieval</em>. Cambridge University Press, 2008. <a href="https://nlp.stanford.edu/IR-book/" target="_blank" rel="noopener">Free online</a>. The information retrieval classic: vector space model, TF-IDF and evaluation. It predates neural embeddings, but the foundations are the same.</li>
+          </ul>
+          <p><strong>Papers</strong></p>
+          <ul>
+          <li>Mikolov, T. et al. <a href="https://arxiv.org/abs/1301.3781" target="_blank" rel="noopener">Efficient Estimation of Word Representations in Vector Space</a>. 2013. The word2vec paper.</li>
+          <li>Devlin, J. et al. <a href="https://arxiv.org/abs/1810.04805" target="_blank" rel="noopener">BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding</a>. NAACL, 2019. Context-dependent representations.</li>
+          <li>Reimers, N.; Gurevych, I. <a href="https://arxiv.org/abs/1908.10084" target="_blank" rel="noopener">Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks</a>. EMNLP, 2019. How to go from one vector per word to one vector per sentence, ready for search.</li>
+          <li>Wang, L. et al. <a href="https://arxiv.org/abs/2402.05672" target="_blank" rel="noopener">Multilingual E5 Text Embeddings: A Technical Report</a>. 2024. The report for the model used in the example, short and to the point.</li>
+          </ul>
+          <p><strong>Portuguese resources</strong></p>
+          <ul>
+          <li>Brazilian Ministry of Health. <a href="https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/svsa/dengue/dengue-diagnostico-e-manejo-clinico-adulto-e-crianca/view" target="_blank" rel="noopener">Dengue: diagnóstico e manejo clínico: adulto e criança</a> (in Portuguese). 6th ed., 2024. The source of the clinical terms in the examples, and a good picture of how far technical writing drifts from how patients talk.</li>
+          <li>Hartmann, N. et al. <a href="https://aclanthology.org/W17-6615/" target="_blank" rel="noopener">Portuguese Word Embeddings: Evaluating on Word Analogies and Natural Language Tasks</a>. STIL, 2017. NILC-USP's Portuguese embeddings, with the <a href="https://github.com/nathanshartmann/portuguese_word_embeddings" target="_blank" rel="noopener">vectors on GitHub</a>.</li>
+          <li>Souza, F.; Nogueira, R.; Lotufo, R. <a href="https://link.springer.com/chapter/10.1007/978-3-030-61377-8_28" target="_blank" rel="noopener">BERTimbau: Pretrained BERT Models for Brazilian Portuguese</a>. BRACIS, 2020. The Brazilian BERT; the models are <a href="https://huggingface.co/neuralmind/bert-base-portuguese-cased" target="_blank" rel="noopener">on Hugging Face</a>.</li>
+          </ul>
+          <p><strong>Blogs and docs</strong></p>
+          <ul>
+          <li>Alammar, J. <a href="https://jalammar.github.io/illustrated-word2vec/" target="_blank" rel="noopener">The Illustrated Word2vec</a>. The most visual post on word embeddings; great if you learn by seeing.</li>
+          <li>Sentence Transformers. <a href="https://www.sbert.net/examples/sentence_transformer/applications/semantic-search/README.html" target="_blank" rel="noopener">Semantic Search</a>. Docs for the library used in the example, including the difference between symmetric and asymmetric search (the reason for the <code>query:</code> and <code>passage:</code> prefixes).</li>
+          </ul>
+        </div>
+      </article>
+
+    </main>
+    <footer class="footer">
+      <p>© <span id="year"></span> Sebastião Rogério · Caruaru, Brazil</p>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="mailto:sebast.rogers@gmail.com">E-mail</a>
+        <a href="https://www.linkedin.com/in/sebasti%C3%A3o-rog%C3%A9rio-ph-d-aa528533/" target="_blank" rel="noreferrer">LinkedIn</a>
+        <a href="https://github.com/sebastrogers" target="_blank" rel="noreferrer">GitHub</a>
+        <a href="https://scholar.google.com.br/citations?hl=pt-BR&amp;user=tWKswL8AAAAJ" target="_blank" rel="noreferrer">Scholar</a>
+        <a href="#conteudo">Top ↑</a>
+      </nav>
+    </footer>
+    <script src="../../script.js"></script>
+    <script src="../../interativo.js?v=20261219g"></script>
+  </body>
+</html>

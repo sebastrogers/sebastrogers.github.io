@@ -6,8 +6,14 @@
   "use strict";
 
   var TIPOS = ["Todos", "Cronograma", "Aula", "Roteiro", "Projeto", "Jogo", "Apoio"];
-  var DIAS = ["Domingo", "Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado"];
-  var MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
+  var EN = (document.documentElement.lang || "").toLowerCase().indexOf("en") === 0;
+  var ROOT = EN ? "../" : "";
+  function T(pt, en) { return EN ? en : pt; }
+  var TIPO_EN = { Todos: "All", Cronograma: "Schedule", Aula: "Lecture", Roteiro: "Lab guide", Projeto: "Project", Jogo: "Game", Apoio: "Reading" };
+  function rotuloTipo(t) { return EN ? (TIPO_EN[t] || t) : t; }
+  function campo(obj, k) { return EN && obj[k + "_en"] ? obj[k + "_en"] : obj[k]; }
+  var DIAS = EN ? ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"] : ["Domingo", "Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado"];
+  var MESES = EN ? ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"] : ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
 
   var elLista = document.getElementById("listaMateriais");
   var elAbas = document.getElementById("abasDisciplinas");
@@ -44,14 +50,14 @@
   function formato(arquivo) {
     if (/^https?:\/\//i.test(arquivo)) return "link";
     var ext = (arquivo.split(".").pop() || "").toLowerCase();
-    return ext === "html" ? "interativo" : ext;
+    return ext === "html" ? T("interativo", "interactive") : ext;
   }
   function linkArquivo(material, classe) {
     var arquivo = texto(material.arquivo);
     var a = criar("a", classe, texto(material.titulo));
-    a.href = arquivo;
+    a.href = /^https?:\/\//i.test(arquivo) ? arquivo : ROOT + arquivo;
     var f = formato(arquivo);
-    if (f !== "pdf" && f !== "interativo" && f !== "link") a.setAttribute("download", "");
+    if (f !== "pdf" && f !== "interativo" && f !== "interactive" && f !== "link") a.setAttribute("download", "");
     else { a.target = "_blank"; a.rel = "noreferrer"; }
     return a;
   }
@@ -65,8 +71,8 @@
       b.type = "button";
       b.setAttribute("role", "tab");
       b.dataset.id = d.id;
-      b.appendChild(criar("span", "mat-tab-name", texto(d.nome)));
-      b.appendChild(criar("span", "mat-tab-meta", [d.periodo, d.dia, (d.materiais || []).length + " materiais"].filter(Boolean).join(" · ")));
+      b.appendChild(criar("span", "mat-tab-name", texto(campo(d, "nome"))));
+      b.appendChild(criar("span", "mat-tab-meta", [d.periodo, campo(d, "dia"), (d.materiais || []).length + T(" materiais", " items")].filter(Boolean).join(" · ")));
       b.addEventListener("click", function () { selecionar(d.id, true); });
       elAbas.appendChild(b);
     });
@@ -96,11 +102,11 @@
 
     var head = criar("div", "mat-head");
     var info = criar("div");
-    info.appendChild(criar("p", "now-org", texto(d.instituicao)));
-    info.appendChild(criar("h2", null, texto(d.nome)));
-    if (d.resumo) info.appendChild(criar("p", null, texto(d.resumo)));
+    info.appendChild(criar("p", "now-org", texto(campo(d, "instituicao"))));
+    info.appendChild(criar("h2", null, texto(campo(d, "nome"))));
+    if (d.resumo) info.appendChild(criar("p", null, texto(campo(d, "resumo"))));
     var fatos = criar("div", "mat-facts");
-    [["Semestre", d.periodo], ["Encontros", d.dia], ["Materiais", String(mats.length)]].forEach(function (f) {
+    [[T("Semestre", "Term"), d.periodo], [T("Encontros", "Classes"), campo(d, "dia")], [T("Materiais", "Items"), String(mats.length)]].forEach(function (f) {
       if (!f[1]) return;
       var s = criar("span");
       s.appendChild(criar("strong", null, f[0] + ": "));
@@ -118,7 +124,7 @@
       destaques.slice(0, 4).forEach(function (m) {
         var a = linkArquivo(m, "");
         a.textContent = "";
-        a.appendChild(criar("span", classeTag(m.tipo), texto(m.tipo)));
+        a.appendChild(criar("span", classeTag(m.tipo), rotuloTipo(texto(m.tipo))));
         a.appendChild(criar("span", "mat-start-title", texto(m.titulo)));
         if (m.descricao) a.appendChild(criar("span", "mat-start-desc", texto(m.descricao)));
         start.appendChild(a);
@@ -130,14 +136,14 @@
     var barra = criar("div", "mat-toolbar");
     var chips = criar("div", "filter-bar");
     chips.setAttribute("role", "group");
-    chips.setAttribute("aria-label", "Tipo de material");
+    chips.setAttribute("aria-label", T("Tipo de material", "Material type"));
     TIPOS.forEach(function (t) {
       var n = t === "Todos" ? mats.length : mats.filter(function (m) { return semAcento(m.tipo) === semAcento(t); }).length;
       if (!n) return;
       var b = criar("button", "chip" + (t === estado.tipo ? " is-active" : ""));
       b.type = "button";
       b.setAttribute("aria-pressed", String(t === estado.tipo));
-      b.appendChild(document.createTextNode(t + " "));
+      b.appendChild(document.createTextNode(rotuloTipo(t) + " "));
       b.appendChild(criar("span", "chip-count", String(n)));
       b.addEventListener("click", function () {
         estado.tipo = t;
@@ -151,8 +157,8 @@
     });
     var busca = criar("input", "pub-search");
     busca.type = "search";
-    busca.placeholder = "Buscar nesta disciplina…";
-    busca.setAttribute("aria-label", "Buscar materiais");
+    busca.placeholder = T("Buscar nesta disciplina…", "Search this course…");
+    busca.setAttribute("aria-label", T("Buscar materiais", "Search materials"));
     busca.addEventListener("input", function () { estado.busca = busca.value; aplicarFiltros(); });
     barra.appendChild(chips);
     barra.appendChild(busca);
@@ -173,10 +179,10 @@
       var sem = criar("div", "mat-week");
       var quando = criar("div", "mat-week-date");
       if (g.dt) {
-        quando.appendChild(criar("strong", null, g.dt.getDate() + " " + MESES[g.dt.getMonth()]));
+        quando.appendChild(criar("strong", null, EN ? MESES[g.dt.getMonth()] + " " + g.dt.getDate() : g.dt.getDate() + " " + MESES[g.dt.getMonth()]));
         quando.appendChild(document.createTextNode(DIAS[g.dt.getDay()]));
       } else {
-        quando.appendChild(criar("strong", null, "Sem data"));
+        quando.appendChild(criar("strong", null, T("Sem data", "No date")));
       }
       sem.appendChild(quando);
       var ul = criar("ul", "mat-items");
@@ -186,7 +192,7 @@
         li.dataset.tipo = texto(m.tipo);
         li.dataset.busca = semAcento([m.titulo, m.descricao, m.tipo, m.tags].join(" "));
         var linha = criar("div", "mat-line");
-        linha.appendChild(criar("span", classeTag(m.tipo), texto(m.tipo)));
+        linha.appendChild(criar("span", classeTag(m.tipo), rotuloTipo(texto(m.tipo))));
         linha.appendChild(linkArquivo(m, "mat-title"));
         linha.appendChild(criar("span", "mat-fmt", formato(texto(m.arquivo))));
         if (m.extra && m.extra.url) {
@@ -227,7 +233,7 @@
   }
 
   function renderizar() {
-    if (elAtualizado && dados.atualizado) elAtualizado.textContent = "Atualizado em " + dados.atualizado;
+    if (elAtualizado && dados.atualizado) elAtualizado.textContent = T("Atualizado em ", "Last updated: ") + (EN && dados.atualizado_en ? dados.atualizado_en : dados.atualizado);
     montarAbas();
     var alvo = (location.hash || "").replace("#", "");
     selecionar(alvo, false);
@@ -243,7 +249,7 @@
     return;
   }
 
-  fetch("materiais.json", { cache: "no-cache" })
+  fetch(ROOT + "materiais.json", { cache: "no-cache" })
     .then(function (r) {
       if (!r.ok) throw new Error("HTTP " + r.status);
       return r.json();

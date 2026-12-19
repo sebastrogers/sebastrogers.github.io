@@ -11,6 +11,10 @@
 
   var script = document.currentScript;
   var BASE = script ? script.src.replace(/interativo\.js.*$/, "") : "./";
+  var EN = (document.documentElement.lang || "").toLowerCase().indexOf("en") === 0;
+  var LP = EN ? "en/" : "";
+  function T(pt, en) { return EN ? en : pt; }
+  var ROTULO_EN = { "Página": "Page", "Post": "Post", "Publicação": "Paper", "Material": "Material", "Código": "Code" };
   var reduzMovimento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function semAcento(s) {
@@ -44,6 +48,19 @@
     { tipo: "Código", titulo: "semantic-search-pt (GitHub)", url: "https://github.com/sebastrogers/semantic-search-pt", texto: "codigo busca semantica bertimbau bm25 embeddings repositorio" }
   ];
 
+  if (EN) PAGINAS = [
+    { tipo: "Página", titulo: "Home", url: "en/index.html", texto: "home portfolio" },
+    { tipo: "Página", titulo: "About", url: "en/about.html", texto: "about experience education awards cv fcx labs senac dotlab" },
+    { tipo: "Página", titulo: "Projects", url: "en/projects.html", texto: "portfolio systems websites research open data datasets esteadeb sgme degrau zero revestidos valeria iara mendeley" },
+    { tipo: "Página", titulo: "Educational games", url: "en/games.html", texto: "games educational teaching fazenda nexo xaxado reboot aws petvida lumen juizes encantados" },
+    { tipo: "Página", titulo: "Links and resources", url: "en/links.html", texto: "links articles videos courses repositories resources mongodb claude academy rattle" },
+    { tipo: "Página", titulo: "Teaching materials", url: "en/materials.html", texto: "lectures labs coding cloud requirements senac teaching" },
+    { tipo: "Página", titulo: "Blog", url: "en/blog.html", texto: "posts semantic search embeddings education" },
+    { tipo: "Página", titulo: "Publications", url: "en/publications.html", texto: "papers research scholar orcid lattes" },
+    { tipo: "Página", titulo: "Contact", url: "en/contact.html", texto: "email linkedin github contact" },
+    { tipo: "Código", titulo: "semantic-search-pt (GitHub)", url: "https://github.com/sebastrogers/semantic-search-pt", texto: "code semantic search bertimbau bm25 embeddings repository" }
+  ];
+
   var indice = null;
   var carregando = null;
 
@@ -63,19 +80,19 @@
       });
     }
 
-    var posts = html("blog.html").then(function (doc) {
+    var posts = html(LP + "blog.html").then(function (doc) {
       doc.querySelectorAll("h2 a[href^='posts/']").forEach(function (a) {
         var bloco = a.closest("article") || a.parentElement.parentElement;
         itens.push({
           tipo: "Post",
           titulo: a.textContent.trim(),
-          url: a.getAttribute("href"),
+          url: LP + a.getAttribute("href"),
           texto: bloco ? bloco.textContent : ""
         });
       });
     });
 
-    var pubs = html("publicacoes.html").then(function (doc) {
+    var pubs = html(EN ? "en/publications.html" : "publicacoes.html").then(function (doc) {
       doc.querySelectorAll("article.pub").forEach(function (art) {
         var a = art.querySelector("h3 a");
         if (!a) return;
@@ -141,13 +158,13 @@
     overlay.hidden = true;
     overlay.setAttribute("role", "dialog");
     overlay.setAttribute("aria-modal", "true");
-    overlay.setAttribute("aria-label", "Buscar no site");
+    overlay.setAttribute("aria-label", T("Buscar no site", "Search the site"));
 
     var caixa = el("div", "cmdk-box");
     var campo = el("input", "cmdk-input");
     campo.type = "search";
-    campo.placeholder = "Buscar posts, aulas, publicações…";
-    campo.setAttribute("aria-label", "Buscar no site");
+    campo.placeholder = T("Buscar posts, aulas, publicações…", "Search posts, lectures, papers…");
+    campo.setAttribute("aria-label", T("Buscar no site", "Search the site"));
     campo.autocomplete = "off";
     var lista = el("ul", "cmdk-list");
     lista.setAttribute("role", "listbox");
@@ -166,7 +183,7 @@
       lista.innerHTML = "";
       var q = semAcento(campo.value).trim();
       if (!indice) {
-        lista.appendChild(el("li", "cmdk-empty", "Carregando índice…"));
+        lista.appendChild(el("li", "cmdk-empty", T("Carregando índice…", "Loading index…")));
         return;
       }
       if (!q) {
@@ -181,7 +198,7 @@
           .map(function (r) { return r.it; });
       }
       if (!resultados.length) {
-        lista.appendChild(el("li", "cmdk-empty", "Nada encontrado para “" + campo.value + "”."));
+        lista.appendChild(el("li", "cmdk-empty", T("Nada encontrado para “", "No results for “") + campo.value + "”."));
         return;
       }
       ativo = Math.min(ativo, resultados.length - 1);
@@ -189,7 +206,7 @@
         var li = el("li", "cmdk-item" + (i === ativo ? " is-active" : ""));
         li.setAttribute("role", "option");
         li.setAttribute("aria-selected", String(i === ativo));
-        li.appendChild(el("span", "cmdk-type cmdk-type--" + semAcento(it.tipo), it.tipo));
+        li.appendChild(el("span", "cmdk-type cmdk-type--" + semAcento(it.tipo), EN ? (ROTULO_EN[it.tipo] || it.tipo) : it.tipo));
         var corpo = el("span", "cmdk-body");
         corpo.appendChild(el("span", "cmdk-title", it.titulo));
         if (it.detalhe) corpo.appendChild(el("span", "cmdk-detail", it.detalhe));
@@ -253,11 +270,11 @@
     if (ferramentas) {
       var botao = el("button", "search-trigger");
       botao.type = "button";
-      botao.setAttribute("aria-label", "Buscar no site (Ctrl+K)");
+      botao.setAttribute("aria-label", T("Buscar no site (Ctrl+K)", "Search the site (Ctrl+K)"));
       var mac = /Mac|iPhone|iPad/.test(navigator.platform);
       botao.innerHTML =
         '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>' +
-        '<span class="search-trigger-label">Buscar</span><kbd>' + (mac ? "⌘K" : "Ctrl K") + "</kbd>";
+        '<span class="search-trigger-label">' + T("Buscar", "Search") + '</span><kbd>' + (mac ? "⌘K" : "Ctrl K") + "</kbd>";
       botao.addEventListener("click", abrir);
       ferramentas.insertBefore(botao, ferramentas.firstChild);
     }
@@ -337,7 +354,7 @@
     /* voltar ao blog */
     if (header) {
       var voltar = el("a", "post-back", "← Blog");
-      voltar.href = BASE + "blog.html";
+      voltar.href = BASE + LP + "blog.html";
       header.insertBefore(voltar, header.firstChild);
     }
 
@@ -345,8 +362,8 @@
     var titulos = conteudo ? conteudo.querySelectorAll("h2") : [];
     if (titulos.length >= 3) {
       var toc = el("nav", "post-toc");
-      toc.setAttribute("aria-label", "Neste post");
-      toc.appendChild(el("p", "post-toc-title", "Neste post"));
+      toc.setAttribute("aria-label", T("Neste post", "In this post"));
+      toc.appendChild(el("p", "post-toc-title", T("Neste post", "In this post")));
       var ol = el("ol");
       var links = [];
       titulos.forEach(function (h) {
@@ -378,33 +395,33 @@
 
     /* rodapé do post: copiar link e anterior/próximo */
     var rodape = el("div", "post-footer");
-    var copiar = el("button", "button secondary", "Copiar link do post");
+    var copiar = el("button", "button secondary", T("Copiar link do post", "Copy link"));
     copiar.type = "button";
     copiar.addEventListener("click", function () {
       if (!navigator.clipboard) return;
       navigator.clipboard.writeText(location.href.split("#")[0]).then(function () {
-        copiar.textContent = "Link copiado";
-        setTimeout(function () { copiar.textContent = "Copiar link do post"; }, 1600);
+        copiar.textContent = T("Link copiado", "Link copied");
+        setTimeout(function () { copiar.textContent = T("Copiar link do post", "Copy link"); }, 1600);
       });
     });
     rodape.appendChild(copiar);
     var nav = el("nav", "post-pager");
-    nav.setAttribute("aria-label", "Outros posts");
+    nav.setAttribute("aria-label", T("Outros posts", "More posts"));
     rodape.appendChild(nav);
     shell.appendChild(rodape);
 
     var atual = location.pathname.split("/").pop();
-    fetch(BASE + "blog.html").then(function (r) { return r.text(); }).then(function (t) {
+    fetch(BASE + LP + "blog.html").then(function (r) { return r.text(); }).then(function (t) {
       var doc = new DOMParser().parseFromString(t, "text/html");
       var lista = Array.prototype.map.call(doc.querySelectorAll(".post-row h2 a"), function (a) {
         return { titulo: a.textContent.trim(), url: a.getAttribute("href") };
       });
       var i = lista.map(function (x) { return x.url.split("/").pop(); }).indexOf(atual);
       if (i === -1) return;
-      [[lista[i + 1], "← Anterior"], [lista[i - 1], "Próximo →"]].forEach(function (par) {
+      [[lista[i + 1], T("← Anterior", "← Previous")], [lista[i - 1], T("Próximo →", "Next →")]].forEach(function (par) {
         if (!par[0]) { nav.appendChild(el("span")); return; }
         var a = el("a", "post-pager-link");
-        a.href = BASE + par[0].url;
+        a.href = BASE + LP + par[0].url;
         a.appendChild(el("span", "now-org", par[1]));
         a.appendChild(el("span", "post-pager-title", par[0].titulo));
         nav.appendChild(a);
@@ -443,10 +460,10 @@
     if (!linha) return;
     var itens = linha.querySelectorAll(".cv-item[data-area]");
     if (!itens.length) return;
-    var AREAS = [["todas", "Tudo"], ["industria", "Indústria"], ["ensino", "Ensino"], ["pesquisa", "Pesquisa"]];
+    var AREAS = EN ? [["todas", "All"], ["industria", "Industry"], ["ensino", "Teaching"], ["pesquisa", "Research"]] : [["todas", "Tudo"], ["industria", "Indústria"], ["ensino", "Ensino"], ["pesquisa", "Pesquisa"]];
     var barra = el("div", "filter-bar");
     barra.setAttribute("role", "group");
-    barra.setAttribute("aria-label", "Filtrar trajetória");
+    barra.setAttribute("aria-label", T("Filtrar trajetória", "Filter experience"));
     AREAS.forEach(function (a, i) {
       var b = el("button", "chip" + (i === 0 ? " is-active" : ""), a[1]);
       b.type = "button";
@@ -477,7 +494,7 @@
 
     function tipoDe(art) {
       var v = semAcento((art.querySelector(".pub-venue") || {}).textContent || "");
-      if (/dissertacao|tese de doutorado|trabalho de conclusao/.test(v)) return "academico";
+      if (/dissertacao|tese de doutorado|trabalho de conclusao|thesis|dissertation/.test(v)) return "academico";
       if (/preprint/.test(v)) return "preprint";
       if (/conjunto de dados|mendeley data|dataset/.test(v)) return "dados";
       if (/simposio|symposium|conference|congresso|conferencia|proceedings|workshop|encontro|seminario|anais|hicss|sbsi|sbbd|sbcas|semana|jornada|forum/.test(v)) return "evento";
@@ -489,15 +506,15 @@
       p.dataset.busca = semAcento(p.textContent);
     });
 
-    var TIPOS = [["todos", "Todos"], ["periodico", "Periódicos"], ["evento", "Eventos"], ["dados", "Conjuntos de dados"], ["preprint", "Preprints"], ["academico", "Dissertação e TCC"], ["livro", "Livros e capítulos"]];
+    var TIPOS = EN ? [["todos", "All"], ["periodico", "Journals"], ["evento", "Conferences"], ["dados", "Datasets"], ["preprint", "Preprints"], ["academico", "Theses"], ["livro", "Books and chapters"]] : [["todos", "Todos"], ["periodico", "Periódicos"], ["evento", "Eventos"], ["dados", "Conjuntos de dados"], ["preprint", "Preprints"], ["academico", "Dissertação e TCC"], ["livro", "Livros e capítulos"]];
     var barra = el("div", "pub-toolbar section");
     var campo = el("input", "pub-search");
     campo.type = "search";
-    campo.placeholder = "Filtrar por título, autor, revista ou tema…";
-    campo.setAttribute("aria-label", "Filtrar publicações");
+    campo.placeholder = T("Filtrar por título, autor, revista ou tema…", "Filter by title, author, venue or topic…");
+    campo.setAttribute("aria-label", T("Filtrar publicações", "Filter publications"));
     var chips = el("div", "filter-bar");
     chips.setAttribute("role", "group");
-    chips.setAttribute("aria-label", "Tipo de publicação");
+    chips.setAttribute("aria-label", T("Tipo de publicação", "Publication type"));
     var contador = el("p", "pub-counter");
     var tipo = "todos";
 
@@ -533,8 +550,8 @@
         g.hidden = !g.querySelector("article.pub:not([hidden])");
       });
       contador.textContent = visiveis === pubs.length
-        ? pubs.length + " publicações"
-        : visiveis + " de " + pubs.length + " publicações";
+        ? pubs.length + T(" publicações", " publications")
+        : visiveis + T(" de ", " of ") + pubs.length + T(" publicações", " publications");
     }
 
     campo.addEventListener("input", aplicar);

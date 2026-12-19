@@ -3,7 +3,18 @@
   var raiz = document.getElementById("links-app");
   if (!raiz) return;
 
-  var TIPOS = {
+  var EN = (document.documentElement.lang || "").toLowerCase().indexOf("en") === 0;
+  var ROOT = EN ? "../" : "";
+  function T(pt, en) { return EN ? en : pt; }
+  function cf(o, k) { return EN && o[k + "_en"] ? o[k + "_en"] : o[k]; }
+  var TIPOS = EN ? {
+    artigo: "Article",
+    video: "Video",
+    repositorio: "Repository",
+    curso: "Course",
+    documentacao: "Docs",
+    ferramenta: "Tool"
+  } : {
     artigo: "Artigo",
     video: "Vídeo",
     repositorio: "Repositório",
@@ -31,15 +42,15 @@
   function dataBR(iso) {
     var p = (iso || "").split("-");
     if (p.length !== 3) return "";
-    var meses = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
-    return Number(p[2]) + " " + meses[Number(p[1]) - 1] + " " + p[0];
+    var meses = EN ? ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"] : ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
+    return EN ? meses[Number(p[1]) - 1] + " " + Number(p[2]) + ", " + p[0] : Number(p[2]) + " " + meses[Number(p[1]) - 1] + " " + p[0];
   }
 
-  fetch("links.json", { cache: "no-cache" })
+  fetch(ROOT + "links.json", { cache: "no-cache" })
     .then(function (r) { return r.json(); })
     .then(montar)
     .catch(function () {
-      raiz.appendChild(el("p", "links-vazio", "Não foi possível carregar a lista de links."));
+      raiz.appendChild(el("p", "links-vazio", T("Não foi possível carregar a lista de links.", "Could not load the list of links.")));
     });
 
   function montar(itens) {
@@ -48,14 +59,14 @@
     var barra = el("div", "links-toolbar");
     var campo = el("input", "pub-search");
     campo.type = "search";
-    campo.placeholder = "Buscar por título, tema ou anotação…";
-    campo.setAttribute("aria-label", "Buscar links");
+    campo.placeholder = T("Buscar por título, tema ou anotação…", "Search by title, topic or note…");
+    campo.setAttribute("aria-label", T("Buscar links", "Search links"));
     var chipsTipo = el("div", "filter-bar");
     chipsTipo.setAttribute("role", "group");
-    chipsTipo.setAttribute("aria-label", "Tipo");
+    chipsTipo.setAttribute("aria-label", T("Tipo", "Type"));
     var chipsTema = el("div", "filter-bar filter-bar--temas");
     chipsTema.setAttribute("role", "group");
-    chipsTema.setAttribute("aria-label", "Tema");
+    chipsTema.setAttribute("aria-label", T("Tema", "Topic"));
     var contador = el("p", "pub-counter");
     barra.appendChild(campo);
     barra.appendChild(chipsTipo);
@@ -87,7 +98,7 @@
       });
     }
 
-    chip(chipsTipo, "Todos", itens.length, true, function (b) { filtroTipo = "todos"; marcar(chipsTipo, b); aplicar(); });
+    chip(chipsTipo, T("Todos", "All"), itens.length, true, function (b) { filtroTipo = "todos"; marcar(chipsTipo, b); aplicar(); });
     Object.keys(TIPOS).forEach(function (t) {
       var n = itens.filter(function (i) { return i.tipo === t; }).length;
       if (!n) return;
@@ -112,7 +123,7 @@
       if (yt) {
         var t = el("button", "link-thumb");
         t.type = "button";
-        t.setAttribute("aria-label", "Assistir " + i.titulo);
+        t.setAttribute("aria-label", T("Assistir ", "Watch ") + cf(i, "titulo"));
         var img = el("img");
         img.src = "https://i.ytimg.com/vi/" + yt + "/hqdefault.jpg";
         img.alt = "";
@@ -144,11 +155,11 @@
       if (i.adicionado) meta.appendChild(el("span", "link-date", dataBR(i.adicionado)));
       corpo.appendChild(meta);
 
-      var a = el("a", "link-title", i.titulo);
+      var a = el("a", "link-title", cf(i, "titulo"));
       a.href = i.url;
       if (/^https?:/.test(i.url)) { a.target = "_blank"; a.rel = "noreferrer"; }
       corpo.appendChild(a);
-      if (i.nota) corpo.appendChild(el("p", "link-note", i.nota));
+      if (i.nota) corpo.appendChild(el("p", "link-note", cf(i, "nota")));
       if (i.temas && i.temas.length) {
         var tg = el("div", "tags");
         i.temas.forEach(function (t) { tg.appendChild(el("span", null, t)); });
@@ -169,7 +180,7 @@
         l.li.hidden = !ok;
         if (ok) n++;
       });
-      contador.textContent = n === linhas.length ? linhas.length + " links" : n + " de " + linhas.length + " links";
+      contador.textContent = n === linhas.length ? linhas.length + " links" : n + T(" de ", " of ") + linhas.length + " links";
     }
     campo.addEventListener("input", aplicar);
     aplicar();

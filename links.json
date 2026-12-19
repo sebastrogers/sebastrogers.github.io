@@ -3,40 +3,70 @@
     "titulo": "Rattle",
     "url": "https://github.com/anthropics/rattle",
     "tipo": "repositorio",
-    "temas": ["Verificação formal", "Linguagens", "Anthropic"],
+    "temas": [
+      "Verificação formal",
+      "Linguagens",
+      "Anthropic"
+    ],
     "nota": "Linguagem no estilo Rust com tipos dependentes e verificação de ponta a ponta, até o binário x86. Research preview da Anthropic.",
-    "adicionado": "2026-12-19"
+    "adicionado": "2026-12-19",
+    "titulo_en": "Rattle",
+    "nota_en": "Rust-like language with dependent types and end-to-end verification down to the x86 binary. Research preview from Anthropic."
   },
   {
     "titulo": "Interoperable Context: carta aberta",
     "url": "https://interoperable-context.org/en/letter",
     "tipo": "artigo",
-    "temas": ["Agentes", "Contexto", "Interoperabilidade"],
+    "temas": [
+      "Agentes",
+      "Contexto",
+      "Interoperabilidade"
+    ],
     "nota": "Proposta para que o contexto construído com agentes (preferências, fontes, forma de trabalhar) possa ser levado entre ferramentas.",
-    "adicionado": "2026-12-19"
+    "adicionado": "2026-12-19",
+    "titulo_en": "Interoperable Context: open letter",
+    "nota_en": "A proposal to let the context you build with agents (preferences, sources, ways of working) move between tools."
   },
   {
     "titulo": "Claude Academy",
     "url": "https://academy.claude.com/",
     "tipo": "curso",
-    "temas": ["Claude", "IA generativa", "Formação"],
+    "temas": [
+      "Claude",
+      "IA generativa",
+      "Formação"
+    ],
     "nota": "Cursos gratuitos da Anthropic sobre como usar e construir com Claude.",
-    "adicionado": "2026-12-19"
+    "adicionado": "2026-12-19",
+    "titulo_en": "Claude Academy",
+    "nota_en": "Free Anthropic courses on using and building with Claude."
   },
   {
     "titulo": "Documentação da plataforma Claude",
     "url": "https://platform.claude.com/docs/en/home",
     "tipo": "documentacao",
-    "temas": ["Claude", "API", "Formação"],
+    "temas": [
+      "Claude",
+      "API",
+      "Formação"
+    ],
     "nota": "Referência da API, ferramentas, agentes e boas práticas de prompt.",
-    "adicionado": "2026-12-19"
+    "adicionado": "2026-12-19",
+    "titulo_en": "Claude Platform docs",
+    "nota_en": "API reference, tools, agents and prompting best practices."
   },
   {
     "titulo": "MongoDB University",
     "url": "https://learn.mongodb.com/",
     "tipo": "curso",
-    "temas": ["MongoDB", "Banco de dados", "Formação"],
+    "temas": [
+      "MongoDB",
+      "Banco de dados",
+      "Formação"
+    ],
     "nota": "Trilhas gratuitas e certificações oficiais de MongoDB, incluindo Atlas e Vector Search.",
-    "adicionado": "2026-12-19"
+    "adicionado": "2026-12-19",
+    "titulo_en": "MongoDB University",
+    "nota_en": "Free learning paths and official MongoDB certifications, including Atlas and Vector Search."
   }
 ]
