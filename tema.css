@@ -100,7 +100,7 @@ h3 { font-size: 1.05rem; letter-spacing: -0.01em; }
   font-size: 0.95rem;
   transition: background-color 150ms ease, border-color 150ms ease, transform 150ms ease;
 }
-.button.secondary { border-color: var(--line); background: var(--surface); }
+.button.secondary { border-color: var(--line); background: var(--surface); color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; }
 .button.secondary:hover { border-color: var(--ink); }
 .section-link { font-weight: 600; color: var(--ink); }
 .section-link::after { content: "\00a0→"; color: var(--muted); }
@@ -299,4 +299,100 @@ body[data-theme="dark"] .status--demo { color: #fbbf24; }
   .work-grid { grid-template-columns: 1fr; }
   .data-list li { grid-template-columns: 1fr; }
   .row-heading { flex-direction: column; align-items: start; }
+}
+
+/* atributo hidden vence regras de display (filtros) */
+[hidden] { display: none !important; }
+
+/* ---------- contato ---------- */
+.contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 20px;
+}
+.mail-card,
+.topics {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  padding: 28px;
+}
+.mail-card .link-icon { margin-bottom: 18px; }
+.mail-address {
+  margin: 6px 0 0;
+  font-size: clamp(1.3rem, 2.6vw, 1.8rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  word-break: break-all;
+}
+.mail-card .hero-actions { margin-top: 22px; }
+.mail-place { margin: 22px 0 0; color: var(--muted); font-size: 0.9rem; }
+.topics .eyebrow { margin-top: 0; }
+.topic-list { list-style: none; margin: 8px 0 0; padding: 0; }
+.topic-list li { padding: 14px 0; border-top: 1px solid var(--line); }
+.topic-list li:first-child { border-top: 0; padding-top: 4px; }
+.topic-list h3 { margin: 0 0 4px; font-size: 1rem; }
+.topic-list p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+.link-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.link-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+.link-card:hover { border-color: color-mix(in srgb, var(--ink) 25%, var(--line)); box-shadow: var(--shadow); }
+.link-icon {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  color: var(--ink);
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+}
+.link-icon svg { width: 20px; height: 20px; }
+.link-icon .brand-cut { fill: color-mix(in srgb, var(--ink) 6%, var(--surface)); }
+.link-icon .brand-cut-line { stroke: color-mix(in srgb, var(--ink) 6%, var(--surface)); }
+.link-icon .brand-icon--lattes { width: 26px; height: 26px; }
+.link-text { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.link-name { font-weight: 600; }
+.link-handle { color: var(--muted); font-size: 0.85rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.link-arrow { color: var(--muted); }
+.link-card:hover .link-arrow { color: var(--teal); }
+@media (max-width: 900px) {
+  .contact-grid { grid-template-columns: 1fr; }
+  .link-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) { .link-grid { grid-template-columns: 1fr; } }
+
+/* ---------- cartões de dados ---------- */
+.work-thumb--data {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 4px;
+  padding: 22px 22px 20px;
+  background:
+    linear-gradient(to top, color-mix(in srgb, var(--teal) 10%, transparent), transparent 70%),
+    radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--ink) 10%, transparent) 1px, transparent 0) 0 0 / 16px 16px,
+    color-mix(in srgb, var(--ink) 3%, var(--surface));
+}
+.data-stat { font-size: 2rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1; color: var(--ink); }
+.data-stat-label { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); }
+.role {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--teal);
+  background: color-mix(in srgb, var(--teal) 12%, transparent);
 }

@@ -8,8 +8,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="styles.css?v=20260926f" />
-    <link rel="stylesheet" href="interativo.css?v=20261219b" />
-    <link rel="stylesheet" href="tema.css?v=20261219b" />
+    <link rel="stylesheet" href="interativo.css?v=20261219c" />
+    <link rel="stylesheet" href="tema.css?v=20261219c" />
   </head>
   <body>
     <header class="site-header" id="topo">
@@ -29,7 +29,7 @@
       <section class="section page-hero">
         <p class="eyebrow">Portfólio</p>
         <h1>Projetos</h1>
-        <p class="page-lead">Sistemas, sites e pesquisas que desenvolvi para instituições, igrejas, alunos e grupos de pesquisa. Os projetos de clientes aparecem com o site; os de código aberto, com o repositório.</p>
+        <p class="page-lead">Sistemas, sites e pesquisas que desenvolvi para instituições, igrejas, alunos e grupos de pesquisa. Inclui as bases de dados abertas que construí ou coassinei no dotLAB Brazil, com artigo, dados e código.</p>
       </section>
 
       <section class="section" style="padding-top:0">
@@ -38,6 +38,7 @@
           <button type="button" class="chip" data-filtro="sistemas" aria-pressed="false">Sistemas</button>
           <button type="button" class="chip" data-filtro="sites" aria-pressed="false">Sites</button>
           <button type="button" class="chip" data-filtro="pesquisa" aria-pressed="false">Pesquisa</button>
+          <button type="button" class="chip" data-filtro="dados" aria-pressed="false">Dados abertos</button>
           <button type="button" class="chip" data-filtro="codigo" aria-pressed="false">Código aberto</button>
           <button type="button" class="chip" data-filtro="ensino" aria-pressed="false">Ensino</button>
         </div>
@@ -152,6 +153,66 @@
               <div class="work-links"><a href="https://rsl-eduarda-web.vercel.app" target="_blank" rel="noreferrer">Ver site</a><a href="https://github.com/sebastrogers/rsl-eduarda" target="_blank" rel="noreferrer">Código</a></div>
             </div>
           </article>
+          <article class="work-card" id="dados-dengue-chikungunya" data-cat="dados pesquisa">
+            <div class="work-thumb work-thumb--data"><span class="data-stat">7,6 mi</span><span class="data-stat-label">registros · 56 atributos</span></div>
+            <div class="work-body">
+              <div class="work-meta"><span class="work-kind">Dados abertos</span><span class="role">Primeiro autor</span></div>
+              <h3>Dengue e Chikungunya, Brasil (2013–2020)</h3>
+              <p>Base unificada com dados clínicos, sociodemográficos e laboratoriais de casos confirmados e descartados, construída a partir do SINAN. Publicada na Scientific Data.</p>
+              <div class="tags"><span>SINAN</span><span>Python</span><span>Mendeley Data</span></div>
+              <div class="work-links"><a href="https://doi.org/10.1038/s41597-022-01312-7" target="_blank" rel="noreferrer">Artigo</a><a href="https://data.mendeley.com/datasets/2d3kr8zynf/2" target="_blank" rel="noreferrer">Dados</a><a href="https://github.com/dotlab-brazil/arbovirus-dataset-brazil" target="_blank" rel="noreferrer">Código</a></div>
+            </div>
+          </article>
+          <article class="work-card" id="dados-zika" data-cat="dados pesquisa codigo">
+            <div class="work-thumb work-thumb--data"><span class="data-stat">2016–2021</span><span class="data-stat-label">casos de Zika · SINAN</span></div>
+            <div class="work-body">
+              <div class="work-meta"><span class="work-kind">Dados abertos</span><span class="role">Primeiro autor</span></div>
+              <h3>Registros de Zika, Brasil (2016–2021)</h3>
+              <p>Casos de Zika diagnosticados e confirmados com informações sociodemográficas, incluindo recortes para gestantes. Construí a base e o código de filtragem.</p>
+              <div class="tags"><span>SINAN</span><span>Python</span><span>Mendeley Data</span></div>
+              <div class="work-links"><a href="https://doi.org/10.53805/lads.v4i1.66" target="_blank" rel="noreferrer">Artigo</a><a href="https://data.mendeley.com/datasets/fd83m2yj7j/1" target="_blank" rel="noreferrer">Dados</a><a href="https://github.com/dotlab-brazil/Socio-demographic-data-of-Zika-records-Brazil-2016-2021" target="_blank" rel="noreferrer">Código</a></div>
+            </div>
+          </article>
+          <article class="work-card" id="dados-malaria" data-cat="dados pesquisa codigo">
+            <div class="work-thumb work-thumb--data"><span class="data-stat">20 anos</span><span class="data-stat-label">notificações · SIVEP-Malária</span></div>
+            <div class="work-body">
+              <div class="work-meta"><span class="work-kind">Dados abertos</span><span class="role">Coautor</span></div>
+              <h3>Malária na Amazônia Legal (2003–2022)</h3>
+              <p>Notificações de casos confirmados de malária a partir do SIVEP-Malária, com o processamento populacional dos municípios da Amazônia Legal. Fiz os notebooks de construção da base.</p>
+              <div class="tags"><span>SIVEP-Malária</span><span>Python</span><span>Mendeley Data</span></div>
+              <div class="work-links"><a href="https://doi.org/10.53805/lads.v4i1.67" target="_blank" rel="noreferrer">Artigo</a><a href="https://data.mendeley.com/datasets/9n6b97fsbd/1" target="_blank" rel="noreferrer">Dados</a><a href="https://github.com/dotlab-brazil/Malaria_Legal_Amazon" target="_blank" rel="noreferrer">Código</a></div>
+            </div>
+          </article>
+          <article class="work-card" id="dados-hanseniase" data-cat="dados pesquisa">
+            <div class="work-thumb work-thumb--data"><span class="data-stat">2014–2025</span><span class="data-stat-label">centro de referência · PE</span></div>
+            <div class="work-body">
+              <div class="work-meta"><span class="work-kind">Dados abertos</span><span class="role">Coautor</span></div>
+              <h3>Avaliação Neurológica Simplificada · Hanseníase PE (2014–2025)</h3>
+              <p>Base relacional com dados demográficos, clínicos e funcionais de pacientes de um centro de referência em Pernambuco.</p>
+              <div class="tags"><span>Hanseníase</span><span>Dados clínicos</span><span>Mendeley Data</span></div>
+              <div class="work-links"><a href="https://doi.org/10.17632/hjgfjkj3tv.1" target="_blank" rel="noreferrer">Dados</a><a href="https://github.com/dotlab-brazil/leprosy-dataset" target="_blank" rel="noreferrer">Código</a></div>
+            </div>
+          </article>
+          <article class="work-card" id="conversor-datasus" data-cat="codigo dados">
+            <div class="work-thumb work-thumb--code" aria-hidden="true">$ .dbc → .csv</div>
+            <div class="work-body">
+              <div class="work-meta"><span class="work-kind">Código aberto</span></div>
+              <h3>Conversor DBC/DBF do DATASUS</h3>
+              <p>Converte arquivos .dbc e .dbf do DATASUS para CSV, primeiro passo para trabalhar com SINAN, SIM e SIH em Python.</p>
+              <div class="tags"><span>Python</span><span>DATASUS</span></div>
+              <div class="work-links"><a href="https://github.com/sebastrogers/conversor_dbc_dbf_csv" target="_blank" rel="noreferrer">Código</a></div>
+            </div>
+          </article>
+          <article class="work-card" id="greyreview-leprosy" data-cat="codigo pesquisa">
+            <div class="work-thumb work-thumb--code" aria-hidden="true">$ python main.py</div>
+            <div class="work-body">
+              <div class="work-meta"><span class="work-kind">Código aberto</span></div>
+              <h3>Grey review · Hanseníase</h3>
+              <p>Coletor incremental de literatura cinzenta sobre hanseníase (Google, PubMed, OMS, CDC), com histórico de URLs e visualizações automáticas.</p>
+              <div class="tags"><span>Python</span><span>Web scraping</span><span>PubMed</span></div>
+              <div class="work-links"><a href="https://github.com/dotlab-brazil/greyreview_leprosy" target="_blank" rel="noreferrer">Código</a></div>
+            </div>
+          </article>
           <article class="work-card" id="semantic-search-pt" data-cat="codigo">
             <div class="work-thumb work-thumb--code" aria-hidden="true">$ python scripts/04_evaluate.py</div>
             <div class="work-body">
@@ -185,45 +246,10 @@
         </div>
       </section>
 
-      <section class="section" id="dados-abertos" aria-labelledby="dados-titulo">
-        <div class="row-heading">
-          <div>
-            <p class="eyebrow">Ciência aberta</p>
-            <h2 id="dados-titulo">Dados abertos e ferramentas</h2>
-          </div>
-          <a class="section-link" href="publicacoes.html">Todas as publicações</a>
-        </div>
-        <ul class="data-list">
-          <li>
-            <div><p class="data-title">Arboviral disease record data – Dengue and Chikungunya, Brazil, 2013–2020</p><p class="data-source">Scientific Data, 2022</p></div>
-            <div class="data-links"><a href="https://doi.org/10.1038/s41597-022-01312-7" target="_blank" rel="noreferrer">DOI</a><a href="https://github.com/dotlab-brazil/arbovirus-dataset-brazil" target="_blank" rel="noreferrer">GitHub</a></div>
-          </li>
-          <li>
-            <div><p class="data-title">Simplified Neurological Assessment – Leprosy Pernambuco Dataset (2014–2025)</p><p class="data-source">Mendeley Data, 2026</p></div>
-            <div class="data-links"><a href="https://doi.org/10.17632/hjgfjkj3tv.1" target="_blank" rel="noreferrer">Mendeley Data</a></div>
-          </li>
-          <li>
-            <div><p class="data-title">Malaria notifications in Legal Amazon, Brazil (2003–2022)</p><p class="data-source">Latin American Data in Science, 2024</p></div>
-            <div class="data-links"><a href="https://doi.org/10.53805/lads.v4i1.67" target="_blank" rel="noreferrer">DOI</a></div>
-          </li>
-          <li>
-            <div><p class="data-title">Socio-demographic data of Zika records, Brazil, 2016–2021</p><p class="data-source">Latin American Data in Science, 2024</p></div>
-            <div class="data-links"><a href="https://doi.org/10.53805/lads.v4i1.66" target="_blank" rel="noreferrer">DOI</a><a href="https://github.com/dotlab-brazil/Socio-demographic-data-of-Zika-records-Brazil-2016-2021" target="_blank" rel="noreferrer">GitHub</a></div>
-          </li>
-          <li>
-            <div><p class="data-title">ANS2JSON: extração de dados da Avaliação Neurológica Simplificada</p><p class="data-source">Ferramenta · dotLAB Brazil</p></div>
-            <div class="data-links"><a href="https://github.com/dotlab-brazil/ANS2JSON" target="_blank" rel="noreferrer">GitHub</a></div>
-          </li>
-          <li>
-            <div><p class="data-title">Conversor de arquivos DBC/DBF do DATASUS para CSV</p><p class="data-source">Ferramenta</p></div>
-            <div class="data-links"><a href="https://github.com/sebastrogers/conversor_dbc_dbf_csv" target="_blank" rel="noreferrer">GitHub</a></div>
-          </li>
-        </ul>
-      </section>
     </main>
 
     <footer class="footer"><p>© <span id="year"></span> Sebastião Rogério.</p><a href="index.html">Início</a></footer>
     <script src="script.js"></script>
-    <script src="interativo.js?v=20261219b"></script>
+    <script src="interativo.js?v=20261219c"></script>
   </body>
 </html>

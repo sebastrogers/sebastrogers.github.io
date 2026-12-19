@@ -423,6 +423,16 @@
   function iniciar() {
     montarBusca();
     montarFiltroProjetos();
+    document.querySelectorAll("[data-copiar]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        if (!navigator.clipboard) return;
+        navigator.clipboard.writeText(b.dataset.copiar).then(function () {
+          var orig = b.textContent;
+          b.textContent = "Copiado";
+          setTimeout(function () { b.textContent = orig; }, 1600);
+        });
+      });
+    });
     montarFiltroTrajetoria();
     montarFiltroPublicacoes();
     montarAnimacoes();
